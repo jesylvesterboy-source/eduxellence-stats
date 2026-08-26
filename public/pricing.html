@@ -215,27 +215,11 @@ let _pendingPlanKey = null;
 let _availableGateways = [];
 
 // ============================================================
-// ✅ FIXED: Get session using Supabase SDK (no custom tokens!)
+// ✅ FIXED: getValidToken - trust the SDK completely
 // ============================================================
 async function getValidToken() {
   const { data: { session } } = await supabaseClient.auth.getSession();
-  
-  if (!session) {
-    return null;
-  }
-  
-  // Check if session is expired
-  const expiresAt = session.expires_at || 0;
-  if (expiresAt && Date.now() >= expiresAt * 1000) {
-    // Try to refresh
-    const { data: refreshData, error: refreshError } = await supabaseClient.auth.refreshSession();
-    if (refreshError || !refreshData.session) {
-      return null;
-    }
-    return refreshData.session.access_token;
-  }
-  
-  return session.access_token;
+  return session ? session.access_token : null;
 }
 
 // ============================================================
@@ -451,11 +435,10 @@ async function subscribePlan(planKey){
 // If user is already signed in, they can stay on pricing page
 // ============================================================
 (async () => {
-  // Check if user is already logged in - if not, redirect to login
+  // Check if user is already logged in - if not, they can still view pricing
+  // but will be prompted to login when they try to buy
   const { data: { session } } = await supabaseClient.auth.getSession();
   if (!session) {
-    // User is not logged in - they can still view pricing
-    // but will be prompted to login when they try to buy
     console.log('User not signed in - pricing view only');
   } else {
     console.log('User signed in - ready to purchase');
