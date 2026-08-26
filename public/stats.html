@@ -578,6 +578,12 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 // Initialize Supabase client
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+// Mirrors ADMIN_ONLY_EMAILS in app.py — keep these in sync.
+const ADMIN_ONLY_EMAILS = ['j.sylvester@eduxellence.org'];
+function isAdminOnly(email) {
+  return !!email && ADMIN_ONLY_EMAILS.includes(email.toLowerCase());
+}
+
 // ===== Helper: Convert file to base64 =====
 function fileToBase64(file) {
   return new Promise((resolve, reject) => {
@@ -652,6 +658,12 @@ async function loadCreditCosts(){
 
 loadBalance();
 loadCreditCosts();
+
+// Also handle admin auto-redirect if already signed in
+supabaseClient.auth.getSession().then(({ data }) => {
+  const email = data?.session?.user?.email || '';
+  if (isAdminOnly(email)) window.location.href = '/admin';
+});
 
 /* ═══════════ TEST DEFS — UPDATED WITH 4 NEW TESTS ═══════════ */
 const TESTS=[
@@ -1264,15 +1276,15 @@ async function handleLoginSubmit(){
         }
         
         if (signupData.session) {
-          // FIX: storage + nav sync now handled by the onAuthStateChange
-          // listener (fires automatically on this SIGNED_IN event) — no
-          // longer duplicated here, which used to create two sources of
-          // truth that could silently drift apart over time.
           successEl.textContent = '✅ Account created and signed in!';
           successEl.style.display = 'block';
           btn.disabled = false;
           btn.textContent = 'Sign In / Create Account';
-          setTimeout(closeLoginModal, 1500);
+          const newEmail = signupData.session.user?.email || '';
+          setTimeout(() => {
+            closeLoginModal();
+            if (isAdminOnly(newEmail)) window.location.href = '/admin';
+          }, 1500);
           return;
         }
       }
@@ -1285,13 +1297,15 @@ async function handleLoginSubmit(){
     }
     
     if (data.session) {
-      // FIX: storage + nav sync now handled by the onAuthStateChange
-      // listener, not duplicated here (see fix note above).
       successEl.textContent = '✅ Signed in successfully!';
       successEl.style.display = 'block';
       btn.disabled = false;
       btn.textContent = 'Sign In / Create Account';
-      setTimeout(closeLoginModal, 1500);
+      const signedInEmail = data.session.user?.email || '';
+      setTimeout(() => {
+        closeLoginModal();
+        if (isAdminOnly(signedInEmail)) window.location.href = '/admin';
+      }, 1500);
     } else {
       errorEl.textContent = 'Login failed. No session returned.';
       errorEl.style.display = 'block';
