@@ -170,6 +170,12 @@ const SUPABASE_URL = 'https://uvmmottlccuxvfmwckuf.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV2bW1vdHRsY2N1eHZmbXdja3VmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3ODQxMzIsImV4cCI6MjA5NzM2MDEzMn0.e4789311KYwC-YXOuPheW9AXIIYRzT-te6YfNnnNdnk';
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+// Mirrors ADMIN_ONLY_EMAILS in app.py — keep these in sync.
+const ADMIN_ONLY_EMAILS = ['j.sylvester@eduxellence.org'];
+function isAdminOnly(email) {
+  return !!email && ADMIN_ONLY_EMAILS.includes(email.toLowerCase());
+}
+
 const API_BASE = (() => {
   if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
     return 'http://localhost:7860';
@@ -268,6 +274,15 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
 
     if (data.session) {
       if (data.session.user) localStorage.setItem('edux_user', JSON.stringify(data.session.user));
+
+      // Admin-only accounts always go to /admin, regardless of ?redirect=
+      const userEmail = data.session.user?.email || '';
+      if (isAdminOnly(userEmail)) {
+        showSuccess('Signed in as admin — redirecting…');
+        setTimeout(() => { window.location.href = '/admin'; }, 900);
+        return;
+      }
+
       await recordReferralIfPresent(data.session.access_token);
       showSuccess('Signed in — redirecting…');
       setTimeout(() => { window.location.href = redirectTarget; }, 900);
@@ -352,7 +367,8 @@ document.getElementById('forgotForm').addEventListener('submit', async (e) => {
 // to their destination instead of making them log in again.
 supabaseClient.auth.getSession().then(({ data }) => {
   if (data?.session) {
-    window.location.href = redirectTarget;
+    const email = data.session.user?.email || '';
+    window.location.href = isAdminOnly(email) ? '/admin' : redirectTarget;
   }
 });
 </script>
