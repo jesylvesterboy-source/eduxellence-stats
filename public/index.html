@@ -91,6 +91,11 @@ a{color:var(--bl);text-decoration:none}a:hover{text-decoration:underline}
 
 /* NAV */
 .nav{background:var(--ny);height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;position:sticky;top:0;z-index:100}
+.hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;background:none;border:none;cursor:pointer;padding:8px;z-index:110}
+.hamburger span{width:22px;height:2px;background:#fff;transition:all .25s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:#fff;text-decoration:none}
 .logo span{color:var(--tl)}
 .nav-links{display:flex;gap:1.5rem;align-items:center}
@@ -199,6 +204,10 @@ footer strong{color:rgba(255,255,255,.75)}
   .tools{grid-template-columns:1fr}
   .hero-stats{gap:1.25rem}
   .nav-links{display:none}
+  .nav-links.open{display:flex;flex-direction:column;align-items:flex-start;gap:0;position:fixed;top:60px;left:0;right:0;background:var(--ny);padding:1rem 2rem 1.5rem;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:99}
+  .nav-links.open a{padding:.75rem 0;width:100%;border-bottom:1px solid rgba(255,255,255,.08)}
+  .nav-links.open .nav-cta{margin-top:.75rem;text-align:center;border-radius:20px}
+  .hamburger{display:flex}
   .thesis-card{padding:1.5rem;margin:2rem 0}
   .thesis-features{flex-direction:column;align-items:center}
 }
@@ -208,12 +217,17 @@ footer strong{color:rgba(255,255,255,.75)}
 
 <header class="nav">
   <a class="logo" href="/" aria-label="Eduxellence Analytics Home">Eduxellence<span>.</span></a>
-  <nav class="nav-links">
+  <nav class="nav-links" id="navLinks">
     <a href="/stats">Statistical Analysis</a>
     <a href="/upload">Data Cleaner</a>
     <a href="https://eduxellence.org/services" target="_blank" rel="noopener">Services</a>
+    <a href="/referrals">🎁 Refer</a>
+    <a href="/pricing">💰 Pricing</a>
     <a href="https://eduxellence.org/#contact" target="_blank" rel="noopener" class="nav-cta">Book Audit</a>
   </nav>
+  <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+    <span></span><span></span><span></span>
+  </button>
 </header>
 
 <main>
@@ -428,6 +442,23 @@ footer strong{color:rgba(255,255,255,.75)}
   </p>
   <p style="margin-top:.5rem;font-size:.75rem">🔒 Files processed privately and deleted immediately · No account required · No data stored</p>
 </footer>
+
+<script>
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const navLinks = document.getElementById('navLinks');
+  hamburgerBtn.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    hamburgerBtn.classList.toggle('open', isOpen);
+    hamburgerBtn.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      hamburgerBtn.classList.remove('open');
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
 
 </body>
 </html>
