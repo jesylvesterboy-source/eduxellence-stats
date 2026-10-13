@@ -149,6 +149,8 @@ body{font-family:'DM Sans',sans-serif;background:linear-gradient(160deg,var(--ny
   <div class="foot-links">
     <a href="/stats">Statistical Analysis</a> &nbsp;·&nbsp; <a href="/upload">Data Cleaner</a> &nbsp;·&nbsp; <a href="https://eduxellence.org/#contact">Contact</a>
   </div>
+
+  <div id="edux-footer-slot" data-variant="light"></div>
 </div>
 
 <!-- ===== SUPABASE JS SDK =====
@@ -372,5 +374,6 @@ supabaseClient.auth.getSession().then(({ data }) => {
   }
 });
 </script>
+<script src="/edux-footer.js" defer></script>
 </body>
 </html>
