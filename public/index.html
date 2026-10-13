@@ -195,6 +195,16 @@ a{color:var(--bl);text-decoration:none}a:hover{text-decoration:underline}
 .btn-gh{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);color:#fff;font-family:'Syne',sans-serif;font-weight:600;font-size:.95rem;padding:.85rem 2rem;border-radius:10px;border:1px solid rgba(255,255,255,.2);text-decoration:none;transition:all .15s}
 .btn-gh:hover{background:rgba(255,255,255,.16);text-decoration:none}
 
+/* SUPPORT */
+#contact{scroll-margin-top:80px}
+.support-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;max-width:640px;margin:0 auto}
+.support-card{display:flex;flex-direction:column;align-items:center;gap:.25rem;background:var(--wh);border:1px solid var(--bd);border-radius:16px;padding:1.5rem 1.25rem;text-align:center;color:var(--tx);min-height:44px;transition:box-shadow .15s,border-color .15s}
+.support-card:hover{border-color:var(--bl);box-shadow:0 4px 16px rgba(0,0,0,.08);text-decoration:none}
+.support-card:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
+.support-ico{font-size:1.5rem}
+.support-lbl{font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sl)}
+.support-val{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--tx);overflow-wrap:anywhere}
+
 /* FOOTER */
 footer{background:var(--ny);color:rgba(255,255,255,.45);text-align:center;padding:2rem;font-size:.83rem;border-top:1px solid rgba(255,255,255,.06)}
 footer a{color:var(--tl)}
@@ -212,6 +222,7 @@ footer strong{color:rgba(255,255,255,.75)}
   .thesis-features{flex-direction:column;align-items:center}
 }
 </style>
+<script src="/edux-footer.js" defer></script>
 </head>
 <body>
 
@@ -417,6 +428,25 @@ footer strong{color:rgba(255,255,255,.75)}
         <p style="font-size:.9rem;color:var(--sl);line-height:1.65;margin-bottom:1rem">Our free tools run on serverless infrastructure with a 10 MB file limit. For research projects, large surveys, or enterprise datasets that exceed this, our expert team at Eduxellence Analytics handles the full pipeline — data cleaning, statistical modelling in R, Python, SPSS, or EViews, and a complete publication-ready report.</p>
         <a href="https://eduxellence.org/#contact" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:var(--wn);color:#fff;font-family:'Syne',sans-serif;font-weight:700;font-size:.875rem;padding:.7rem 1.5rem;border-radius:10px;text-decoration:none;transition:all .15s" onmouseover="this.style.opacity='.88'" onmouseout="this.style.opacity='1'">📞 Book a Free Expert Consultation →</a>
       </div>
+    </div>
+  </section>
+
+  <!-- CONTACT & SUPPORT -->
+  <section class="section" id="contact" aria-labelledby="support-title">
+    <div class="sec-label">Contact &amp; Support</div>
+    <h2 class="sec-title" id="support-title">Need help or have a question?</h2>
+    <p class="sec-sub">Contact our support team for assistance, enquiries or feedback.</p>
+    <div class="support-grid">
+      <a class="support-card" href="tel:+2348135980311">
+        <span class="support-ico" aria-hidden="true">📞</span>
+        <span class="support-lbl">Phone</span>
+        <span class="support-val">+234 813 598 0311</span>
+      </a>
+      <a class="support-card" href="mailto:eduxellencesolutions@gmail.com">
+        <span class="support-ico" aria-hidden="true">✉️</span>
+        <span class="support-lbl">Email</span>
+        <span class="support-val">eduxellencesolutions@gmail.com</span>
+      </a>
     </div>
   </section>
 
