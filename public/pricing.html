@@ -171,29 +171,17 @@ footer a{color:var(--tl)}
 
 </div>
 
-<div class="gw-modal-backdrop" id="gw-modal">
-  <div class="gw-modal">
-    <h3>Choose a payment method</h3>
-    <div id="gw-options"></div>
-    <button class="gw-cancel" onclick="closeGatewayModal()">Cancel</button>
-  </div>
-</div>
-
 <footer>
   <p><strong style="color:rgba(255,255,255,.75)">Eduxellence Analytics</strong> — Free Statistical Analysis Platform</p>
   <p style="margin-top:.4rem"><a href="/">Home</a> · <a href="/stats">Run Analysis</a> · <a href="https://eduxellence.org/#contact">Contact</a></p>
 </footer>
 
-<!-- ===== SUPABASE JS SDK =====
-     CRITICAL FIX: pricing.html previously used the old custom token scheme
-     (edux_auth_token / edux_refresh_token / edux_token_expires_at) with
-     /api/auth/refresh calls. This caused 400 errors and login loops.
-     Now using the Supabase SDK directly - same as login.html and admin.html -->
+<!-- ===== SUPABASE JS SDK ===== -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 // ============================================================
-// SUPABASE CLIENT - Must match login.html and admin.html
+// SUPABASE CLIENT
 // ============================================================
 const SUPABASE_URL = 'https://uvmmottlccuxvfmwckuf.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV2bW1vdHRsY2N1eHZmbXdja3VmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3ODQxMzIsImV4cCI6MjA5NzM2MDEzMn0.e4789311KYwC-YXOuPheW9AXIIYRzT-te6YfNnnNdnk';
@@ -212,22 +200,13 @@ const API_BASE = (() => {
 let currentCurrency = 'NGN';
 let _pendingPackId = null;
 let _pendingPlanKey = null;
-let _availableGateways = [];
 
 // ============================================================
-// ✅ FIXED: getValidToken - trust the SDK completely
+// Auth helpers
 // ============================================================
 async function getValidToken() {
   const { data: { session } } = await supabaseClient.auth.getSession();
   return session ? session.access_token : null;
-}
-
-// ============================================================
-// Check if user is logged in using Supabase SDK
-// ============================================================
-async function checkAuth() {
-  const { data: { session } } = await supabaseClient.auth.getSession();
-  return !!session;
 }
 
 async function detectDefaultCurrency(){
@@ -252,7 +231,6 @@ async function loadPricing(){
   try{
     const r = await fetch(`${API_BASE}/api/pricing?currency=${currentCurrency}`);
     const d = await r.json();
-    _availableGateways = d.gateways || [];
     renderPriceTable(d.tests);
     renderPacks(d.credit_packs, d.currency);
     renderSubs(d.subscriptions, d.currency);
@@ -326,7 +304,7 @@ function renderSubs(plans, currency){
 }
 
 // ============================================================
-// ✅ FIXED: buyPack - uses Supabase SDK for auth check
+// Purchase flows — Polar is the only provider
 // ============================================================
 async function buyPack(packId){
   const token = await getValidToken();
@@ -337,34 +315,27 @@ async function buyPack(packId){
   }
   _pendingPackId = packId;
   _pendingPlanKey = null;
-  openGatewayModal();
+  startCheckout();
 }
 
-function openGatewayModal(){
-  const gwLabels = {paystack:'Paystack', flutterwave:'Flutterwave'};
-  const optsHtml = _availableGateways.map(g => `
-    <div class="gw-option" onclick="chooseGateway('${g.id}')">
-      <span class="gw-option-label">${gwLabels[g.id] || g.label}</span>
-      <span style="color:var(--sl)">→</span>
-    </div>`).join('');
-  document.getElementById('gw-options').innerHTML = optsHtml || '<p style="color:var(--sl);font-size:.85rem">No payment gateways available.</p>';
-  document.getElementById('gw-modal').classList.add('show');
-}
-
-function closeGatewayModal(){
-  document.getElementById('gw-modal').classList.remove('show');
+async function subscribePlan(planKey){
+  const token = await getValidToken();
+  if (!token) {
+    alert('Please log in to subscribe.');
+    window.location.href = '/login?redirect=/pricing';
+    return;
+  }
+  _pendingPlanKey = planKey;
   _pendingPackId = null;
-  _pendingPlanKey = null;
+  startCheckout();
 }
 
-// ============================================================
-// ✅ FIXED: chooseGateway - uses Supabase SDK for auth
-// ============================================================
-async function chooseGateway(gateway) {
-  let token = await getValidToken();
+async function startCheckout(){
+  const token = await getValidToken();
   const packId = _pendingPackId;
   const planKey = _pendingPlanKey;
-  closeGatewayModal();
+  _pendingPackId = null;
+  _pendingPlanKey = null;
 
   if (!token) {
     alert('Please log in to complete your purchase.');
@@ -372,37 +343,12 @@ async function chooseGateway(gateway) {
     return;
   }
 
-  // ── Subscription branch ──
-  if (planKey) {
-    try {
-      const r = await fetch(`${API_BASE}/api/payments/subscribe`, {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token},
-        body: JSON.stringify({plan_key: planKey, gateway: gateway})
-      });
-      const d = await r.json();
-      if (d.checkout_url) {
-        window.location.href = d.checkout_url;
-      } else {
-        alert(d.error || 'Could not start subscription. Please try again.');
-      }
-    } catch (e) {
-      alert('Error: ' + e.message);
-    }
-    return;
-  }
-
-  // ── Credit pack branch ──
-  if (!packId) {
-    alert('No pack selected. Please try again.');
-    return;
-  }
-
   try {
-    const r = await fetch(`${API_BASE}/api/payments/initiate`, {
+    const body = packId ? {pack_id: packId} : {plan_key: planKey};
+    const r = await fetch(`${API_BASE}/api/checkout`, {
       method: 'POST',
       headers: {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token},
-      body: JSON.stringify({pack_id: packId, gateway: gateway})
+      body: JSON.stringify(body)
     });
     const d = await r.json();
     if (d.checkout_url) {
@@ -416,34 +362,16 @@ async function chooseGateway(gateway) {
 }
 
 // ============================================================
-// ✅ FIXED: subscribePlan - uses Supabase SDK for auth check
-// ============================================================
-async function subscribePlan(planKey){
-  const token = await getValidToken();
-  if (!token) {
-    alert('Please log in to subscribe.');
-    window.location.href = '/login?redirect=/pricing';
-    return;
-  }
-  _pendingPlanKey = planKey;
-  _pendingPackId = null;
-  openGatewayModal();
-}
-
-// ============================================================
-// ✅ FIXED: Check if already logged in on page load
-// If user is already signed in, they can stay on pricing page
+// Page load
 // ============================================================
 (async () => {
-  // Check if user is already logged in - if not, they can still view pricing
-  // but will be prompted to login when they try to buy
   const { data: { session } } = await supabaseClient.auth.getSession();
   if (!session) {
     console.log('User not signed in - pricing view only');
   } else {
     console.log('User signed in - ready to purchase');
   }
-  
+
   const detected = await detectDefaultCurrency();
   switchCurrency(detected);
   document.querySelector(`.cur-btn[data-cur="${currentCurrency}"]`)?.classList.add('active');

@@ -23,6 +23,9 @@ a.btn{display:inline-block;margin-top:1.25rem;padding:.7rem 1.5rem;background:#1
   <p>This only takes a moment.</p>
 </div>
 
+<!-- ===== SUPABASE JS SDK (same as pricing.html / admin.html) ===== -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 // ============================================================
 // API_BASE — this page is served from Vercel (stats.eduxellence.org)
@@ -36,37 +39,31 @@ const API_BASE = (() => {
   return 'https://eduxellence-eduxellence-api.hf.space';
 })();
 
+// ============================================================
+// SUPABASE CLIENT — must match login.html / pricing.html / admin.html
+// ============================================================
+const SUPABASE_URL = 'https://uvmmottlccuxvfmwckuf.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV2bW1vdHRsY2N1eHZmbXdja3VmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3ODQxMzIsImV4cCI6MjA5NzM2MDEzMn0.e4789311KYwC-YXOuPheW9AXIIYRzT-te6YfNnnNdnk';
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
 function render(html) { document.getElementById('card').innerHTML = html; }
 
 async function getValidToken() {
-  const expiresAt = parseInt(localStorage.getItem('edux_token_expires_at') || '0', 10);
-  const token = localStorage.getItem('edux_auth_token');
-  if (!token) return null;
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  return session ? session.access_token : null;
+}
 
-  if (Date.now() < expiresAt - 2 * 60 * 1000) {
-    return token;
-  }
-
-  const refreshToken = localStorage.getItem('edux_refresh_token');
-  if (!refreshToken) return token; // fall back to the (possibly stale) token; server will reject if truly expired
-
+async function getBalance(token) {
   try {
-    const r = await fetch(`${API_BASE}/api/auth/refresh`, {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({refresh_token: refreshToken})
+    const r = await fetch(`${API_BASE}/api/credits/balance`, {
+      headers: { 'Authorization': 'Bearer ' + token }
     });
+    if (!r.ok) return null;
     const d = await r.json();
-    if (d.access_token) {
-      localStorage.setItem('edux_auth_token', d.access_token);
-      localStorage.setItem('edux_refresh_token', d.refresh_token);
-      localStorage.setItem('edux_token_expires_at', String(Date.now() + (d.expires_in || 3600) * 1000));
-      return d.access_token;
-    }
+    return d.balance ?? d.credits ?? null;
   } catch (e) {
-    console.error('Token refresh failed:', e);
+    return null;
   }
-  return token;
 }
 
 async function confirmPayment() {
@@ -76,43 +73,35 @@ async function confirmPayment() {
     return;
   }
 
-  const params = new URLSearchParams(window.location.search);
-  let gateway, reference, transaction_id;
+  // Polar fulfils via webhook, not via this page. There are no gateway
+  // query params to read. We just poll the balance briefly: the webhook
+  // usually lands 1–3 seconds after checkout completes.
+  const before = await getBalance(token);
+  let current = before;
+  let waited = 0;
+  const maxWaitMs = 15000;
+  const stepMs = 1500;
 
-  if (params.get('trxref') || (params.get('reference') && !params.get('tx_ref'))) {
-    gateway = 'paystack';
-    reference = params.get('reference') || params.get('trxref');
-  } else if (params.get('tx_ref')) {
-    gateway = 'flutterwave';
-    reference = params.get('tx_ref');
-    transaction_id = params.get('transaction_id');
-  } else {
-    render(`<div class="icon">⚠️</div><h1>No payment details found</h1><p>If you just completed a purchase, check your balance below.</p><a class="btn" href="/pricing">Back to Pricing</a>`);
-    return;
+  render(`<div class="spinner"></div><h1>Finalising your credits…</h1>
+    <p>Your payment is confirmed. We're waiting for the credit to appear.</p>`);
+
+  while (waited < maxWaitMs) {
+    await new Promise(r => setTimeout(r, stepMs));
+    waited += stepMs;
+    current = await getBalance(token);
+    if (current !== null && (before === null || current > before)) break;
   }
 
-  try {
-    const res = await fetch(`${API_BASE}/api/payments/verify-and-credit`, {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token},
-      body: JSON.stringify({gateway, reference, transaction_id})
-    });
-    const data = await res.json();
-
-    if (res.ok && data.ok) {
-      const balanceLine = data.balance !== undefined ? data.balance : data.new_balance;
-      render(`<div class="icon">✅</div><h1>Payment confirmed</h1>
-        <p>Your credits have been added.</p>
-        <div class="balance">💎 ${balanceLine} credits</div>
-        <a class="btn" href="/stats">Start Analyzing</a>`);
-    } else {
-      render(`<div class="icon">⚠️</div><h1>We couldn't confirm this automatically</h1>
-        <p>${data.error || 'Please contact support with your payment reference.'}</p>
-        <p style="margin-top:.5rem;font-size:.75rem;color:#94A3B8">Reference: ${reference}</p>
-        <a class="btn" href="/pricing">Back to Pricing</a>`);
-    }
-  } catch (e) {
-    render(`<div class="icon">⚠️</div><h1>Network error</h1><p>Please refresh this page.</p>`);
+  if (current !== null) {
+    render(`<div class="icon">✅</div><h1>Payment confirmed</h1>
+      <p>Your credits have been added.</p>
+      <div class="balance">💎 ${current} credits</div>
+      <a class="btn" href="/stats">Start Analyzing</a>`);
+  } else {
+    // Balance fetch itself failed (network/auth), not "credits not yet added".
+    render(`<div class="icon">⚠️</div><h1>Payment confirmed</h1>
+      <p>Your credits will appear in your balance shortly.</p>
+      <a class="btn" href="/stats">Go to Dashboard</a>`);
   }
 }
 

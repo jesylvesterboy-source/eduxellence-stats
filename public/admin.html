@@ -49,6 +49,7 @@ tr.clickable:hover{background:var(--of)}
 .badge.suspended{background:rgba(220,38,38,.1);color:var(--err)}
 .badge.gateway-paystack{background:rgba(30,107,255,.1);color:var(--bl)}
 .badge.gateway-flutterwave{background:rgba(245,158,11,.12);color:var(--warn)}
+.badge.gateway-polar{background:rgba(16,185,129,.12);color:#10b981}
 
 .pagination{display:flex;gap:.5rem;padding:1rem 1.4rem;justify-content:flex-end}
 .pg-btn{padding:.4rem .8rem;border:1.5px solid var(--bd);border-radius:8px;background:var(--wh);font-size:.8rem;cursor:pointer;font-weight:600}
@@ -79,7 +80,6 @@ tr.clickable:hover{background:var(--of)}
 </head>
 <body>
 
-<!-- ===== UPDATED NAV WITH LOGOUT BUTTON ===== -->
 <nav class="nav">
   <div><span class="nav-logo">Eduxellence<span>.</span></span><span class="nav-badge">SUPER ADMIN</span></div>
   <div style="display:flex;align-items:center;gap:.75rem">
@@ -156,13 +156,6 @@ tr.clickable:hover{background:var(--of)}
   </div>
 </div>
 
-<!-- ===== SUPABASE JS SDK =====
-     CRITICAL FIX: admin.html previously used its own custom token/refresh
-     scheme (edux_auth_token / edux_refresh_token / edux_token_expires_at)
-     that only login.html wrote to — and never loaded the Supabase SDK at
-     all. Now unified with stats.html's approach: always ask the SDK for
-     the current session directly, so login state is consistent no matter
-     which page someone signed in from. -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
@@ -181,7 +174,6 @@ async function getSupabaseToken() {
   return data.session.access_token;
 }
 
-// ===== ADDED: Logout function =====
 async function adminLogout() {
   try { await supabaseClient.auth.signOut(); } catch (e) {}
   window.location.href = '/login';
@@ -286,7 +278,6 @@ function clearFilters() {
   loadUsers();
 }
 
-// ── Wire filter controls ──
 ['filter-status', 'filter-plan', 'filter-date-from', 'filter-date-to'].forEach(id => {
   document.getElementById(id).addEventListener('change', () => { currentPage = 1; loadUsers(); });
 });
