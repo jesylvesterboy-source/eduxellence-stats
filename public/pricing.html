@@ -181,6 +181,8 @@ footer a{color:var(--tl)}
 // ============================================================
 // MULTILANGUAGE SETUP
 // ============================================================
+// NOTE: French (fr) and Spanish (es) translations are machine-drafted.
+// Review and correct before launching to international users.
 const ml = new MultilanguageJS({
   languages: ["en", "fr", "es"],
   defaultLanguage: "en",
@@ -223,31 +225,7 @@ const ml = new MultilanguageJS({
       footer_text: "Free Statistical Analysis Platform",
       footer_home: "Home",
       footer_stats: "Run Analysis",
-      footer_contact: "Contact",
-      // Dynamic labels
-      free: "Free",
-      credits: "Credits",
-      buy_now: "Buy Now",
-      most_popular: "Most Popular",
-      choose: "Choose",
-      analyses_per_month: "analyses/month",
-      unlimited: "Unlimited analyses (fair use)",
-      loading_error: "Could not load pricing. Please refresh.",
-      // Plan names (from backend)
-      plan_student: "Student Plan",
-      plan_researcher: "Researcher Plan",
-      plan_professional: "Professional Plan",
-      // Plan features (from backend)
-      feat_ai: "AI interpretations",
-      feat_all_tests: "All 8 statistical tests",
-      feat_export: "Excel/Word/PDF export",
-      feat_everything_student: "Everything in Student",
-      feat_advanced: "Advanced exports",
-      feat_priority: "Priority support",
-      feat_everything_researcher: "Everything in Researcher",
-      feat_unlimited: "Unlimited analyses (fair use)",
-      feat_priority_proc: "Priority processing",
-      feat_api: "API access"
+      footer_contact: "Contact"
     },
     "fr": {
       nav_stats: "Analyse Statistique",
@@ -287,28 +265,7 @@ const ml = new MultilanguageJS({
       footer_text: "Plateforme d'Analyse Statistique Gratuite",
       footer_home: "Accueil",
       footer_stats: "Lancer une Analyse",
-      footer_contact: "Contact",
-      free: "Gratuit",
-      credits: "Crédits",
-      buy_now: "Acheter",
-      most_popular: "Le Plus Populaire",
-      choose: "Choisir",
-      analyses_per_month: "analyses/mois",
-      unlimited: "Analyses illimitées (usage équitable)",
-      loading_error: "Impossible de charger les tarifs. Veuillez actualiser.",
-      plan_student: "Forfait Étudiant",
-      plan_researcher: "Forfait Chercheur",
-      plan_professional: "Forfait Professionnel",
-      feat_ai: "Interprétations IA",
-      feat_all_tests: "Les 8 tests statistiques",
-      feat_export: "Export Excel/Word/PDF",
-      feat_everything_student: "Tout ce qui est dans Étudiant",
-      feat_advanced: "Exports avancés",
-      feat_priority: "Support prioritaire",
-      feat_everything_researcher: "Tout ce qui est dans Chercheur",
-      feat_unlimited: "Analyses illimitées (usage équitable)",
-      feat_priority_proc: "Traitement prioritaire",
-      feat_api: "Accès API"
+      footer_contact: "Contact"
     },
     "es": {
       nav_stats: "Análisis Estadístico",
@@ -348,28 +305,7 @@ const ml = new MultilanguageJS({
       footer_text: "Plataforma de Análisis Estadístico Gratuita",
       footer_home: "Inicio",
       footer_stats: "Ejecutar Análisis",
-      footer_contact: "Contacto",
-      free: "Gratis",
-      credits: "Créditos",
-      buy_now: "Comprar",
-      most_popular: "Más Popular",
-      choose: "Elegir",
-      analyses_per_month: "análisis/mes",
-      unlimited: "Análisis ilimitados (uso justo)",
-      loading_error: "No se pudieron cargar los precios. Actualiza la página.",
-      plan_student: "Plan Estudiante",
-      plan_researcher: "Plan Investigador",
-      plan_professional: "Plan Profesional",
-      feat_ai: "Interpretaciones IA",
-      feat_all_tests: "Las 8 pruebas estadísticas",
-      feat_export: "Exportación Excel/Word/PDF",
-      feat_everything_student: "Todo lo del plan Estudiante",
-      feat_advanced: "Exportaciones avanzadas",
-      feat_priority: "Soporte prioritario",
-      feat_everything_researcher: "Todo lo del plan Investigador",
-      feat_unlimited: "Análisis ilimitados (uso justo)",
-      feat_priority_proc: "Procesamiento prioritario",
-      feat_api: "Acceso API"
+      footer_contact: "Contacto"
     }
   }
 });
@@ -385,8 +321,6 @@ if (savedLang && ['en', 'fr', 'es'].includes(savedLang)) {
 function setSiteLanguage(lang) {
   ml.setLanguage(lang);
   localStorage.setItem('edux_lang', lang);
-  // Re-render dynamic content with new translations
-  loadPricing();
 }
 
 // Sync the dropdown to the active language on page load
@@ -397,61 +331,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ============================================================
-// DYNAMIC TRANSLATION HELPERS
-// ============================================================
-
-// Map backend keys (from pricing.py CREDIT_LABELS) to translation keys
-const testKeyToI18n = {
-  cleaning: 'test_cleaning',
-  descriptive: 'test_descriptive',
-  chi_square: 'test_chi_square',
-  correlation: 'test_correlation',
-  t_test: 'test_t_test',
-  mann_whitney: 'test_mann_whitney',
-  anova: 'test_anova',
-  kruskal_wallis: 'test_kruskal_wallis',
-  regression: 'test_regression',
-  multiple_regression: 'test_multiple_regression',
-  logistic_regression: 'test_logistic_regression',
-  pca: 'test_pca',
-  factor_analysis: 'test_factor_analysis',
-  arima: 'test_arima',
-  reliability: 'test_reliability',
-  thesis_package: 'test_thesis_package',
-  ai_interpretation: 'test_ai_interpretation',
-  export_docx: 'test_export_docx',
-  export_pdf: 'test_export_pdf',
-  export_xlsx: 'test_export_xlsx'
-};
-
-// Map English plan feature strings (from SUBSCRIPTION_PLANS) to i18n keys
-const featureMap = {
-  "AI interpretations": "feat_ai",
-  "All 8 statistical tests": "feat_all_tests",
-  "Excel/Word/PDF export": "feat_export",
-  "Everything in Student": "feat_everything_student",
-  "Advanced exports": "feat_advanced",
-  "Priority support": "feat_priority",
-  "Everything in Researcher": "feat_everything_researcher",
-  "Unlimited analyses (fair use)": "feat_unlimited",
-  "Priority processing": "feat_priority_proc",
-  "API access": "feat_api"
-};
-
-// Map English plan names to i18n keys
-const planNameMap = {
-  "Student Plan": "plan_student",
-  "Researcher Plan": "plan_researcher",
-  "Professional Plan": "plan_professional"
-};
-
-function t(key) {
-  const lang = ml.getActiveLanguage() || 'en';
-  return ml.translations[lang]?.[key] || ml.translations['en']?.[key] || key;
-}
-
-// ============================================================
-// SUPABASE CLIENT
+// SUPABASE CLIENT (unchanged)
 // ============================================================
 const SUPABASE_URL = 'https://uvmmottlccuxvfmwckuf.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV2bW1vdHRsY2N1eHZmbXdja3VmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk3ODQxMzIsImV4cCI6MjA5NzM2MDEzMn0.e4789311KYwC-YXOuPheW9AXIIYRzT-te6YfNnnNdnk';
@@ -499,7 +379,7 @@ async function loadPricing(){
     renderPacks(d.credit_packs, d.currency);
     renderSubs(d.subscriptions, d.currency);
   }catch(e){
-    document.getElementById('price-table').innerHTML = `<div class="loading">${t('loading_error')}</div>`;
+    document.getElementById('price-table').innerHTML = `<div class="loading" data-i18n="loading_error">Could not load pricing. Please refresh.</div>`;
   }
 }
 
@@ -523,22 +403,18 @@ function renderPriceTable(tests){
   order.forEach(key => {
     const t = testMap[key];
     if (t) {
-      const i18nKey = testKeyToI18n[key];
-      const label = i18nKey ? t(i18nKey) : t.label;
       html += `<div class="price-row">
-        <div class="pr-label">${label}</div>
-        <div class="pr-price ${t.free?'free':''}">${t.free? t('free') : t.display_price}</div>
+        <div class="pr-label">${t.label}</div>
+        <div class="pr-price ${t.free?'free':''}">${t.free?'Free':t.display_price}</div>
       </div>`;
     }
   });
 
   tests.forEach(t => {
     if (!order.includes(t.key)) {
-      const i18nKey = testKeyToI18n[t.key];
-      const label = i18nKey ? t(i18nKey) : t.label;
       html += `<div class="price-row">
-        <div class="pr-label">${label}</div>
-        <div class="pr-price ${t.free?'free':''}">${t.free? t('free') : t.display_price}</div>
+        <div class="pr-label">${t.label}</div>
+        <div class="pr-price ${t.free?'free':''}">${t.free?'Free':t.display_price}</div>
       </div>`;
     }
   });
@@ -551,40 +427,24 @@ function renderPacks(packs, currency){
     <div class="pack-card ${p.badge && p.badge.includes('Best')?'best':''}">
       ${p.badge?`<div class="pack-badge">${p.badge}</div>`:''}
       <div class="pack-credits">${p.credits}</div>
-      <div class="pack-label">${t('credits')}</div>
+      <div class="pack-label">Credits</div>
       <div class="pack-price">${p.display_price}</div>
-      <button class="pack-btn" onclick="buyPack('${p.id}')">${t('buy_now')}</button>
+      <button class="pack-btn" onclick="buyPack('${p.id}')">Buy Now</button>
     </div>`).join('');
 }
 
 function renderSubs(plans, currency){
-  document.getElementById('sub-grid').innerHTML = plans.map(p=>{
-    // Translate plan name: backend sends "Student Plan" etc.
-    const planName = planNameMap[p.name] ? t(planNameMap[p.name]) : p.name;
-    // Translate features
-    const features = p.features.map(f => {
-      const key = featureMap[f];
-      return `<div class="sub-feat">${key ? t(key) : f}</div>`;
-    }).join('');
-    // Translate analyses per month
-    let analysesText;
-    if (p.analyses_per_month === -1) {
-      analysesText = t('unlimited');
-    } else {
-      analysesText = `${p.analyses_per_month} ${t('analyses_per_month')}`;
-    }
-    return `
+  document.getElementById('sub-grid').innerHTML = plans.map(p=>`
     <div class="sub-card ${p.key==='researcher'?'popular':''}">
-      ${p.key==='researcher'?`<div class="sub-popular-badge">${t('most_popular')}</div>`:''}
-      <div class="sub-name">${planName}</div>
+      ${p.key==='researcher'?'<div class="sub-popular-badge">Most Popular</div>':''}
+      <div class="sub-name">${p.name}</div>
       <div class="sub-price">${p.display_price}</div>
       <div class="sub-features">
-        ${features}
-        <div class="sub-feat">${analysesText}</div>
+        ${p.features.map(f=>`<div class="sub-feat">${f}</div>`).join('')}
+        <div class="sub-feat">${p.analyses_per_month===-1?'Unlimited analyses (fair use)':p.analyses_per_month+' analyses/month'}</div>
       </div>
-      <button class="sub-btn" onclick="subscribePlan('${p.key}')">${t('choose')} ${planName}</button>
-    </div>`;
-  }).join('');
+      <button class="sub-btn" onclick="subscribePlan('${p.key}')">Choose ${p.name}</button>
+    </div>`).join('');
 }
 
 async function buyPack(packId){
