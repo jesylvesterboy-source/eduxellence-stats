@@ -290,6 +290,7 @@ footer strong{color:rgba(255,255,255,.75)}
   <p style="margin-top:.2rem"><a href="/" data-i18n="footer_home">Home</a> · <a href="/stats" data-i18n="footer_stats">Statistical Analysis</a> · <a href="/upload" data-i18n="footer_upload">Data Cleaner</a> · <a href="https://eduxellence.org/#contact" data-i18n="footer_contact">Contact</a></p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const translations = {
   en: {
@@ -681,8 +682,18 @@ const API_BASE = (() => {
   return 'https://Eduxellence-eduxellence-api.hf.space';
 })();
 
-function getAuthToken() {
-  return localStorage.getItem('edux_auth_token') || null;
+const SUPABASE_URL = 'https://uvmmottlccuxvfmwckuf.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV2bW1vdHRsY2N1eHZmbXdja3VmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk3ODQxMzIsImV4cCI6MjA5NzM2MDEzMn0.e4789311KYwC-YXOuPheW9AXIIYRzT-te6YfNnnNdnk';
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+async function getAuthToken() {
+  try {
+    const { data, error } = await supabaseClient.auth.getSession();
+    if (error || !data?.session) return null;
+    return data.session.access_token;
+  } catch (e) {
+    return null;
+  }
 }
 
 function getStoredEmail() {
@@ -731,20 +742,15 @@ async function handleLogin() {
   error.classList.remove('show');
 
   try {
-    const r = await fetch(`${API_BASE}/api/auth/login`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password })
-    });
-    const d = await r.json();
-    if (!r.ok || d.error) {
-      error.textContent = d.error || t('login_invalid');
+    const { data, error: authError } = await supabaseClient.auth.signInWithPassword({ email, password });
+    if (authError) {
+      error.textContent = authError.message || t('login_invalid');
       error.classList.add('show');
-      btn.disabled = false; btn.textContent = t('login_btn');
+      btn.disabled = false;
+      btn.textContent = t('login_btn');
       return;
     }
-    if (d.token) {
-      localStorage.setItem('edux_auth_token', d.token);
+    if (data.session) {
       localStorage.setItem('edux_user_email', email);
       closeLoginModal();
       showToast(t('signed_in'));
@@ -753,11 +759,12 @@ async function handleLogin() {
       error.textContent = t('login_no_token');
       error.classList.add('show');
     }
-  } catch(e) {
-    error.textContent = t('network_error', {msg: e.message});
+  } catch (e) {
+    error.textContent = t('network_error', { msg: e.message });
     error.classList.add('show');
   }
-  btn.disabled = false; btn.textContent = t('login_btn');
+  btn.disabled = false;
+  btn.textContent = t('login_btn');
 }
 
 const ALL_TESTS = [
@@ -1092,7 +1099,7 @@ async function runThesis() {
     return;
   }
   if (!S.fileData) { showToast(t('select_data_first')); return; }
-  const token = getAuthToken();
+  const token = await getAuthToken();
   const userEmail = getStoredEmail();
   const isAdmin = isAdminUser(userEmail);
   if (!isAdmin && !token) { showLoginModal(t('login_need')); return; }
@@ -1162,7 +1169,7 @@ async function runThesis() {
     try {
       const params = buildParamsForTest(testId);
       const headers = { 'Content-Type': 'application/json' };
-      const authToken = getAuthToken();
+      const authToken = await getAuthToken();
       if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
       const requestBody = { meta_path: S.metaPath, analysis_type: testId, params, file_data: S.fileData };
       const controller = new AbortController();
@@ -1318,7 +1325,7 @@ async function exportThesis(format) {
   try {
     showToast(t('export_loading', {format}));
     const headers = { 'Content-Type': 'application/json' };
-    const authToken = getAuthToken();
+    const authToken = await getAuthToken();
     if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
     const r = await fetch(exportUrl, {
       method: 'POST', headers,
@@ -1370,6 +1377,13 @@ function animateProgress(barId, pctId, dur) {
 
 document.getElementById('login-password').addEventListener('keydown', function(e) { if (e.key === 'Enter') handleLogin(); });
 document.getElementById('login-email').addEventListener('keydown', function(e) { if (e.key === 'Enter') document.getElementById('login-password').focus(); });
+
+(async () => {
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  if (session?.user?.email) {
+    localStorage.setItem('edux_user_email', session.user.email);
+  }
+})();
 
 initLanguage();
 </script>
