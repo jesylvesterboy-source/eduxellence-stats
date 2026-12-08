@@ -270,12 +270,12 @@ footer a{color:var(--tl)}footer strong{color:rgba(255,255,255,.75)}
 <nav class="nav">
   <a class="nav-logo" href="https://eduxellence.org">Eduxellence<span>.</span></a>
   <div class="nav-links">
-    <a href="https://eduxellence.org">Home</a>
-    <a href="https://clean.eduxellence.org">Data Cleaner</a>
-    <a href="https://eduxellence.org/services">Services</a>
-    <button class="nav-refer" onclick="openReferralModal()">🎁 Refer</button>
-    <a href="/pricing" style="color:rgba(255,255,255,.65);font-size:.85rem;font-weight:500;transition:color .15s">💰 Pricing</a>
-    <a href="https://eduxellence.org/#contact" class="nav-cta">Book Audit</a>
+    <a href="https://eduxellence.org" data-i18n="nav_home">Home</a>
+    <a href="https://clean.eduxellence.org" data-i18n="nav_cleaner">Data Cleaner</a>
+    <a href="https://eduxellence.org/services" data-i18n="nav_services">Services</a>
+    <button class="nav-refer" onclick="openReferralModal()" data-i18n="nav_refer">🎁 Refer</button>
+    <a href="/pricing" style="color:rgba(255,255,255,.65);font-size:.85rem;font-weight:500;transition:color .15s" data-i18n="nav_pricing">💰 Pricing</a>
+    <a href="https://eduxellence.org/#contact" class="nav-cta" data-i18n="nav_audit">Book Audit</a>
   </div>
   <div class="nav-user" id="navUser">
     <span id="balance-pill" class="balance-pill" style="display:none" onclick="window.location.href='/pricing'"></span>
@@ -285,15 +285,15 @@ footer a{color:var(--tl)}footer strong{color:rgba(255,255,255,.75)}
       <option value="fr" style="color:#000">Français</option>
       <option value="es" style="color:#000">Español</option>
     </select>
-    <button class="nav-login-btn" id="navLoginBtn" onclick="openLoginModal()">🔑 Sign In</button>
-    <button class="nav-logout-btn" id="navLogoutBtn" onclick="logoutUser()" style="display:none;">Sign Out</button>
+    <button class="nav-login-btn" id="navLoginBtn" onclick="openLoginModal()" data-i18n="nav_signin">🔑 Sign In</button>
+    <button class="nav-logout-btn" id="navLogoutBtn" onclick="logoutUser()" style="display:none;" data-i18n="nav_signout">Sign Out</button>
   </div>
 </nav>
 
 <section class="hero">
-  <div class="h-badge">✦ Free Statistical Tool</div>
-  <h1>Professional Stats Analysis<br><span>In Your Browser.</span></h1>
-  <p class="hero-sub">Upload data · Auto assumption checking · Publication-ready charts · APA-formatted tables · Plain-English interpretation. Free.</p>
+  <div class="h-badge" data-i18n="hero_badge">✦ Free Statistical Tool</div>
+  <h1><span data-i18n="hero_title_1" style="color:inherit">Professional Stats Analysis</span><br><span data-i18n="hero_title_2">In Your Browser.</span></h1>
+  <p class="hero-sub" data-i18n="hero_sub">Upload data · Auto assumption checking · Publication-ready charts · APA-formatted tables · Plain-English interpretation. Free.</p>
   <div class="tp">
     <span>📊 Descriptive</span><span>🔲 Chi-Square</span><span>⚖️ T-Test</span>
     <span>📈 ANOVA</span><span>🔗 Correlation</span><span>📉 Regression</span>
@@ -307,15 +307,15 @@ footer a{color:var(--tl)}footer strong{color:rgba(255,255,255,.75)}
 
 <!-- STEP BAR -->
 <div class="sb">
-  <div class="si"><div class="sc active" id="sc1">1</div><span class="sl-label active" id="sl1">Upload</span></div>
+  <div class="si"><div class="sc active" id="sc1">1</div><span class="sl-label active" id="sl1" data-i18n="step_1">Upload</span></div>
   <div class="ss" id="sep1"></div>
-  <div class="si"><div class="sc" id="sc2">2</div><span class="sl-label" id="sl2">Choose Test</span></div>
+  <div class="si"><div class="sc" id="sc2">2</div><span class="sl-label" id="sl2" data-i18n="step_2">Choose Test</span></div>
   <div class="ss" id="sep2"></div>
-  <div class="si"><div class="sc" id="sc3">3</div><span class="sl-label" id="sl3">Variables</span></div>
+  <div class="si"><div class="sc" id="sc3">3</div><span class="sl-label" id="sl3" data-i18n="step_3">Variables</span></div>
   <div class="ss" id="sep3"></div>
-  <div class="si"><div class="sc" id="sc4">4</div><span class="sl-label" id="sl4">Assumptions</span></div>
+  <div class="si"><div class="sc" id="sc4">4</div><span class="sl-label" id="sl4" data-i18n="step_4">Assumptions</span></div>
   <div class="ss" id="sep4"></div>
-  <div class="si"><div class="sc" id="sc5">5</div><span class="sl-label" id="sl5">Results</span></div>
+  <div class="si"><div class="sc" id="sc5">5</div><span class="sl-label" id="sl5" data-i18n="step_5">Results</span></div>
 </div>
 
 <!-- S1: UPLOAD -->
@@ -541,13 +541,64 @@ footer a{color:var(--tl)}footer strong{color:rgba(255,255,255,.75)}
 // launching to international users.
 const translations = {
   en: {
-    page_title: "Statistical Analysis Tool — Eduxellence Analytics"
+    page_title: "Statistical Analysis Tool — Eduxellence Analytics",
+    nav_home: "Home",
+    nav_cleaner: "Data Cleaner",
+    nav_services: "Services",
+    nav_refer: "🎁 Refer",
+    nav_pricing: "💰 Pricing",
+    nav_audit: "Book Audit",
+    nav_signin: "🔑 Sign In",
+    nav_signout: "Sign Out",
+    hero_badge: "✦ Free Statistical Tool",
+    hero_title_1: "Professional Stats Analysis",
+    hero_title_2: "In Your Browser.",
+    hero_sub: "Upload data · Auto assumption checking · Publication-ready charts · APA-formatted tables · Plain-English interpretation. Free.",
+    step_1: "Upload",
+    step_2: "Choose Test",
+    step_3: "Variables",
+    step_4: "Assumptions",
+    step_5: "Results"
   },
   fr: {
-    page_title: "Outil d'Analyse Statistique — Eduxellence Analytics"
+    page_title: "Outil d'Analyse Statistique — Eduxellence Analytics",
+    nav_home: "Accueil",
+    nav_cleaner: "Nettoyage de Données",
+    nav_services: "Services",
+    nav_refer: "🎁 Parrainer",
+    nav_pricing: "💰 Tarifs",
+    nav_audit: "Réserver un Audit",
+    nav_signin: "🔑 Connexion",
+    nav_signout: "Déconnexion",
+    hero_badge: "✦ Outil Statistique Gratuit",
+    hero_title_1: "Analyse Statistique Professionnelle",
+    hero_title_2: "Dans Votre Navigateur.",
+    hero_sub: "Téléchargez vos données · Vérification automatique des hypothèses · Graphiques prêts à publier · Tableaux au format APA · Interprétation en langage clair. Gratuit.",
+    step_1: "Télécharger",
+    step_2: "Choisir le Test",
+    step_3: "Variables",
+    step_4: "Hypothèses",
+    step_5: "Résultats"
   },
   es: {
-    page_title: "Herramienta de Análisis Estadístico — Eduxellence Analytics"
+    page_title: "Herramienta de Análisis Estadístico — Eduxellence Analytics",
+    nav_home: "Inicio",
+    nav_cleaner: "Limpieza de Datos",
+    nav_services: "Servicios",
+    nav_refer: "🎁 Referir",
+    nav_pricing: "💰 Precios",
+    nav_audit: "Reservar Auditoría",
+    nav_signin: "🔑 Iniciar Sesión",
+    nav_signout: "Cerrar Sesión",
+    hero_badge: "✦ Herramienta Estadística Gratuita",
+    hero_title_1: "Análisis Estadístico Profesional",
+    hero_title_2: "En Tu Navegador.",
+    hero_sub: "Sube datos · Verificación automática de supuestos · Gráficos listos para publicar · Tablas en formato APA · Interpretación en lenguaje claro. Gratis.",
+    step_1: "Subir",
+    step_2: "Elegir Prueba",
+    step_3: "Variables",
+    step_4: "Supuestos",
+    step_5: "Resultados"
   }
 };
 
@@ -557,7 +608,7 @@ function safeGetLang() {
   try { return localStorage.getItem('edux_lang'); } catch (e) { return null; }
 }
 function safeSetLang(lang) {
-  try { localStorage.setItem('edux_lang', lang); } catch (e) { /* private mode / blocked storage */ }
+  try { localStorage.setItem('edux_lang', lang); } catch (e) { /* storage blocked */ }
 }
 
 function t(key) {
