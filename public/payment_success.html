@@ -66,6 +66,44 @@ async function getBalance(token) {
   }
 }
 
+async function checkAgain() {
+  const token = await getValidToken();
+  if (!token) {
+    render(`<div class="icon">🔒</div><h1>Session expired</h1><p>Please sign in again to see your balance.</p><a class="btn" href="/login">Sign In</a>`);
+    return;
+  }
+
+  const before = await getBalance(token);
+
+  render(`<div class="spinner"></div><h1>Checking…</h1>
+    <p>Looking for your credits.</p>`);
+
+  let current = before;
+  let waited = 0;
+  const maxMs = 30000;
+  const stepMs = 1500;
+
+  while (waited < maxMs) {
+    await new Promise(r => setTimeout(r, stepMs));
+    waited += stepMs;
+    current = await getBalance(token);
+    if (current !== null && (before === null || current > before)) break;
+  }
+
+  if (current !== null && current > (before || 0)) {
+    render(`<div class="icon">✅</div><h1>Credits arrived!</h1>
+      <p>Your credits have been added.</p>
+      <div class="balance">💎 ${current} credits</div>
+      <a class="btn" href="/stats">Start Analyzing</a>`);
+  } else {
+    render(`<div class="icon">⏳</div><h1>Still processing</h1>
+      <p>Your payment is confirmed but the credit hasn't landed yet. This is rare — please wait another minute and try again, or contact support.</p>
+      <button class="btn" onclick="checkAgain()" style="background:#1E6BFF;color:#fff;border:none;cursor:pointer;font-family:inherit">🔄 Check Again</button>
+      <a class="btn" href="https://eduxellence.org/#contact" style="background:transparent;color:#64748B;border:1.5px solid #E2E8F0;margin-top:.5rem">Contact Support</a>
+      <a class="btn" href="/stats" style="background:transparent;color:#64748B;border:1.5px solid #E2E8F0;margin-top:.5rem">Go to Dashboard</a>`);
+  }
+}
+
 async function confirmPayment() {
   const token = await getValidToken();
   if (!token) {
@@ -77,31 +115,41 @@ async function confirmPayment() {
   // query params to read. We just poll the balance briefly: the webhook
   // usually lands 1–3 seconds after checkout completes.
   const before = await getBalance(token);
-  let current = before;
-  let waited = 0;
-  const maxWaitMs = 15000;
-  const stepMs = 1500;
+
+  async function pollForCredits(maxMs) {
+    let current = before;
+    let waited = 0;
+    const stepMs = 1500;
+
+    while (waited < maxMs) {
+      await new Promise(r => setTimeout(r, stepMs));
+      waited += stepMs;
+      current = await getBalance(token);
+      if (current !== null && (before === null || current > before)) return current;
+    }
+    return current;
+  }
 
   render(`<div class="spinner"></div><h1>Finalising your credits…</h1>
     <p>Your payment is confirmed. We're waiting for the credit to appear.</p>`);
 
-  while (waited < maxWaitMs) {
-    await new Promise(r => setTimeout(r, stepMs));
-    waited += stepMs;
-    current = await getBalance(token);
-    if (current !== null && (before === null || current > before)) break;
-  }
+  // First pass: 60 seconds (covers even slow webhook deliveries)
+  const current = await pollForCredits(60000);
 
-  if (current !== null) {
+  if (current !== null && (before === null || current > before)) {
     render(`<div class="icon">✅</div><h1>Payment confirmed</h1>
       <p>Your credits have been added.</p>
       <div class="balance">💎 ${current} credits</div>
       <a class="btn" href="/stats">Start Analyzing</a>`);
   } else {
-    // Balance fetch itself failed (network/auth), not "credits not yet added".
-    render(`<div class="icon">⚠️</div><h1>Payment confirmed</h1>
-      <p>Your credits will appear in your balance shortly.</p>
-      <a class="btn" href="/stats">Go to Dashboard</a>`);
+    // After 60s the credit still hasn't appeared. Show a reassuring message
+    // and a "Check again" button that polls for another 30 seconds.
+    render(`<div class="icon">⏳</div><h1>Payment confirmed</h1>
+      <p>Your credits are on the way. This is normal — most payments process instantly, but some take up to a minute.</p>
+      <div class="balance">💎 ${current !== null ? current : '—'} credits</div>
+      <button class="btn" onclick="checkAgain()" style="background:#1E6BFF;color:#fff;border:none;cursor:pointer;font-family:inherit">🔄 Check Again</button>
+      <p style="margin-top:1rem;font-size:.8rem;color:#64748B">If your credits still don't appear after another minute, <a href="https://eduxellence.org/#contact" style="color:#1E6BFF">contact support</a> with your payment reference.</p>
+      <a class="btn" href="/stats" style="background:transparent;color:#64748B;border:1.5px solid #E2E8F0;margin-top:.5rem">Go to Dashboard</a>`);
   }
 }
 
