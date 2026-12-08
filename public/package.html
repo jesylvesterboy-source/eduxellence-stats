@@ -1171,7 +1171,7 @@ async function runThesis() {
       const headers = { 'Content-Type': 'application/json' };
       const authToken = await getAuthToken();
       if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
-      const requestBody = { meta_path: S.metaPath, analysis_type: testId, params, file_data: S.fileData };
+      const requestBody = { meta_path: S.metaPath, analysis_type: testId, params, file_data: S.fileData, language: activeLang };
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 45000);
       const r = await fetch(`${API_BASE}/api/analyze`, {

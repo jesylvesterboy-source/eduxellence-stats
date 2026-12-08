@@ -1622,7 +1622,8 @@ async function runAnalysis(){
         analysis_type:S.test,
         params:S.params,
         ai_mode:S.aiMode,
-        file_data:S.fileData
+        file_data:S.fileData,
+        language:activeLang
       })
     });
     const d=await r.json(); clearInterval(tm); hideP("anpw"); document.getElementById("btn-run").disabled=false;
