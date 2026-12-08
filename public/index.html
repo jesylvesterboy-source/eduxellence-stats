@@ -4,35 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- PRIMARY SEO METADATA -->
-<title>Eduxellence Analytics — Free Online Statistical Analysis & Data Cleaning Tools</title>
+<title data-i18n="page_title">Eduxellence Analytics — Free Online Statistical Analysis & Data Cleaning Tools</title>
 <meta name="description" content="Free professional data cleaning and statistical analysis tools in your browser. Run Chi-Square, T-Test, ANOVA, Regression, PCA, Factor Analysis & ARIMA with APA tables, charts, and plain-English interpretations.">
 <meta name="keywords" content="statistical analysis online, data cleaner, APA tables generator, chi-square calculator, t-test calculator, ANOVA online, regression analysis tool, factor analysis online, thesis data analysis, Eduxellence Analytics">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://stats.eduxellence.org">
 
-<!-- OPEN GRAPH / FACEBOOK -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://stats.eduxellence.org">
 <meta property="og:title" content="Eduxellence Analytics — Free Online Statistical Analysis & Data Cleaning Tools">
 <meta property="og:description" content="Clean messy data and run 12 research-grade statistical tests online. Instant APA tables, interactive charts, and clear interpretations for students, researchers, and data teams.">
 <meta property="og:image" content="https://eduxellence.org/og-image.jpg">
 
-<!-- TWITTER CARD -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://stats.eduxellence.org">
 <meta name="twitter:title" content="Eduxellence Analytics — Free Online Statistical Analysis & Data Cleaning Tools">
 <meta name="twitter:description" content="Clean messy data and run 12 research-grade statistical tests online. Instant APA tables, interactive charts, and clear interpretations.">
 <meta name="twitter:image" content="https://eduxellence.org/og-image.jpg">
 
-<!-- ICONS & ASSETS -->
 <link rel="icon" type="image/x-icon" href="https://eduxellence.org/Eduxellence.ico">
 <link rel="apple-touch-icon" href="https://eduxellence.org/Eduxellence.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-<!-- STRUCTURED DATA (JSON-LD) -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -45,27 +40,15 @@
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "All",
       "description": "Browser-based data cleaning and statistical analysis software offering APA-formatted outputs, interactive visualizations, and automated assumption checking.",
-      "offers": {
-        "@type": "Offer",
-        "price": "0.00",
-        "priceCurrency": "USD"
-      },
-      "creator": {
-        "@type": "Organization",
-        "name": "Eduxellence Analytics",
-        "url": "https://eduxellence.org"
-      }
+      "offers": { "@type": "Offer", "price": "0.00", "priceCurrency": "USD" },
+      "creator": { "@type": "Organization", "name": "Eduxellence Analytics", "url": "https://eduxellence.org" }
     },
     {
       "@type": "SoftwareApplication",
       "name": "Eduxellence Data Cleaner & Statistical Tools",
       "operatingSystem": "Web Browser",
       "applicationCategory": "BusinessApplication",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "128"
-      },
+      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "128" },
       "featureList": [
         "11-Stage Automated Data Cleaning",
         "12 Research-Grade Statistical Tests",
@@ -89,7 +72,6 @@ html{scroll-behavior:smooth}
 body{font-family:'DM Sans',system-ui,sans-serif;background:var(--of);color:var(--tx);line-height:1.6}
 a{color:var(--bl);text-decoration:none}a:hover{text-decoration:underline}
 
-/* NAV */
 .nav{background:var(--ny);height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;position:sticky;top:0;z-index:100}
 .hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;background:none;border:none;cursor:pointer;padding:8px;z-index:110}
 .hamburger span{width:22px;height:2px;background:#fff;transition:all .25s}
@@ -102,8 +84,9 @@ a{color:var(--bl);text-decoration:none}a:hover{text-decoration:underline}
 .nav-links a{color:rgba(255,255,255,.65);font-size:.875rem;font-weight:500;transition:color .15s}
 .nav-links a:hover{color:#fff;text-decoration:none}
 .nav-cta{background:var(--tl)!important;color:var(--ny)!important;padding:6px 16px;border-radius:20px;font-weight:600!important}
+.lang-select{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:4px 10px;font-size:.72rem;cursor:pointer;font-family:'DM Sans',sans-serif}
+.lang-select option{color:#000}
 
-/* HERO */
 .hero{background:linear-gradient(135deg,var(--ny) 0%,var(--ny2) 100%);padding:5rem 2rem 6rem;text-align:center;position:relative;overflow:hidden}
 .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% -20%,rgba(30,107,255,.25) 0%,transparent 60%);pointer-events:none}
 .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(15,201,160,.12);border:1px solid rgba(15,201,160,.3);color:var(--tl);font-size:.78rem;font-weight:600;padding:5px 16px;border-radius:20px;margin-bottom:1.5rem;letter-spacing:.05em;text-transform:uppercase}
@@ -115,7 +98,6 @@ a{color:var(--bl);text-decoration:none}a:hover{text-decoration:underline}
 .hs-num{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--tl)}
 .hs-lbl{font-size:.8rem;color:rgba(255,255,255,.55);margin-top:2px}
 
-/* TOOLS GRID */
 .tools{max-width:1000px;margin:-3rem auto 5rem;padding:0 1.5rem;position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
 .tool-card{background:var(--wh);border-radius:24px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.12);display:flex;flex-direction:column}
 .tool-header{padding:2rem 2rem 1.5rem}
@@ -136,13 +118,11 @@ a{color:var(--bl);text-decoration:none}a:hover{text-decoration:underline}
 .free-tag{display:inline-block;background:rgba(22,163,74,.1);border:1px solid rgba(22,163,74,.25);color:var(--ok);font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:10px;margin-bottom:.75rem}
 .premium-tag{display:inline-block;background:linear-gradient(135deg,rgba(217,119,6,.15),rgba(217,119,6,.05));border:1px solid rgba(217,119,6,.3);color:var(--wn);font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:10px;margin-bottom:.75rem}
 
-/* SECTIONS */
 .section{max-width:960px;margin:0 auto 5rem;padding:0 1.5rem}
 .sec-label{text-align:center;font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--bl);margin-bottom:.75rem}
 .sec-title{font-family:'Syne',sans-serif;font-size:clamp(1.5rem,3vw,2.25rem);font-weight:800;color:var(--tx);text-align:center;margin-bottom:.75rem;letter-spacing:-.5px}
 .sec-sub{text-align:center;color:var(--sl);max-width:500px;margin:0 auto 3rem;font-size:.95rem}
 
-/* TESTS GRID */
 .tests-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
 .test-item{background:var(--wh);border:1px solid var(--bd);border-radius:14px;padding:1.25rem;transition:box-shadow .15s}
 .test-item:hover{box-shadow:0 4px 16px rgba(0,0,0,.08)}
@@ -153,7 +133,6 @@ a{color:var(--bl);text-decoration:none}a:hover{text-decoration:underline}
 .free{background:rgba(22,163,74,.1);color:var(--ok)}
 .pay{background:rgba(30,107,255,.1);color:var(--bl)}
 
-/* PRICING GRID */
 .pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
 .price-card{background:var(--wh);border:1.5px solid var(--bd);border-radius:16px;padding:1.5rem;text-align:center}
 .price-card.highlight{border-color:var(--bl);box-shadow:0 4px 20px rgba(30,107,255,.15)}
@@ -165,7 +144,6 @@ a{color:var(--bl);text-decoration:none}a:hover{text-decoration:underline}
 .pay-per-use{color:var(--bl);font-weight:700}
 .premium-price{color:var(--wn);font-weight:700}
 
-/* THESIS PACKAGE CARD */
 .thesis-card{background:linear-gradient(135deg,var(--ny),var(--ny2));border:2px solid var(--tl);border-radius:24px;padding:2.5rem 3rem;text-align:center;margin:3rem auto;max-width:800px;box-shadow:0 12px 40px rgba(0,0,0,.15)}
 .thesis-card h3{font-family:'Syne',sans-serif;font-size:clamp(1.3rem,2.5vw,1.8rem);font-weight:800;color:#fff;margin-bottom:.75rem}
 .thesis-card p{color:rgba(255,255,255,.7);font-size:.95rem;line-height:1.7;margin-bottom:1.25rem}
@@ -177,7 +155,6 @@ a{color:var(--bl);text-decoration:none}a:hover{text-decoration:underline}
 .thesis-btn{display:inline-flex;align-items:center;gap:10px;background:var(--tl);color:var(--ny);font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;padding:.9rem 2.5rem;border-radius:12px;border:none;cursor:pointer;transition:all .2s;text-decoration:none}
 .thesis-btn:hover{background:#0DB890;transform:translateY(-2px);box-shadow:0 6px 24px rgba(15,201,160,.35);text-decoration:none;color:var(--ny)}
 
-/* STEPS */
 .steps-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.5rem}
 .step{background:var(--wh);border:1px solid var(--bd);border-radius:16px;padding:1.75rem 1.5rem;position:relative;overflow:hidden}
 .step-n{font-family:'Syne',sans-serif;font-size:4rem;font-weight:800;color:rgba(30,107,255,.07);position:absolute;top:.25rem;right:1rem;line-height:1}
@@ -185,7 +162,6 @@ a{color:var(--bl);text-decoration:none}a:hover{text-decoration:underline}
 .step-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--tx);margin-bottom:.35rem}
 .step-desc{font-size:.83rem;color:var(--sl);line-height:1.6}
 
-/* CTA */
 .cta{background:linear-gradient(135deg,var(--ny) 0%,var(--ny2) 100%);padding:4rem 2rem;text-align:center}
 .cta h2{font-family:'Syne',sans-serif;font-size:clamp(1.5rem,3vw,2.25rem);font-weight:800;color:#fff;margin-bottom:.75rem}
 .cta p{color:rgba(255,255,255,.6);max-width:480px;margin:0 auto 2rem}
@@ -195,7 +171,6 @@ a{color:var(--bl);text-decoration:none}a:hover{text-decoration:underline}
 .btn-gh{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);color:#fff;font-family:'Syne',sans-serif;font-weight:600;font-size:.95rem;padding:.85rem 2rem;border-radius:10px;border:1px solid rgba(255,255,255,.2);text-decoration:none;transition:all .15s}
 .btn-gh:hover{background:rgba(255,255,255,.16);text-decoration:none}
 
-/* SUPPORT */
 #contact{scroll-margin-top:80px}
 .support-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;max-width:640px;margin:0 auto}
 .support-card{display:flex;flex-direction:column;align-items:center;gap:.25rem;background:var(--wh);border:1px solid var(--bd);border-radius:16px;padding:1.5rem 1.25rem;text-align:center;color:var(--tx);min-height:44px;transition:box-shadow .15s,border-color .15s}
@@ -205,7 +180,6 @@ a{color:var(--bl);text-decoration:none}a:hover{text-decoration:underline}
 .support-lbl{font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sl)}
 .support-val{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--tx);overflow-wrap:anywhere}
 
-/* FOOTER */
 footer{background:var(--ny);color:rgba(255,255,255,.45);text-align:center;padding:2rem;font-size:.83rem;border-top:1px solid rgba(255,255,255,.06)}
 footer a{color:var(--tl)}
 footer strong{color:rgba(255,255,255,.75)}
@@ -229,265 +203,716 @@ footer strong{color:rgba(255,255,255,.75)}
 <header class="nav">
   <a class="logo" href="/" aria-label="Eduxellence Analytics Home">Eduxellence<span>.</span></a>
   <nav class="nav-links" id="navLinks">
-    <a href="/stats">Statistical Analysis</a>
-    <a href="/upload">Data Cleaner</a>
-    <a href="https://eduxellence.org/services" target="_blank" rel="noopener">Services</a>
-    <a href="/referrals">🎁 Refer</a>
-    <a href="/pricing">💰 Pricing</a>
-    <a href="https://eduxellence.org/#contact" target="_blank" rel="noopener" class="nav-cta">Book Audit</a>
+    <a href="/stats" data-i18n="nav_stats">Statistical Analysis</a>
+    <a href="/upload" data-i18n="nav_upload">Data Cleaner</a>
+    <a href="https://eduxellence.org/services" target="_blank" rel="noopener" data-i18n="nav_services">Services</a>
+    <a href="/referrals" data-i18n="nav_refer">🎁 Refer</a>
+    <a href="/pricing" data-i18n="nav_pricing">💰 Pricing</a>
+    <a href="https://eduxellence.org/#contact" target="_blank" rel="noopener" class="nav-cta" data-i18n="nav_cta">Book Audit</a>
   </nav>
+  <select id="lang-switcher" class="lang-select" onchange="setSiteLanguage(this.value)" style="margin-left:1rem">
+    <option value="en">English</option>
+    <option value="fr">Français</option>
+    <option value="es">Español</option>
+  </select>
   <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
     <span></span><span></span><span></span>
   </button>
 </header>
 
 <main>
-  <!-- HERO -->
   <section class="hero">
-    <div class="badge">✦ Start Free · No Installation · Optional Sign-in</div>
-    <h1>Research-Grade Data Tools<br><span>For Everyone.</span></h1>
-    <p class="hero-sub">Clean messy datasets and run professional statistical analysis directly in your browser. Built by Eduxellence Analytics for researchers, students, and data teams.</p>
+    <div class="badge" data-i18n="hero_badge">✦ Start Free · No Installation · Optional Sign-in</div>
+    <h1><span data-i18n="hero_title_1">Research-Grade Data Tools</span><br><span data-i18n="hero_title_2">For Everyone.</span></h1>
+    <p class="hero-sub" data-i18n="hero_sub">Clean messy datasets and run professional statistical analysis directly in your browser. Built by Eduxellence Analytics for researchers, students, and data teams.</p>
     <div class="hero-stats">
-      <div class="hs"><div class="hs-num">12</div><div class="hs-lbl">Statistical Tests</div></div>
-      <div class="hs"><div class="hs-num">$0</div><div class="hs-lbl">Cost to Start</div></div>
-      <div class="hs"><div class="hs-num">APA</div><div class="hs-lbl">Formatted Output</div></div>
-      <div class="hs"><div class="hs-num">30s</div><div class="hs-lbl">Time to Results</div></div>
+      <div class="hs"><div class="hs-num">12</div><div class="hs-lbl" data-i18n="hs_tests">Statistical Tests</div></div>
+      <div class="hs"><div class="hs-num">$0</div><div class="hs-lbl" data-i18n="hs_cost">Cost to Start</div></div>
+      <div class="hs"><div class="hs-num">APA</div><div class="hs-lbl" data-i18n="hs_apa">Formatted Output</div></div>
+      <div class="hs"><div class="hs-num">30s</div><div class="hs-lbl" data-i18n="hs_time">Time to Results</div></div>
     </div>
   </section>
 
-  <!-- TOOLS GRID -->
   <section class="tools" aria-label="Core Tools">
-    <!-- Stats Tool -->
     <article class="tool-card">
       <div class="tool-header">
         <div class="tool-icon icon-blue" aria-hidden="true">📊</div>
-        <h2 class="tool-name">Statistical Analysis</h2>
-        <p class="tool-desc">Upload your dataset and run any of 12 professional statistical tests. Get publication-ready charts, APA-formatted tables, assumption checks, and plain-English interpretation — instantly.</p>
+        <h2 class="tool-name" data-i18n="tool_stats_name">Statistical Analysis</h2>
+        <p class="tool-desc" data-i18n="tool_stats_desc">Upload your dataset and run any of 12 professional statistical tests. Get publication-ready charts, APA-formatted tables, assumption checks, and plain-English interpretation — instantly.</p>
         <div class="tool-features">
-          <div class="tf">Chi-Square, T-Test, ANOVA</div>
-          <div class="tf">Correlation &amp; Linear Regression</div>
-          <div class="tf">Logistic Regression &amp; PCA</div>
-          <div class="tf">Factor Analysis &amp; ARIMA</div>
-          <div class="tf">Mann-Whitney &amp; Kruskal-Wallis</div>
-          <div class="tf">Auto assumption checking</div>
-          <div class="tf">APA citation + interpretation</div>
-          <div class="tf">Download Excel report</div>
+          <div class="tf" data-i18n="tool_stats_f1">Chi-Square, T-Test, ANOVA</div>
+          <div class="tf" data-i18n="tool_stats_f2">Correlation &amp; Linear Regression</div>
+          <div class="tf" data-i18n="tool_stats_f3">Logistic Regression &amp; PCA</div>
+          <div class="tf" data-i18n="tool_stats_f4">Factor Analysis &amp; ARIMA</div>
+          <div class="tf" data-i18n="tool_stats_f5">Mann-Whitney &amp; Kruskal-Wallis</div>
+          <div class="tf" data-i18n="tool_stats_f6">Auto assumption checking</div>
+          <div class="tf" data-i18n="tool_stats_f7">APA citation + interpretation</div>
+          <div class="tf" data-i18n="tool_stats_f8">Download Excel report</div>
         </div>
       </div>
       <div class="tool-footer">
-        <a href="/stats" class="tool-btn tb-blue">📊 Open Statistical Analysis →</a>
+        <a href="/stats" class="tool-btn tb-blue" data-i18n="tool_stats_cta">📊 Open Statistical Analysis →</a>
       </div>
     </article>
 
-    <!-- Cleaner Tool -->
     <article class="tool-card">
       <div class="tool-header">
         <div class="tool-icon icon-teal" aria-hidden="true">🧹</div>
-        <span class="free-tag">FREE</span>
-        <h2 class="tool-name">Data Cleaner</h2>
-        <p class="tool-desc">Upload a messy CSV or Excel file and download a perfectly cleaned version in seconds. Handles duplicates, missing values, mixed dates, currency symbols, inconsistent categories, and outliers.</p>
+        <span class="free-tag" data-i18n="tool_clean_free">FREE</span>
+        <h2 class="tool-name" data-i18n="tool_clean_name">Data Cleaner</h2>
+        <p class="tool-desc" data-i18n="tool_clean_desc">Upload a messy CSV or Excel file and download a perfectly cleaned version in seconds. Handles duplicates, missing values, mixed dates, currency symbols, inconsistent categories, and outliers.</p>
         <div class="tool-features">
-          <div class="tf">11 automated cleaning stages</div>
-          <div class="tf">Mixed date format standardisation</div>
-          <div class="tf">Currency symbol stripping</div>
-          <div class="tf">Duplicate row removal</div>
-          <div class="tf">Outlier flagging</div>
-          <div class="tf">Download cleaned Excel + audit report</div>
+          <div class="tf" data-i18n="tool_clean_f1">11 automated cleaning stages</div>
+          <div class="tf" data-i18n="tool_clean_f2">Mixed date format standardisation</div>
+          <div class="tf" data-i18n="tool_clean_f3">Currency symbol stripping</div>
+          <div class="tf" data-i18n="tool_clean_f4">Duplicate row removal</div>
+          <div class="tf" data-i18n="tool_clean_f5">Outlier flagging</div>
+          <div class="tf" data-i18n="tool_clean_f6">Download cleaned Excel + audit report</div>
         </div>
       </div>
       <div class="tool-footer">
-        <a href="/upload" class="tool-btn tb-teal">🧹 Open Data Cleaner →</a>
+        <a href="/upload" class="tool-btn tb-teal" data-i18n="tool_clean_cta">🧹 Open Data Cleaner →</a>
       </div>
     </article>
   </section>
 
-  <!-- STATISTICAL TESTS -->
   <section class="section">
-    <div class="sec-label">What You Can Run</div>
-    <h2 class="sec-title">12 Professional Statistical Tests</h2>
-    <p class="sec-sub">From simple descriptives to advanced modelling — all with automatic assumption checking and APA formatting.</p>
+    <div class="sec-label" data-i18n="tests_label">What You Can Run</div>
+    <h2 class="sec-title" data-i18n="tests_title">12 Professional Statistical Tests</h2>
+    <p class="sec-sub" data-i18n="tests_sub">From simple descriptives to advanced modelling — all with automatic assumption checking and APA formatting.</p>
     <div class="tests-grid">
-      <div class="test-item"><div class="ti-icon" aria-hidden="true">📊</div><h3 class="ti-name">Descriptive Statistics</h3><p class="ti-desc">Mean, SD, skewness, histograms, boxplots, Q-Q plots, pie charts.</p><span class="ti-badge free">Free</span></div>
-      <div class="test-item"><div class="ti-icon" aria-hidden="true">🔲</div><h3 class="ti-name">Chi-Square Test</h3><p class="ti-desc">Test independence between two categorical variables. Cramér's V effect size.</p><span class="ti-badge pay">1 Credit</span></div>
-      <div class="test-item"><div class="ti-icon" aria-hidden="true">⚖️</div><h3 class="ti-name">Independent T-Test</h3><p class="ti-desc">Compare means between two groups. Cohen's d, 95% CI, violin plots.</p><span class="ti-badge pay">1 Credit</span></div>
-      <div class="test-item"><div class="ti-icon" aria-hidden="true">📈</div><h3 class="ti-name">One-Way ANOVA</h3><p class="ti-desc">Compare means across 3+ groups. η², Bonferroni post-hoc tests.</p><span class="ti-badge pay">2 Credits</span></div>
-      <div class="test-item"><div class="ti-icon" aria-hidden="true">🔗</div><h3 class="ti-name">Correlation</h3><p class="ti-desc">Pearson or Spearman. Heatmap, scatter matrix, bubble chart.</p><span class="ti-badge pay">1 Credit</span></div>
-      <div class="test-item"><div class="ti-icon" aria-hidden="true">📉</div><h3 class="ti-name">Linear Regression</h3><p class="ti-desc">Simple or multiple. R², coefficients, CI bands, residual plots.</p><span class="ti-badge pay">3 Credits</span></div>
-      <div class="test-item"><div class="ti-icon" aria-hidden="true">🔄</div><h3 class="ti-name">Logistic Regression</h3><p class="ti-desc">Binary classification. Odds ratios, confusion matrix, AUC-ROC.</p><span class="ti-badge pay">5 Credits</span></div>
-      <div class="test-item"><div class="ti-icon" aria-hidden="true">📐</div><h3 class="ti-name">PCA</h3><p class="ti-desc">Principal Component Analysis. Dimensionality reduction, variance explained.</p><span class="ti-badge pay">5 Credits</span></div>
-      <div class="test-item"><div class="ti-icon" aria-hidden="true">🧩</div><h3 class="ti-name">Factor Analysis</h3><p class="ti-desc">Uncover latent factors. Factor loadings, eigenvalues, scree plot.</p><span class="ti-badge pay">6 Credits</span></div>
-      <div class="test-item"><div class="ti-icon" aria-hidden="true">📈</div><h3 class="ti-name">ARIMA</h3><p class="ti-desc">Time series forecasting. ACF/PACF plots, forecast visualisation.</p><span class="ti-badge pay">8 Credits</span></div>
-      <div class="test-item"><div class="ti-icon" aria-hidden="true">🥊</div><h3 class="ti-name">Mann-Whitney U</h3><p class="ti-desc">Non-parametric alternative to T-Test. For non-normal or ordinal data.</p><span class="ti-badge pay">1 Credit</span></div>
-      <div class="test-item"><div class="ti-icon" aria-hidden="true">🏆</div><h3 class="ti-name">Kruskal-Wallis</h3><p class="ti-desc">Non-parametric ANOVA alternative for skewed distributions.</p><span class="ti-badge pay">2 Credits</span></div>
+      <div class="test-item"><div class="ti-icon" aria-hidden="true">📊</div><h3 class="ti-name" data-i18n="test_descriptive_name">Descriptive Statistics</h3><p class="ti-desc" data-i18n="test_descriptive_desc">Mean, SD, skewness, histograms, boxplots, Q-Q plots, pie charts.</p><span class="ti-badge free" data-i18n="badge_free">Free</span></div>
+      <div class="test-item"><div class="ti-icon" aria-hidden="true">🔲</div><h3 class="ti-name" data-i18n="test_chi_square_name">Chi-Square Test</h3><p class="ti-desc" data-i18n="test_chi_square_desc">Test independence between two categorical variables. Cramér's V effect size.</p><span class="ti-badge pay" data-i18n="badge_1_credit">1 Credit</span></div>
+      <div class="test-item"><div class="ti-icon" aria-hidden="true">⚖️</div><h3 class="ti-name" data-i18n="test_t_test_name">Independent T-Test</h3><p class="ti-desc" data-i18n="test_t_test_desc">Compare means between two groups. Cohen's d, 95% CI, violin plots.</p><span class="ti-badge pay" data-i18n="badge_1_credit">1 Credit</span></div>
+      <div class="test-item"><div class="ti-icon" aria-hidden="true">📈</div><h3 class="ti-name" data-i18n="test_anova_name">One-Way ANOVA</h3><p class="ti-desc" data-i18n="test_anova_desc">Compare means across 3+ groups. η², Bonferroni post-hoc tests.</p><span class="ti-badge pay" data-i18n="badge_2_credits">2 Credits</span></div>
+      <div class="test-item"><div class="ti-icon" aria-hidden="true">🔗</div><h3 class="ti-name" data-i18n="test_correlation_name">Correlation</h3><p class="ti-desc" data-i18n="test_correlation_desc">Pearson or Spearman. Heatmap, scatter matrix, bubble chart.</p><span class="ti-badge pay" data-i18n="badge_1_credit">1 Credit</span></div>
+      <div class="test-item"><div class="ti-icon" aria-hidden="true">📉</div><h3 class="ti-name" data-i18n="test_regression_name">Linear Regression</h3><p class="ti-desc" data-i18n="test_regression_desc">Simple or multiple. R², coefficients, CI bands, residual plots.</p><span class="ti-badge pay" data-i18n="badge_3_credits">3 Credits</span></div>
+      <div class="test-item"><div class="ti-icon" aria-hidden="true">📋</div><h3 class="ti-name" data-i18n="test_logistic_name">Logistic Regression</h3><p class="ti-desc" data-i18n="test_logistic_desc">Binary classification. Odds ratios, confusion matrix, AUC-ROC.</p><span class="ti-badge pay" data-i18n="badge_5_credits">5 Credits</span></div>
+      <div class="test-item"><div class="ti-icon" aria-hidden="true">📊</div><h3 class="ti-name" data-i18n="test_pca_name">PCA</h3><p class="ti-desc" data-i18n="test_pca_desc">Principal Component Analysis. Dimensionality reduction, variance explained.</p><span class="ti-badge pay" data-i18n="badge_5_credits">5 Credits</span></div>
+      <div class="test-item"><div class="ti-icon" aria-hidden="true">🔬</div><h3 class="ti-name" data-i18n="test_factor_name">Factor Analysis</h3><p class="ti-desc" data-i18n="test_factor_desc">Uncover latent factors. Factor loadings, eigenvalues, scree plot.</p><span class="ti-badge pay" data-i18n="badge_6_credits">6 Credits</span></div>
+      <div class="test-item"><div class="ti-icon" aria-hidden="true">📈</div><h3 class="ti-name" data-i18n="test_arima_name">ARIMA</h3><p class="ti-desc" data-i18n="test_arima_desc">Time series forecasting. ACF/PACF plots, forecast visualisation.</p><span class="ti-badge pay" data-i18n="badge_8_credits">8 Credits</span></div>
+      <div class="test-item"><div class="ti-icon" aria-hidden="true">🥊</div><h3 class="ti-name" data-i18n="test_mann_whitney_name">Mann-Whitney U</h3><p class="ti-desc" data-i18n="test_mann_whitney_desc">Non-parametric alternative to T-Test. For non-normal or ordinal data.</p><span class="ti-badge pay" data-i18n="badge_1_credit">1 Credit</span></div>
+      <div class="test-item"><div class="ti-icon" aria-hidden="true">🏆</div><h3 class="ti-name" data-i18n="test_kruskal_wallis_name">Kruskal-Wallis</h3><p class="ti-desc" data-i18n="test_kruskal_wallis_desc">Non-parametric ANOVA alternative for skewed distributions.</p><span class="ti-badge pay" data-i18n="badge_2_credits">2 Credits</span></div>
     </div>
   </section>
 
-  <!-- THESIS PACKAGE SECTION -->
   <section class="section">
-    <div class="sec-label">Complete Research Package</div>
+    <div class="sec-label" data-i18n="thesis_label">Complete Research Package</div>
     <div class="thesis-card">
-      <span class="premium-tag" style="margin-bottom:1rem">🎓 Premium Package</span>
-      <h3>Full Research / Thesis Package</h3>
-      <p>Everything you need to complete your thesis, dissertation, or research project — all analyses, reports, and interpretations in one comprehensive package.</p>
-      <div class="price-big">12 Credits <span>($12 USD)</span></div>
+      <span class="premium-tag" style="margin-bottom:1rem" data-i18n="thesis_badge">🎓 Premium Package</span>
+      <h3 data-i18n="thesis_title">Full Research / Thesis Package</h3>
+      <p data-i18n="thesis_desc">Everything you need to complete your thesis, dissertation, or research project — all analyses, reports, and interpretations in one comprehensive package.</p>
+      <div class="price-big" data-i18n="thesis_price">12 Credits ($12 USD)</div>
       <div class="thesis-features">
-        <div class="thesis-feat">All 12 Statistical Tests</div>
-        <div class="thesis-feat">APA-Formatted Reports</div>
-        <div class="thesis-feat">AI Interpretation</div>
-        <div class="thesis-feat">Word &amp; PDF Exports</div>
-        <div class="thesis-feat">Assumption Checks</div>
-        <div class="thesis-feat">Publication-Ready Charts</div>
+        <div class="thesis-feat" data-i18n="thesis_f1">All 12 Statistical Tests</div>
+        <div class="thesis-feat" data-i18n="thesis_f2">APA-Formatted Reports</div>
+        <div class="thesis-feat" data-i18n="thesis_f3">AI Interpretation</div>
+        <div class="thesis-feat" data-i18n="thesis_f4">Word &amp; PDF Exports</div>
+        <div class="thesis-feat" data-i18n="thesis_f5">Assumption Checks</div>
+        <div class="thesis-feat" data-i18n="thesis_f6">Publication-Ready Charts</div>
       </div>
-      <a href="/stats?package=thesis" class="thesis-btn">🚀 Start Thesis Package →</a>
-      <p style="font-size:.75rem;color:rgba(255,255,255,.4);margin-top:1rem">One click. All analyses. Complete report.</p>
+      <a href="/stats?package=thesis" class="thesis-btn" data-i18n="thesis_cta">🚀 Start Thesis Package →</a>
+      <p style="font-size:.75rem;color:rgba(255,255,255,.4);margin-top:1rem" data-i18n="thesis_foot">One click. All analyses. Complete report.</p>
     </div>
   </section>
 
-  <!-- HOW IT WORKS -->
   <section class="section">
-    <div class="sec-label">How It Works</div>
-    <h2 class="sec-title">From data to results in 4 steps</h2>
-    <p class="sec-sub">No Python, no SPSS, no spreadsheet formulas. Just upload and run.</p>
+    <div class="sec-label" data-i18n="how_label">How It Works</div>
+    <h2 class="sec-title" data-i18n="how_title">From data to results in 4 steps</h2>
+    <p class="sec-sub" data-i18n="how_sub">No Python, no SPSS, no spreadsheet formulas. Just upload and run.</p>
     <div class="steps-row">
-      <div class="step"><div class="step-n">1</div><div class="step-icon" aria-hidden="true">📂</div><h3 class="step-title">Upload your file</h3><p class="step-desc">CSV or Excel. Column types detected automatically. Up to 10 MB on the free tier.</p></div>
-      <div class="step"><div class="step-n">2</div><div class="step-icon" aria-hidden="true">🎯</div><h3 class="step-title">Choose your test</h3><p class="step-desc">We recommend the right test based on your data. Or pick from all 12 available tests.</p></div>
-      <div class="step"><div class="step-n">3</div><div class="step-icon" aria-hidden="true">✅</div><h3 class="step-title">Check assumptions</h3><p class="step-desc">Your data is automatically tested for normality, equal variance, outliers and more.</p></div>
-      <div class="step"><div class="step-n">4</div><div class="step-icon" aria-hidden="true">📊</div><h3 class="step-title">Get your results</h3><p class="step-desc">Charts, APA citation, coefficient tables, and a plain-English explanation — ready to copy into your paper.</p></div>
+      <div class="step"><div class="step-n">1</div><div class="step-icon" aria-hidden="true">📂</div><h3 class="step-title" data-i18n="step_1_title">Upload your file</h3><p class="step-desc" data-i18n="step_1_desc">CSV or Excel. Column types detected automatically. Up to 10 MB on the free tier.</p></div>
+      <div class="step"><div class="step-n">2</div><div class="step-icon" aria-hidden="true">🎯</div><h3 class="step-title" data-i18n="step_2_title">Choose your test</h3><p class="step-desc" data-i18n="step_2_desc">We recommend the right test based on your data. Or pick from all 12 available tests.</p></div>
+      <div class="step"><div class="step-n">3</div><div class="step-icon" aria-hidden="true">✅</div><h3 class="step-title" data-i18n="step_3_title">Check assumptions</h3><p class="step-desc" data-i18n="step_3_desc">Your data is automatically tested for normality, equal variance, outliers and more.</p></div>
+      <div class="step"><div class="step-n">4</div><div class="step-icon" aria-hidden="true">📊</div><h3 class="step-title" data-i18n="step_4_title">Get your results</h3><p class="step-desc" data-i18n="step_4_desc">Charts, APA citation, coefficient tables, and a plain-English explanation — ready to copy into your paper.</p></div>
     </div>
   </section>
 
-  <!-- PRICING -->
   <section class="section">
-    <div class="sec-label">Pricing</div>
-    <h2 class="sec-title">Start free. Pay only for what you need.</h2>
-    <p class="sec-sub">Descriptive statistics and data cleaning are always free. Advanced tests cost credits — buy packs or subscribe for unlimited access.</p>
+    <div class="sec-label" data-i18n="pricing_label">Pricing</div>
+    <h2 class="sec-title" data-i18n="pricing_title">Start free. Pay only for what you need.</h2>
+    <p class="sec-sub" data-i18n="pricing_sub">Descriptive statistics and data cleaning are always free. Advanced tests cost credits — buy packs or subscribe for unlimited access.</p>
     <div class="pricing-grid">
       <div class="price-card">
-        <h3 class="pc-name">Data Cleaning</h3>
-        <div class="pc-price free-forever">Free</div>
-        <p class="pc-desc">Upload any CSV/Excel. Download cleaned file + audit report. No limits on runs.</p>
+        <h3 class="pc-name" data-i18n="pc_clean_name">Data Cleaning</h3>
+        <div class="pc-price free-forever" data-i18n="pc_clean_price">Free</div>
+        <p class="pc-desc" data-i18n="pc_clean_desc">Upload any CSV/Excel. Download cleaned file + audit report. No limits on runs.</p>
       </div>
       <div class="price-card">
-        <h3 class="pc-name">Descriptive Stats</h3>
-        <div class="pc-price free-forever">Free</div>
-        <p class="pc-desc">Full descriptive analysis — histograms, boxplots, frequency tables, Q-Q plots.</p>
+        <h3 class="pc-name" data-i18n="pc_desc_name">Descriptive Stats</h3>
+        <div class="pc-price free-forever" data-i18n="pc_desc_price">Free</div>
+        <p class="pc-desc" data-i18n="pc_desc_desc">Full descriptive analysis — histograms, boxplots, frequency tables, Q-Q plots.</p>
       </div>
       <div class="price-card highlight">
-        <h3 class="pc-name">Advanced Tests</h3>
-        <div class="pc-price pay-per-use">From 1 Credit</div>
-        <p class="pc-desc">T-Test, ANOVA, Regression, Logistic, PCA, Factor Analysis, ARIMA. Pay per test.</p>
+        <h3 class="pc-name" data-i18n="pc_adv_name">Advanced Tests</h3>
+        <div class="pc-price pay-per-use" data-i18n="pc_adv_price">From 1 Credit</div>
+        <p class="pc-desc" data-i18n="pc_adv_desc">T-Test, ANOVA, Regression, Logistic, PCA, Factor Analysis, ARIMA. Pay per test.</p>
       </div>
       <div class="price-card premium">
-        <h3 class="pc-name">Thesis Package</h3>
-        <div class="pc-price premium-price">12 Credits</div>
-        <p class="pc-desc">Full research package — all analyses, APA reports, interpretations, and exports.</p>
+        <h3 class="pc-name" data-i18n="pc_thesis_name">Thesis Package</h3>
+        <div class="pc-price premium-price" data-i18n="pc_thesis_price">12 Credits</div>
+        <p class="pc-desc" data-i18n="pc_thesis_desc">Full research package — all analyses, APA reports, interpretations, and exports.</p>
       </div>
     </div>
   </section>
 
-  <!-- CREDIT PACKS -->
   <section class="section" style="margin-bottom:3rem">
-    <div class="sec-label">Credit Packs</div>
-    <h2 class="sec-title">Buy credits. Never expire.</h2>
-    <p class="sec-sub">1 credit = $1 USD. Use them on any advanced test or the thesis package.</p>
+    <div class="sec-label" data-i18n="packs_label">Credit Packs</div>
+    <h2 class="sec-title" data-i18n="packs_title">Buy credits. Never expire.</h2>
+    <p class="sec-sub" data-i18n="packs_sub">1 credit = $1 USD. Use them on any advanced test or the thesis package.</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem">
       <div style="background:var(--wh);border:1px solid var(--bd);border-radius:16px;padding:1.25rem;text-align:center">
         <div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--tx)">5</div>
-        <div style="font-size:.78rem;color:var(--sl);margin-bottom:.5rem">Credits</div>
+        <div style="font-size:.78rem;color:var(--sl);margin-bottom:.5rem" data-i18n="packs_credits">Credits</div>
         <div style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--bl)">$5</div>
       </div>
       <div style="background:var(--wh);border:1.5px solid var(--tl);border-radius:16px;padding:1.25rem;text-align:center;position:relative">
-        <span style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--tl);color:var(--ny);font-size:.68rem;font-weight:700;padding:3px 12px;border-radius:20px;white-space:nowrap">Best Value</span>
+        <span style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--tl);color:var(--ny);font-size:.68rem;font-weight:700;padding:3px 12px;border-radius:20px;white-space:nowrap" data-i18n="packs_best">Best Value</span>
         <div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--tx)">25</div>
-        <div style="font-size:.78rem;color:var(--sl);margin-bottom:.5rem">Credits</div>
+        <div style="font-size:.78rem;color:var(--sl);margin-bottom:.5rem" data-i18n="packs_credits">Credits</div>
         <div style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--bl)">$20</div>
-        <div style="font-size:.7rem;color:var(--ok);margin-top:.25rem">Save 20%</div>
+        <div style="font-size:.7rem;color:var(--ok);margin-top:.25rem" data-i18n="packs_save20">Save 20%</div>
       </div>
       <div style="background:var(--wh);border:1px solid var(--bd);border-radius:16px;padding:1.25rem;text-align:center">
         <div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--tx)">60</div>
-        <div style="font-size:.78rem;color:var(--sl);margin-bottom:.5rem">Credits</div>
+        <div style="font-size:.78rem;color:var(--sl);margin-bottom:.5rem" data-i18n="packs_credits">Credits</div>
         <div style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--bl)">$45</div>
-        <div style="font-size:.7rem;color:var(--ok);margin-top:.25rem">Save 25%</div>
+        <div style="font-size:.7rem;color:var(--ok);margin-top:.25rem" data-i18n="packs_save25">Save 25%</div>
       </div>
       <div style="background:var(--wh);border:1px solid var(--bd);border-radius:16px;padding:1.25rem;text-align:center">
         <div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--tx)">150</div>
-        <div style="font-size:.78rem;color:var(--sl);margin-bottom:.5rem">Credits</div>
+        <div style="font-size:.78rem;color:var(--sl);margin-bottom:.5rem" data-i18n="packs_credits">Credits</div>
         <div style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--bl)">$100</div>
-        <div style="font-size:.7rem;color:var(--ok);margin-top:.25rem">Save 33%</div>
+        <div style="font-size:.7rem;color:var(--ok);margin-top:.25rem" data-i18n="packs_save33">Save 33%</div>
       </div>
     </div>
-    <p style="text-align:center;color:var(--sl);font-size:.78rem;margin-top:1rem">Credits never expire. Use them on any test, any time.</p>
+    <p style="text-align:center;color:var(--sl);font-size:.78rem;margin-top:1rem" data-i18n="packs_foot">Credits never expire. Use them on any test, any time.</p>
   </section>
 
-  <!-- LARGE FILE NOTICE -->
   <section class="section" style="margin-bottom:3rem">
     <div style="background:linear-gradient(135deg,rgba(217,119,6,.08),rgba(217,119,6,.04));border:1.5px solid rgba(217,119,6,.25);border-radius:20px;padding:2rem 2.5rem;display:flex;gap:1.5rem;align-items:flex-start;flex-wrap:wrap">
       <div style="font-size:2.5rem;flex-shrink:0" aria-hidden="true">📦</div>
       <div style="flex:1;min-width:240px">
-        <h3 style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.15rem;color:var(--tx);margin-bottom:.5rem">Working with files larger than 10 MB?</h3>
-        <p style="font-size:.9rem;color:var(--sl);line-height:1.65;margin-bottom:1rem">Our free tools run on serverless infrastructure with a 10 MB file limit. For research projects, large surveys, or enterprise datasets that exceed this, our expert team at Eduxellence Analytics handles the full pipeline — data cleaning, statistical modelling in R, Python, SPSS, or EViews, and a complete publication-ready report.</p>
-        <a href="https://eduxellence.org/#contact" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:var(--wn);color:#fff;font-family:'Syne',sans-serif;font-weight:700;font-size:.875rem;padding:.7rem 1.5rem;border-radius:10px;text-decoration:none;transition:all .15s" onmouseover="this.style.opacity='.88'" onmouseout="this.style.opacity='1'">📞 Book a Free Expert Consultation →</a>
+        <h3 style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.15rem;color:var(--tx);margin-bottom:.5rem" data-i18n="large_title">Working with files larger than 10 MB?</h3>
+        <p style="font-size:.9rem;color:var(--sl);line-height:1.65;margin-bottom:1rem" data-i18n="large_desc">Our free tools run on serverless infrastructure with a 10 MB file limit. For research projects, large surveys, or enterprise datasets that exceed this, our expert team at Eduxellence Analytics handles the full pipeline — data cleaning, statistical modelling in R, Python, SPSS, or EViews, and a complete publication-ready report.</p>
+        <a href="https://eduxellence.org/#contact" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:var(--wn);color:#fff;font-family:'Syne',sans-serif;font-weight:700;font-size:.875rem;padding:.7rem 1.5rem;border-radius:10px;text-decoration:none;transition:all .15s" data-i18n="large_cta">📞 Book a Free Expert Consultation →</a>
       </div>
     </div>
   </section>
 
-  <!-- CONTACT & SUPPORT -->
   <section class="section" id="contact" aria-labelledby="support-title">
-    <div class="sec-label">Contact &amp; Support</div>
-    <h2 class="sec-title" id="support-title">Need help or have a question?</h2>
-    <p class="sec-sub">Contact our support team for assistance, enquiries or feedback.</p>
+    <div class="sec-label" data-i18n="contact_label">Contact &amp; Support</div>
+    <h2 class="sec-title" id="support-title" data-i18n="contact_title">Need help or have a question?</h2>
+    <p class="sec-sub" data-i18n="contact_sub">Contact our support team for assistance, enquiries or feedback.</p>
     <div class="support-grid">
       <a class="support-card" href="tel:+2348135980311">
         <span class="support-ico" aria-hidden="true">📞</span>
-        <span class="support-lbl">Phone</span>
+        <span class="support-lbl" data-i18n="contact_phone">Phone</span>
         <span class="support-val">+234 813 598 0311</span>
       </a>
       <a class="support-card" href="mailto:eduxellencesolutions@gmail.com">
         <span class="support-ico" aria-hidden="true">✉️</span>
-        <span class="support-lbl">Email</span>
+        <span class="support-lbl" data-i18n="contact_email">Email</span>
         <span class="support-val">eduxellencesolutions@gmail.com</span>
       </a>
     </div>
   </section>
 
-  <!-- CTA -->
   <section class="cta">
-    <h2>Ready to analyse your data?</h2>
-    <p>Start with our free tools. For expert support on complex projects, we are one message away.</p>
+    <h2 data-i18n="cta_title">Ready to analyse your data?</h2>
+    <p data-i18n="cta_sub">Start with our free tools. For expert support on complex projects, we are one message away.</p>
     <div class="cta-btns">
-      <a href="/stats" class="btn-tl">📊 Run Statistical Analysis →</a>
-      <a href="https://eduxellence.org/#contact" target="_blank" rel="noopener" class="btn-gh">📞 Talk to an Expert</a>
+      <a href="/stats" class="btn-tl" data-i18n="cta_stats">📊 Run Statistical Analysis →</a>
+      <a href="https://eduxellence.org/#contact" target="_blank" rel="noopener" class="btn-gh" data-i18n="cta_expert">📞 Talk to an Expert</a>
     </div>
   </section>
 </main>
 
 <footer>
-  <p><strong>Eduxellence Analytics</strong> — Research-grade data tools, built free for the world.</p>
+  <p><strong>Eduxellence Analytics</strong> — <span data-i18n="footer_tagline">Research-grade data tools, built free for the world.</span></p>
   <p style="margin-top:.5rem">
-    <a href="/stats">Statistical Analysis</a> ·
-    <a href="/upload">Data Cleaner</a> ·
-    <a href="https://eduxellence.org/services" target="_blank" rel="noopener">Services</a> ·
-    <a href="https://eduxellence.org/#contact" target="_blank" rel="noopener">Contact</a> ·
+    <a href="/stats" data-i18n="footer_stats">Statistical Analysis</a> ·
+    <a href="/upload" data-i18n="footer_clean">Data Cleaner</a> ·
+    <a href="https://eduxellence.org/services" target="_blank" rel="noopener" data-i18n="footer_services">Services</a> ·
+    <a href="https://eduxellence.org/#contact" target="_blank" rel="noopener" data-i18n="footer_contact">Contact</a> ·
     <a href="https://github.com/eduxellence" target="_blank" rel="noopener">GitHub</a>
   </p>
-  <p style="margin-top:.5rem;font-size:.75rem">🔒 Files processed privately and deleted immediately · No account required · No data stored</p>
+  <p style="margin-top:.5rem;font-size:.75rem" data-i18n="footer_privacy">🔒 Files processed privately and deleted immediately · No account required · No data stored</p>
 </footer>
 
 <script>
-  const hamburgerBtn = document.getElementById('hamburgerBtn');
-  const navLinks = document.getElementById('navLinks');
-  hamburgerBtn.addEventListener('click', () => {
-    const isOpen = navLinks.classList.toggle('open');
-    hamburgerBtn.classList.toggle('open', isOpen);
-    hamburgerBtn.setAttribute('aria-expanded', isOpen);
+const translations = {
+  en: {
+    page_title: "Eduxellence Analytics — Free Online Statistical Analysis & Data Cleaning Tools",
+    nav_stats: "Statistical Analysis",
+    nav_upload: "Data Cleaner",
+    nav_services: "Services",
+    nav_refer: "🎁 Refer",
+    nav_pricing: "💰 Pricing",
+    nav_cta: "Book Audit",
+    hero_badge: "✦ Start Free · No Installation · Optional Sign-in",
+    hero_title_1: "Research-Grade Data Tools",
+    hero_title_2: "For Everyone.",
+    hero_sub: "Clean messy datasets and run professional statistical analysis directly in your browser. Built by Eduxellence Analytics for researchers, students, and data teams.",
+    hs_tests: "Statistical Tests",
+    hs_cost: "Cost to Start",
+    hs_apa: "Formatted Output",
+    hs_time: "Time to Results",
+    tool_stats_name: "Statistical Analysis",
+    tool_stats_desc: "Upload your dataset and run any of 12 professional statistical tests. Get publication-ready charts, APA-formatted tables, assumption checks, and plain-English interpretation — instantly.",
+    tool_stats_f1: "Chi-Square, T-Test, ANOVA",
+    tool_stats_f2: "Correlation & Linear Regression",
+    tool_stats_f3: "Logistic Regression & PCA",
+    tool_stats_f4: "Factor Analysis & ARIMA",
+    tool_stats_f5: "Mann-Whitney & Kruskal-Wallis",
+    tool_stats_f6: "Auto assumption checking",
+    tool_stats_f7: "APA citation + interpretation",
+    tool_stats_f8: "Download Excel report",
+    tool_stats_cta: "📊 Open Statistical Analysis →",
+    tool_clean_free: "FREE",
+    tool_clean_name: "Data Cleaner",
+    tool_clean_desc: "Upload a messy CSV or Excel file and download a perfectly cleaned version in seconds. Handles duplicates, missing values, mixed dates, currency symbols, inconsistent categories, and outliers.",
+    tool_clean_f1: "11 automated cleaning stages",
+    tool_clean_f2: "Mixed date format standardisation",
+    tool_clean_f3: "Currency symbol stripping",
+    tool_clean_f4: "Duplicate row removal",
+    tool_clean_f5: "Outlier flagging",
+    tool_clean_f6: "Download cleaned Excel + audit report",
+    tool_clean_cta: "🧹 Open Data Cleaner →",
+    tests_label: "What You Can Run",
+    tests_title: "12 Professional Statistical Tests",
+    tests_sub: "From simple descriptives to advanced modelling — all with automatic assumption checking and APA formatting.",
+    test_descriptive_name: "Descriptive Statistics",
+    test_descriptive_desc: "Mean, SD, skewness, histograms, boxplots, Q-Q plots, pie charts.",
+    test_chi_square_name: "Chi-Square Test",
+    test_chi_square_desc: "Test independence between two categorical variables. Cramér's V effect size.",
+    test_t_test_name: "Independent T-Test",
+    test_t_test_desc: "Compare means between two groups. Cohen's d, 95% CI, violin plots.",
+    test_anova_name: "One-Way ANOVA",
+    test_anova_desc: "Compare means across 3+ groups. η², Bonferroni post-hoc tests.",
+    test_correlation_name: "Correlation",
+    test_correlation_desc: "Pearson or Spearman. Heatmap, scatter matrix, bubble chart.",
+    test_regression_name: "Linear Regression",
+    test_regression_desc: "Simple or multiple. R², coefficients, CI bands, residual plots.",
+    test_logistic_name: "Logistic Regression",
+    test_logistic_desc: "Binary classification. Odds ratios, confusion matrix, AUC-ROC.",
+    test_pca_name: "PCA",
+    test_pca_desc: "Principal Component Analysis. Dimensionality reduction, variance explained.",
+    test_factor_name: "Factor Analysis",
+    test_factor_desc: "Uncover latent factors. Factor loadings, eigenvalues, scree plot.",
+    test_arima_name: "ARIMA",
+    test_arima_desc: "Time series forecasting. ACF/PACF plots, forecast visualisation.",
+    test_mann_whitney_name: "Mann-Whitney U",
+    test_mann_whitney_desc: "Non-parametric alternative to T-Test. For non-normal or ordinal data.",
+    test_kruskal_wallis_name: "Kruskal-Wallis",
+    test_kruskal_wallis_desc: "Non-parametric ANOVA alternative for skewed distributions.",
+    badge_free: "Free",
+    badge_1_credit: "1 Credit",
+    badge_2_credits: "2 Credits",
+    badge_3_credits: "3 Credits",
+    badge_5_credits: "5 Credits",
+    badge_6_credits: "6 Credits",
+    badge_8_credits: "8 Credits",
+    thesis_label: "Complete Research Package",
+    thesis_badge: "🎓 Premium Package",
+    thesis_title: "Full Research / Thesis Package",
+    thesis_desc: "Everything you need to complete your thesis, dissertation, or research project — all analyses, reports, and interpretations in one comprehensive package.",
+    thesis_price: "12 Credits ($12 USD)",
+    thesis_f1: "All 12 Statistical Tests",
+    thesis_f2: "APA-Formatted Reports",
+    thesis_f3: "AI Interpretation",
+    thesis_f4: "Word & PDF Exports",
+    thesis_f5: "Assumption Checks",
+    thesis_f6: "Publication-Ready Charts",
+    thesis_cta: "🚀 Start Thesis Package →",
+    thesis_foot: "One click. All analyses. Complete report.",
+    how_label: "How It Works",
+    how_title: "From data to results in 4 steps",
+    how_sub: "No Python, no SPSS, no spreadsheet formulas. Just upload and run.",
+    step_1_title: "Upload your file",
+    step_1_desc: "CSV or Excel. Column types detected automatically. Up to 10 MB on the free tier.",
+    step_2_title: "Choose your test",
+    step_2_desc: "We recommend the right test based on your data. Or pick from all 12 available tests.",
+    step_3_title: "Check assumptions",
+    step_3_desc: "Your data is automatically tested for normality, equal variance, outliers and more.",
+    step_4_title: "Get your results",
+    step_4_desc: "Charts, APA citation, coefficient tables, and a plain-English explanation — ready to copy into your paper.",
+    pricing_label: "Pricing",
+    pricing_title: "Start free. Pay only for what you need.",
+    pricing_sub: "Descriptive statistics and data cleaning are always free. Advanced tests cost credits — buy packs or subscribe for unlimited access.",
+    pc_clean_name: "Data Cleaning",
+    pc_clean_price: "Free",
+    pc_clean_desc: "Upload any CSV/Excel. Download cleaned file + audit report. No limits on runs.",
+    pc_desc_name: "Descriptive Stats",
+    pc_desc_price: "Free",
+    pc_desc_desc: "Full descriptive analysis — histograms, boxplots, frequency tables, Q-Q plots.",
+    pc_adv_name: "Advanced Tests",
+    pc_adv_price: "From 1 Credit",
+    pc_adv_desc: "T-Test, ANOVA, Regression, Logistic, PCA, Factor Analysis, ARIMA. Pay per test.",
+    pc_thesis_name: "Thesis Package",
+    pc_thesis_price: "12 Credits",
+    pc_thesis_desc: "Full research package — all analyses, APA reports, interpretations, and exports.",
+    packs_label: "Credit Packs",
+    packs_title: "Buy credits. Never expire.",
+    packs_sub: "1 credit = $1 USD. Use them on any advanced test or the thesis package.",
+    packs_credits: "Credits",
+    packs_best: "Best Value",
+    packs_save20: "Save 20%",
+    packs_save25: "Save 25%",
+    packs_save33: "Save 33%",
+    packs_foot: "Credits never expire. Use them on any test, any time.",
+    large_title: "Working with files larger than 10 MB?",
+    large_desc: "Our free tools run on serverless infrastructure with a 10 MB file limit. For research projects, large surveys, or enterprise datasets that exceed this, our expert team at Eduxellence Analytics handles the full pipeline — data cleaning, statistical modelling in R, Python, SPSS, or EViews, and a complete publication-ready report.",
+    large_cta: "📞 Book a Free Expert Consultation →",
+    contact_label: "Contact & Support",
+    contact_title: "Need help or have a question?",
+    contact_sub: "Contact our support team for assistance, enquiries or feedback.",
+    contact_phone: "Phone",
+    contact_email: "Email",
+    cta_title: "Ready to analyse your data?",
+    cta_sub: "Start with our free tools. For expert support on complex projects, we are one message away.",
+    cta_stats: "📊 Run Statistical Analysis →",
+    cta_expert: "📞 Talk to an Expert",
+    footer_tagline: "Research-grade data tools, built free for the world.",
+    footer_stats: "Statistical Analysis",
+    footer_clean: "Data Cleaner",
+    footer_services: "Services",
+    footer_contact: "Contact",
+    footer_privacy: "🔒 Files processed privately and deleted immediately · No account required · No data stored"
+  },
+  fr: {
+    page_title: "Eduxellence Analytics — Outils Gratuits d'Analyse Statistique et de Nettoyage de Données en Ligne",
+    nav_stats: "Analyse Statistique",
+    nav_upload: "Nettoyage de Données",
+    nav_services: "Services",
+    nav_refer: "🎁 Parrainer",
+    nav_pricing: "💰 Tarifs",
+    nav_cta: "Réserver un Audit",
+    hero_badge: "✦ Commencez Gratuitement · Sans Installation · Connexion Optionnelle",
+    hero_title_1: "Outils de Données de Qualité Recherche",
+    hero_title_2: "Pour Tous.",
+    hero_sub: "Nettoyez des jeux de données désordonnés et exécutez une analyse statistique professionnelle directement dans votre navigateur. Créé par Eduxellence Analytics pour les chercheurs, étudiants et équipes de données.",
+    hs_tests: "Tests Statistiques",
+    hs_cost: "Coût pour Démarrer",
+    hs_apa: "Sortie Formatée",
+    hs_time: "Temps jusqu'aux Résultats",
+    tool_stats_name: "Analyse Statistique",
+    tool_stats_desc: "Téléchargez votre jeu de données et exécutez l'un des 12 tests statistiques professionnels. Obtenez des graphiques prêts à publier, des tableaux au format APA, des vérifications d'hypothèses et une interprétation en langage clair — instantanément.",
+    tool_stats_f1: "Khi-deux, Test T, ANOVA",
+    tool_stats_f2: "Corrélation et Régression Linéaire",
+    tool_stats_f3: "Régression Logistique et ACP",
+    tool_stats_f4: "Analyse Factorielle et ARIMA",
+    tool_stats_f5: "Mann-Whitney et Kruskal-Wallis",
+    tool_stats_f6: "Vérification automatique des hypothèses",
+    tool_stats_f7: "Citation APA + interprétation",
+    tool_stats_f8: "Télécharger le rapport Excel",
+    tool_stats_cta: "📊 Ouvrir l'Analyse Statistique →",
+    tool_clean_free: "GRATUIT",
+    tool_clean_name: "Nettoyeur de Données",
+    tool_clean_desc: "Téléchargez un fichier CSV ou Excel désordonné et téléchargez une version parfaitement nettoyée en quelques secondes. Gère les doublons, les valeurs manquantes, les dates mixtes, les symboles monétaires, les catégories incohérentes et les valeurs aberrantes.",
+    tool_clean_f1: "11 étapes de nettoyage automatisées",
+    tool_clean_f2: "Normalisation des formats de date mixtes",
+    tool_clean_f3: "Suppression des symboles monétaires",
+    tool_clean_f4: "Suppression des lignes en double",
+    tool_clean_f5: "Signalement des valeurs aberrantes",
+    tool_clean_f6: "Télécharger l'Excel nettoyé + rapport d'audit",
+    tool_clean_cta: "🧹 Ouvrir le Nettoyeur de Données →",
+    tests_label: "Ce Que Vous Pouvez Exécuter",
+    tests_title: "12 Tests Statistiques Professionnels",
+    tests_sub: "Des descriptives simples à la modélisation avancée — tous avec vérification automatique des hypothèses et formatage APA.",
+    test_descriptive_name: "Statistiques Descriptives",
+    test_descriptive_desc: "Moyenne, écart-type, asymétrie, histogrammes, boîtes à moustaches, graphiques Q-Q, diagrammes circulaires.",
+    test_chi_square_name: "Test du Khi-deux",
+    test_chi_square_desc: "Teste l'indépendance entre deux variables catégorielles. Taille d'effet V de Cramér.",
+    test_t_test_name: "Test T Indépendant",
+    test_t_test_desc: "Compare les moyennes entre deux groupes. d de Cohen, IC à 95 %, diagrammes en violon.",
+    test_anova_name: "ANOVA à Un Facteur",
+    test_anova_desc: "Compare les moyennes sur 3+ groupes. η², tests post-hoc de Bonferroni.",
+    test_correlation_name: "Corrélation",
+    test_correlation_desc: "Pearson ou Spearman. Carte thermique, matrice de dispersion, graphique à bulles.",
+    test_regression_name: "Régression Linéaire",
+    test_regression_desc: "Simple ou multiple. R², coefficients, bandes d'IC, graphiques de résidus.",
+    test_logistic_name: "Régression Logistique",
+    test_logistic_desc: "Classification binaire. Rapports de cotes, matrice de confusion, AUC-ROC.",
+    test_pca_name: "ACP",
+    test_pca_desc: "Analyse en Composantes Principales. Réduction de dimensionnalité, variance expliquée.",
+    test_factor_name: "Analyse Factorielle",
+    test_factor_desc: "Découvrez les facteurs latents. Saturations factorielles, valeurs propres, graphique des valeurs propres.",
+    test_arima_name: "ARIMA",
+    test_arima_desc: "Prévision de séries temporelles. Graphiques ACF/PACF, visualisation des prévisions.",
+    test_mann_whitney_name: "U de Mann-Whitney",
+    test_mann_whitney_desc: "Alternative non paramétrique au Test T. Pour les données non normales ou ordinales.",
+    test_kruskal_wallis_name: "Kruskal-Wallis",
+    test_kruskal_wallis_desc: "Alternative non paramétrique à l'ANOVA pour les distributions asymétriques.",
+    badge_free: "Gratuit",
+    badge_1_credit: "1 Crédit",
+    badge_2_credits: "2 Crédits",
+    badge_3_credits: "3 Crédits",
+    badge_5_credits: "5 Crédits",
+    badge_6_credits: "6 Crédits",
+    badge_8_credits: "8 Crédits",
+    thesis_label: "Forfait de Recherche Complet",
+    thesis_badge: "🎓 Forfait Premium",
+    thesis_title: "Forfait Recherche / Thèse Complet",
+    thesis_desc: "Tout ce dont vous avez besoin pour terminer votre thèse, mémoire ou projet de recherche — toutes les analyses, rapports et interprétations dans un forfait complet.",
+    thesis_price: "12 Crédits (12 $ USD)",
+    thesis_f1: "Les 12 Tests Statistiques",
+    thesis_f2: "Rapports au Format APA",
+    thesis_f3: "Interprétation IA",
+    thesis_f4: "Exports Word et PDF",
+    thesis_f5: "Vérifications d'Hypothèses",
+    thesis_f6: "Graphiques Prêts à Publier",
+    thesis_cta: "🚀 Démarrer le Forfait Thèse →",
+    thesis_foot: "Un clic. Toutes les analyses. Rapport complet.",
+    how_label: "Comment Ça Marche",
+    how_title: "Des données aux résultats en 4 étapes",
+    how_sub: "Pas de Python, pas de SPSS, pas de formules de tableur. Téléchargez et exécutez.",
+    step_1_title: "Téléchargez votre fichier",
+    step_1_desc: "CSV ou Excel. Types de colonnes détectés automatiquement. Jusqu'à 10 Mo en version gratuite.",
+    step_2_title: "Choisissez votre test",
+    step_2_desc: "Nous recommandons le bon test en fonction de vos données. Ou choisissez parmi les 12 tests disponibles.",
+    step_3_title: "Vérifiez les hypothèses",
+    step_3_desc: "Vos données sont automatiquement testées pour la normalité, l'égalité des variances, les valeurs aberrantes et plus.",
+    step_4_title: "Obtenez vos résultats",
+    step_4_desc: "Graphiques, citation APA, tableaux de coefficients et explication en langage clair — prêts à copier dans votre article.",
+    pricing_label: "Tarifs",
+    pricing_title: "Commencez gratuitement. Payez uniquement ce dont vous avez besoin.",
+    pricing_sub: "Les statistiques descriptives et le nettoyage de données sont toujours gratuits. Les tests avancés coûtent des crédits — achetez des packs ou abonnez-vous pour un accès illimité.",
+    pc_clean_name: "Nettoyage de Données",
+    pc_clean_price: "Gratuit",
+    pc_clean_desc: "Téléchargez n'importe quel CSV/Excel. Téléchargez le fichier nettoyé + rapport d'audit. Aucune limite d'exécutions.",
+    pc_desc_name: "Stats Descriptives",
+    pc_desc_price: "Gratuit",
+    pc_desc_desc: "Analyse descriptive complète — histogrammes, boîtes à moustaches, tableaux de fréquences, graphiques Q-Q.",
+    pc_adv_name: "Tests Avancés",
+    pc_adv_price: "À partir de 1 Crédit",
+    pc_adv_desc: "Test T, ANOVA, Régression, Logistique, ACP, Analyse Factorielle, ARIMA. Payez par test.",
+    pc_thesis_name: "Forfait Thèse",
+    pc_thesis_price: "12 Crédits",
+    pc_thesis_desc: "Forfait de recherche complet — toutes les analyses, rapports APA, interprétations et exports.",
+    packs_label: "Packs de Crédits",
+    packs_title: "Achetez des crédits. N'expirent jamais.",
+    packs_sub: "1 crédit = 1 $ USD. Utilisez-les sur n'importe quel test avancé ou le forfait thèse.",
+    packs_credits: "Crédits",
+    packs_best: "Meilleure Valeur",
+    packs_save20: "Économisez 20 %",
+    packs_save25: "Économisez 25 %",
+    packs_save33: "Économisez 33 %",
+    packs_foot: "Les crédits n'expirent jamais. Utilisez-les sur n'importe quel test, à tout moment.",
+    large_title: "Vous travaillez avec des fichiers de plus de 10 Mo ?",
+    large_desc: "Nos outils gratuits fonctionnent sur une infrastructure serverless avec une limite de fichier de 10 Mo. Pour les projets de recherche, les grandes enquêtes ou les jeux de données d'entreprise qui dépassent cette limite, notre équipe d'experts chez Eduxellence Analytics gère le pipeline complet — nettoyage des données, modélisation statistique en R, Python, SPSS ou EViews, et un rapport complet prêt à publier.",
+    large_cta: "📞 Réserver une Consultation Experte Gratuite →",
+    contact_label: "Contact et Support",
+    contact_title: "Besoin d'aide ou avez une question ?",
+    contact_sub: "Contactez notre équipe de support pour assistance, demandes ou commentaires.",
+    contact_phone: "Téléphone",
+    contact_email: "Email",
+    cta_title: "Prêt à analyser vos données ?",
+    cta_sub: "Commencez avec nos outils gratuits. Pour un soutien expert sur des projets complexes, nous sommes à un message.",
+    cta_stats: "📊 Lancer l'Analyse Statistique →",
+    cta_expert: "📞 Parler à un Expert",
+    footer_tagline: "Outils de données de qualité recherche, créés gratuitement pour le monde.",
+    footer_stats: "Analyse Statistique",
+    footer_clean: "Nettoyage de Données",
+    footer_services: "Services",
+    footer_contact: "Contact",
+    footer_privacy: "🔒 Fichiers traités en privé et supprimés immédiatement · Aucun compte requis · Aucune donnée stockée"
+  },
+  es: {
+    page_title: "Eduxellence Analytics — Herramientas Gratuitas de Análisis Estadístico y Limpieza de Datos en Línea",
+    nav_stats: "Análisis Estadístico",
+    nav_upload: "Limpieza de Datos",
+    nav_services: "Servicios",
+    nav_refer: "🎁 Referir",
+    nav_pricing: "💰 Precios",
+    nav_cta: "Reservar Auditoría",
+    hero_badge: "✦ Comienza Gratis · Sin Instalación · Inicio de Sesión Opcional",
+    hero_title_1: "Herramientas de Datos de Calidad Investigación",
+    hero_title_2: "Para Todos.",
+    hero_sub: "Limpia conjuntos de datos desordenados y ejecuta análisis estadístico profesional directamente en tu navegador. Creado por Eduxellence Analytics para investigadores, estudiantes y equipos de datos.",
+    hs_tests: "Pruebas Estadísticas",
+    hs_cost: "Costo para Empezar",
+    hs_apa: "Salida Formateada",
+    hs_time: "Tiempo hasta Resultados",
+    tool_stats_name: "Análisis Estadístico",
+    tool_stats_desc: "Sube tu conjunto de datos y ejecuta cualquiera de las 12 pruebas estadísticas profesionales. Obtén gráficos listos para publicar, tablas en formato APA, verificación de supuestos e interpretación en lenguaje claro — al instante.",
+    tool_stats_f1: "Chi-cuadrado, Prueba T, ANOVA",
+    tool_stats_f2: "Correlación y Regresión Lineal",
+    tool_stats_f3: "Regresión Logística y ACP",
+    tool_stats_f4: "Análisis Factorial y ARIMA",
+    tool_stats_f5: "Mann-Whitney y Kruskal-Wallis",
+    tool_stats_f6: "Verificación automática de supuestos",
+    tool_stats_f7: "Cita APA + interpretación",
+    tool_stats_f8: "Descargar informe Excel",
+    tool_stats_cta: "📊 Abrir Análisis Estadístico →",
+    tool_clean_free: "GRATIS",
+    tool_clean_name: "Limpiador de Datos",
+    tool_clean_desc: "Sube un archivo CSV o Excel desordenado y descarga una versión perfectamente limpia en segundos. Maneja duplicados, valores faltantes, fechas mixtas, símbolos de moneda, categorías inconsistentes y valores atípicos.",
+    tool_clean_f1: "11 etapas de limpieza automatizadas",
+    tool_clean_f2: "Estandarización de formatos de fecha mixtos",
+    tool_clean_f3: "Eliminación de símbolos de moneda",
+    tool_clean_f4: "Eliminación de filas duplicadas",
+    tool_clean_f5: "Marcado de valores atípicos",
+    tool_clean_f6: "Descargar Excel limpio + informe de auditoría",
+    tool_clean_cta: "🧹 Abrir Limpiador de Datos →",
+    tests_label: "Lo Que Puedes Ejecutar",
+    tests_title: "12 Pruebas Estadísticas Profesionales",
+    tests_sub: "Desde descriptivos simples hasta modelado avanzado — todas con verificación automática de supuestos y formato APA.",
+    test_descriptive_name: "Estadísticas Descriptivas",
+    test_descriptive_desc: "Media, DE, asimetría, histogramas, diagramas de caja, gráficos Q-Q, gráficos circulares.",
+    test_chi_square_name: "Prueba de Chi-cuadrado",
+    test_chi_square_desc: "Prueba la independencia entre dos variables categóricas. Tamaño del efecto V de Cramér.",
+    test_t_test_name: "Prueba T Independiente",
+    test_t_test_desc: "Compara medias entre dos grupos. d de Cohen, IC al 95 %, gráficos de violín.",
+    test_anova_name: "ANOVA de Un Factor",
+    test_anova_desc: "Compara medias en 3+ grupos. η², pruebas post-hoc de Bonferroni.",
+    test_correlation_name: "Correlación",
+    test_correlation_desc: "Pearson o Spearman. Mapa de calor, matriz de dispersión, gráfico de burbujas.",
+    test_regression_name: "Regresión Lineal",
+    test_regression_desc: "Simple o múltiple. R², coeficientes, bandas de IC, gráficos de residuos.",
+    test_logistic_name: "Regresión Logística",
+    test_logistic_desc: "Clasificación binaria. Razones de probabilidad, matriz de confusión, AUC-ROC.",
+    test_pca_name: "ACP",
+    test_pca_desc: "Análisis de Componentes Principales. Reducción de dimensionalidad, varianza explicada.",
+    test_factor_name: "Análisis Factorial",
+    test_factor_desc: "Descubre factores latentes. Cargas factoriales, valores propios, gráfico de sedimentación.",
+    test_arima_name: "ARIMA",
+    test_arima_desc: "Pronóstico de series temporales. Gráficos ACF/PACF, visualización de pronósticos.",
+    test_mann_whitney_name: "U de Mann-Whitney",
+    test_mann_whitney_desc: "Alternativa no paramétrica a la Prueba T. Para datos no normales u ordinales.",
+    test_kruskal_wallis_name: "Kruskal-Wallis",
+    test_kruskal_wallis_desc: "Alternativa no paramétrica a ANOVA para distribuciones asimétricas.",
+    badge_free: "Gratis",
+    badge_1_credit: "1 Crédito",
+    badge_2_credits: "2 Créditos",
+    badge_3_credits: "3 Créditos",
+    badge_5_credits: "5 Créditos",
+    badge_6_credits: "6 Créditos",
+    badge_8_credits: "8 Créditos",
+    thesis_label: "Paquete de Investigación Completo",
+    thesis_badge: "🎓 Paquete Premium",
+    thesis_title: "Paquete Completo de Investigación / Tesis",
+    thesis_desc: "Todo lo que necesitas para completar tu tesis, disertación o proyecto de investigación — todos los análisis, informes e interpretaciones en un paquete completo.",
+    thesis_price: "12 Créditos ($12 USD)",
+    thesis_f1: "Las 12 Pruebas Estadísticas",
+    thesis_f2: "Informes en Formato APA",
+    thesis_f3: "Interpretación IA",
+    thesis_f4: "Exportaciones Word y PDF",
+    thesis_f5: "Verificaciones de Supuestos",
+    thesis_f6: "Gráficos Listos para Publicar",
+    thesis_cta: "🚀 Iniciar Paquete de Tesis →",
+    thesis_foot: "Un clic. Todos los análisis. Informe completo.",
+    how_label: "Cómo Funciona",
+    how_title: "De datos a resultados en 4 pasos",
+    how_sub: "Sin Python, sin SPSS, sin fórmulas de hoja de cálculo. Solo sube y ejecuta.",
+    step_1_title: "Sube tu archivo",
+    step_1_desc: "CSV o Excel. Tipos de columnas detectados automáticamente. Hasta 10 MB en versión gratuita.",
+    step_2_title: "Elige tu prueba",
+    step_2_desc: "Recomendamos la prueba correcta según tus datos. O elige entre las 12 pruebas disponibles.",
+    step_3_title: "Verifica los supuestos",
+    step_3_desc: "Tus datos se prueban automáticamente para normalidad, igualdad de varianza, valores atípicos y más.",
+    step_4_title: "Obtén tus resultados",
+    step_4_desc: "Gráficos, cita APA, tablas de coeficientes y explicación en lenguaje claro — listos para copiar en tu artículo.",
+    pricing_label: "Precios",
+    pricing_title: "Empieza gratis. Paga solo por lo que necesitas.",
+    pricing_sub: "Las estadísticas descriptivas y la limpieza de datos son siempre gratuitas. Las pruebas avanzadas cuestan créditos — compra paquetes o suscríbete para acceso ilimitado.",
+    pc_clean_name: "Limpieza de Datos",
+    pc_clean_price: "Gratis",
+    pc_clean_desc: "Sube cualquier CSV/Excel. Descarga el archivo limpio + informe de auditoría. Sin límites de ejecuciones.",
+    pc_desc_name: "Estadísticas Descriptivas",
+    pc_desc_price: "Gratis",
+    pc_desc_desc: "Análisis descriptivo completo — histogramas, diagramas de caja, tablas de frecuencia, gráficos Q-Q.",
+    pc_adv_name: "Pruebas Avanzadas",
+    pc_adv_price: "Desde 1 Crédito",
+    pc_adv_desc: "Prueba T, ANOVA, Regresión, Logística, ACP, Análisis Factorial, ARIMA. Paga por prueba.",
+    pc_thesis_name: "Paquete de Tesis",
+    pc_thesis_price: "12 Créditos",
+    pc_thesis_desc: "Paquete de investigación completo — todos los análisis, informes APA, interpretaciones y exportaciones.",
+    packs_label: "Paquetes de Créditos",
+    packs_title: "Compra créditos. Nunca expiran.",
+    packs_sub: "1 crédito = $1 USD. Úsalos en cualquier prueba avanzada o el paquete de tesis.",
+    packs_credits: "Créditos",
+    packs_best: "Mejor Valor",
+    packs_save20: "Ahorra 20%",
+    packs_save25: "Ahorra 25%",
+    packs_save33: "Ahorra 33%",
+    packs_foot: "Los créditos nunca expiran. Úsalos en cualquier prueba, en cualquier momento.",
+    large_title: "¿Trabajas con archivos de más de 10 MB?",
+    large_desc: "Nuestras herramientas gratuitas funcionan en infraestructura serverless con un límite de archivo de 10 MB. Para proyectos de investigación, grandes encuestas o conjuntos de datos empresariales que superen esto, nuestro equipo de expertos en Eduxellence Analytics maneja el pipeline completo — limpieza de datos, modelado estadístico en R, Python, SPSS o EViews, y un informe completo listo para publicar.",
+    large_cta: "📞 Reservar una Consulta Experta Gratuita →",
+    contact_label: "Contacto y Soporte",
+    contact_title: "¿Necesitas ayuda o tienes una pregunta?",
+    contact_sub: "Contacta a nuestro equipo de soporte para asistencia, consultas o comentarios.",
+    contact_phone: "Teléfono",
+    contact_email: "Email",
+    cta_title: "¿Listo para analizar tus datos?",
+    cta_sub: "Comienza con nuestras herramientas gratuitas. Para soporte experto en proyectos complejos, estamos a un mensaje.",
+    cta_stats: "📊 Ejecutar Análisis Estadístico →",
+    cta_expert: "📞 Hablar con un Experto",
+    footer_tagline: "Herramientas de datos de calidad investigación, creadas gratis para el mundo.",
+    footer_stats: "Análisis Estadístico",
+    footer_clean: "Limpieza de Datos",
+    footer_services: "Servicios",
+    footer_contact: "Contacto",
+    footer_privacy: "🔒 Archivos procesados de forma privada y eliminados inmediatamente · Sin cuenta requerida · Sin datos almacenados"
+  }
+};
+
+let activeLang = 'en';
+
+function t(key) {
+  return translations[activeLang]?.[key] || translations.en[key] || key;
+}
+
+function applyTranslations(lang) {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const text = translations[lang]?.[key];
+    if (text) el.textContent = text;
   });
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      hamburgerBtn.classList.remove('open');
-      hamburgerBtn.setAttribute('aria-expanded', 'false');
-    });
+  if (translations[lang]?.page_title) document.title = translations[lang].page_title;
+}
+
+function setSiteLanguage(lang) {
+  if (!translations[lang]) lang = 'en';
+  activeLang = lang;
+  localStorage.setItem('edux_lang', lang);
+  document.documentElement.lang = lang;
+  applyTranslations(lang);
+  const switcher = document.getElementById('lang-switcher');
+  if (switcher) switcher.value = lang;
+}
+
+function initLanguage() {
+  const saved = localStorage.getItem('edux_lang');
+  if (saved && translations[saved]) {
+    activeLang = saved;
+  } else {
+    const nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    activeLang = translations[nav] ? nav : 'en';
+  }
+  document.documentElement.lang = activeLang;
+  applyTranslations(activeLang);
+  const switcher = document.getElementById('lang-switcher');
+  if (switcher) switcher.value = activeLang;
+}
+
+const hamburgerBtn = document.getElementById('hamburgerBtn');
+const navLinks = document.getElementById('navLinks');
+hamburgerBtn.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('open');
+  hamburgerBtn.classList.toggle('open', isOpen);
+  hamburgerBtn.setAttribute('aria-expanded', isOpen);
+});
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    hamburgerBtn.classList.remove('open');
+    hamburgerBtn.setAttribute('aria-expanded', 'false');
   });
+});
+
+initLanguage();
 </script>
 
 </body>
