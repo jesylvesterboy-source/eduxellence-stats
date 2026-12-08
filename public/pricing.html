@@ -175,163 +175,289 @@ footer a{color:var(--tl)}
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://unpkg.com/multilanguagejs/dist/multilanguagejs.umd.cjs"></script>
 
 <script>
 // ============================================================
-// MULTILANGUAGE SETUP
+// TRANSLATIONS — English, French, Spanish
 // ============================================================
-// NOTE: French (fr) and Spanish (es) translations are machine-drafted.
+// NOTE: French (fr) and Spanish (es) are machine-drafted.
 // Review and correct before launching to international users.
-const ml = new MultilanguageJS({
-  languages: ["en", "fr", "es"],
-  defaultLanguage: "en",
-  translations: {
-    "en": {
-      nav_stats: "Statistical Analysis",
-      nav_upload: "Data Cleaner",
-      nav_contact: "Book Audit",
-      hero_title: "Simple, Honest Pricing",
-      hero_sub: "Start free. Pay only for the advanced statistics you need — credits or a monthly plan, your choice.",
-      tier_free_badge: "Always Free",
-      tier_free_title: "Free Forever",
-      tier_free_desc: "Get full value before you ever pay a cent.",
-      tier_free_item1: "Data upload & cleaning",
-      tier_free_item2: "Descriptive statistics",
-      tier_free_item3: "Frequency tables & charts",
-      tier_free_item4: "Basic AI insights",
-      tier_free_item5: "Datasets up to 500 rows",
-      tier_free_item6: "Inferential tests (Chi-Square, ANOVA, T-Test…)",
-      tier_free_item7: "APA Word/PDF reports",
-      tier_paid_badge: "Pay As You Go",
-      tier_paid_title: "Credits or Subscription",
-      tier_paid_desc: "Unlock advanced statistics exactly when you need them.",
-      tier_paid_item1: "Regression & Multiple Regression",
-      tier_paid_item2: "Logistic Regression & PCA",
-      tier_paid_item3: "ANOVA, Chi-Square, T-Test, Correlation",
-      tier_paid_item4: "Factor Analysis & Reliability",
-      tier_paid_item5: "ARIMA Time Series Forecasting",
-      tier_paid_item6: "AI research report generator",
-      tier_paid_item7: "APA Word, PDF & Excel exports",
-      section_pay_per: "Pay-Per-Analysis",
-      section_pay_per_sub: "No subscription needed. Buy credits, spend them on exactly the tests you run.",
-      loading_pricing: "Loading pricing…",
-      section_packs: "Credit Packs",
-      section_packs_sub: "Bigger packs save you more. Credits never expire.",
-      loading_packs: "Loading credit packs…",
-      section_plans: "Monthly Plans",
-      section_plans_sub: "For heavy users — predictable pricing, more analyses included.",
-      loading_plans: "Loading plans…",
-      footer_text: "Free Statistical Analysis Platform",
-      footer_home: "Home",
-      footer_stats: "Run Analysis",
-      footer_contact: "Contact"
-    },
-    "fr": {
-      nav_stats: "Analyse Statistique",
-      nav_upload: "Nettoyage de Données",
-      nav_contact: "Réserver un Audit",
-      hero_title: "Une Tarification Simple et Honnête",
-      hero_sub: "Commencez gratuitement. Payez uniquement pour les statistiques avancées dont vous avez besoin — crédits ou abonnement mensuel, à votre choix.",
-      tier_free_badge: "Toujours Gratuit",
-      tier_free_title: "Gratuit pour Toujours",
-      tier_free_desc: "Obtenez toute la valeur avant de payer un centime.",
-      tier_free_item1: "Téléchargement et nettoyage des données",
-      tier_free_item2: "Statistiques descriptives",
-      tier_free_item3: "Tableaux de fréquences et graphiques",
-      tier_free_item4: "Analyses IA de base",
-      tier_free_item5: "Jeux de données jusqu'à 500 lignes",
-      tier_free_item6: "Tests inférentiels (Khi-deux, ANOVA, Test T…)",
-      tier_free_item7: "Rapports APA Word/PDF",
-      tier_paid_badge: "Paiement à l'Usage",
-      tier_paid_title: "Crédits ou Abonnement",
-      tier_paid_desc: "Débloquez les statistiques avancées exactement quand vous en avez besoin.",
-      tier_paid_item1: "Régression et Régression Multiple",
-      tier_paid_item2: "Régression Logistique et ACP",
-      tier_paid_item3: "ANOVA, Khi-deux, Test T, Corrélation",
-      tier_paid_item4: "Analyse Factorielle et Fiabilité",
-      tier_paid_item5: "Prévision de Séries Temporelles ARIMA",
-      tier_paid_item6: "Générateur de rapports de recherche IA",
-      tier_paid_item7: "Exports APA Word, PDF et Excel",
-      section_pay_per: "Paiement par Analyse",
-      section_pay_per_sub: "Aucun abonnement nécessaire. Achetez des crédits, dépensez-les exactement sur les tests que vous effectuez.",
-      loading_pricing: "Chargement des tarifs…",
-      section_packs: "Packs de Crédits",
-      section_packs_sub: "Les plus grands packs vous font économiser plus. Les crédits n'expirent jamais.",
-      loading_packs: "Chargement des packs de crédits…",
-      section_plans: "Forfaits Mensuels",
-      section_plans_sub: "Pour les utilisateurs intensifs — tarification prévisible, plus d'analyses incluses.",
-      loading_plans: "Chargement des forfaits…",
-      footer_text: "Plateforme d'Analyse Statistique Gratuite",
-      footer_home: "Accueil",
-      footer_stats: "Lancer une Analyse",
-      footer_contact: "Contact"
-    },
-    "es": {
-      nav_stats: "Análisis Estadístico",
-      nav_upload: "Limpieza de Datos",
-      nav_contact: "Reservar Auditoría",
-      hero_title: "Precios Simples y Honestos",
-      hero_sub: "Empieza gratis. Paga solo por las estadísticas avanzadas que necesites — créditos o un plan mensual, tú eliges.",
-      tier_free_badge: "Siempre Gratis",
-      tier_free_title: "Gratis para Siempre",
-      tier_free_desc: "Obtén todo el valor antes de pagar un centavo.",
-      tier_free_item1: "Carga y limpieza de datos",
-      tier_free_item2: "Estadísticas descriptivas",
-      tier_free_item3: "Tablas de frecuencia y gráficos",
-      tier_free_item4: "Perspectivas básicas de IA",
-      tier_free_item5: "Conjuntos de datos de hasta 500 filas",
-      tier_free_item6: "Pruebas inferenciales (Chi-cuadrado, ANOVA, Prueba T…)",
-      tier_free_item7: "Informes APA Word/PDF",
-      tier_paid_badge: "Pago por Uso",
-      tier_paid_title: "Créditos o Suscripción",
-      tier_paid_desc: "Desbloquea estadísticas avanzadas exactamente cuando las necesites.",
-      tier_paid_item1: "Regresión y Regresión Múltiple",
-      tier_paid_item2: "Regresión Logística y ACP",
-      tier_paid_item3: "ANOVA, Chi-cuadrado, Prueba T, Correlación",
-      tier_paid_item4: "Análisis Factorial y Fiabilidad",
-      tier_paid_item5: "Pronóstico de Series Temporales ARIMA",
-      tier_paid_item6: "Generador de informes de investigación IA",
-      tier_paid_item7: "Exportaciones APA Word, PDF y Excel",
-      section_pay_per: "Pago por Análisis",
-      section_pay_per_sub: "No se necesita suscripción. Compra créditos, úsalos exactamente en las pruebas que realices.",
-      loading_pricing: "Cargando precios…",
-      section_packs: "Paquetes de Créditos",
-      section_packs_sub: "Los paquetes más grandes te ahorran más. Los créditos nunca expiran.",
-      loading_packs: "Cargando paquetes de créditos…",
-      section_plans: "Planes Mensuales",
-      section_plans_sub: "Para usuarios intensivos — precios predecibles, más análisis incluidos.",
-      loading_plans: "Cargando planes…",
-      footer_text: "Plataforma de Análisis Estadístico Gratuita",
-      footer_home: "Inicio",
-      footer_stats: "Ejecutar Análisis",
-      footer_contact: "Contacto"
-    }
+const translations = {
+  en: {
+    nav_stats: "Statistical Analysis",
+    nav_upload: "Data Cleaner",
+    nav_contact: "Book Audit",
+    hero_title: "Simple, Honest Pricing",
+    hero_sub: "Start free. Pay only for the advanced statistics you need — credits or a monthly plan, your choice.",
+    tier_free_badge: "Always Free",
+    tier_free_title: "Free Forever",
+    tier_free_desc: "Get full value before you ever pay a cent.",
+    tier_free_item1: "Data upload & cleaning",
+    tier_free_item2: "Descriptive statistics",
+    tier_free_item3: "Frequency tables & charts",
+    tier_free_item4: "Basic AI insights",
+    tier_free_item5: "Datasets up to 500 rows",
+    tier_free_item6: "Inferential tests (Chi-Square, ANOVA, T-Test…)",
+    tier_free_item7: "APA Word/PDF reports",
+    tier_paid_badge: "Pay As You Go",
+    tier_paid_title: "Credits or Subscription",
+    tier_paid_desc: "Unlock advanced statistics exactly when you need them.",
+    tier_paid_item1: "Regression & Multiple Regression",
+    tier_paid_item2: "Logistic Regression & PCA",
+    tier_paid_item3: "ANOVA, Chi-Square, T-Test, Correlation",
+    tier_paid_item4: "Factor Analysis & Reliability",
+    tier_paid_item5: "ARIMA Time Series Forecasting",
+    tier_paid_item6: "AI research report generator",
+    tier_paid_item7: "APA Word, PDF & Excel exports",
+    section_pay_per: "Pay-Per-Analysis",
+    section_pay_per_sub: "No subscription needed. Buy credits, spend them on exactly the tests you run.",
+    loading_pricing: "Loading pricing…",
+    section_packs: "Credit Packs",
+    section_packs_sub: "Bigger packs save you more. Credits never expire.",
+    loading_packs: "Loading credit packs…",
+    section_plans: "Monthly Plans",
+    section_plans_sub: "For heavy users — predictable pricing, more analyses included.",
+    loading_plans: "Loading plans…",
+    footer_text: "Free Statistical Analysis Platform",
+    footer_home: "Home",
+    footer_stats: "Run Analysis",
+    footer_contact: "Contact",
+    free: "Free",
+    credits: "Credits",
+    buy_now: "Buy Now",
+    most_popular: "Most Popular",
+    choose: "Choose",
+    analyses_per_month: "analyses/month",
+    unlimited: "Unlimited analyses (fair use)",
+    loading_error: "Could not load pricing. Please refresh.",
+    plan_student: "Student Plan",
+    plan_researcher: "Researcher Plan",
+    plan_professional: "Professional Plan",
+    feat_ai: "AI interpretations",
+    feat_all_tests: "All 8 statistical tests",
+    feat_export: "Excel/Word/PDF export",
+    feat_everything_student: "Everything in Student",
+    feat_advanced: "Advanced exports",
+    feat_priority: "Priority support",
+    feat_everything_researcher: "Everything in Researcher",
+    feat_unlimited: "Unlimited analyses (fair use)",
+    feat_priority_proc: "Priority processing",
+    feat_api: "API access"
+  },
+  fr: {
+    nav_stats: "Analyse Statistique",
+    nav_upload: "Nettoyage de Données",
+    nav_contact: "Réserver un Audit",
+    hero_title: "Une Tarification Simple et Honnête",
+    hero_sub: "Commencez gratuitement. Payez uniquement pour les statistiques avancées dont vous avez besoin — crédits ou abonnement mensuel, à votre choix.",
+    tier_free_badge: "Toujours Gratuit",
+    tier_free_title: "Gratuit pour Toujours",
+    tier_free_desc: "Obtenez toute la valeur avant de payer un centime.",
+    tier_free_item1: "Téléchargement et nettoyage des données",
+    tier_free_item2: "Statistiques descriptives",
+    tier_free_item3: "Tableaux de fréquences et graphiques",
+    tier_free_item4: "Analyses IA de base",
+    tier_free_item5: "Jeux de données jusqu'à 500 lignes",
+    tier_free_item6: "Tests inférentiels (Khi-deux, ANOVA, Test T…)",
+    tier_free_item7: "Rapports APA Word/PDF",
+    tier_paid_badge: "Paiement à l'Usage",
+    tier_paid_title: "Crédits ou Abonnement",
+    tier_paid_desc: "Débloquez les statistiques avancées exactement quand vous en avez besoin.",
+    tier_paid_item1: "Régression et Régression Multiple",
+    tier_paid_item2: "Régression Logistique et ACP",
+    tier_paid_item3: "ANOVA, Khi-deux, Test T, Corrélation",
+    tier_paid_item4: "Analyse Factorielle et Fiabilité",
+    tier_paid_item5: "Prévision de Séries Temporelles ARIMA",
+    tier_paid_item6: "Générateur de rapports de recherche IA",
+    tier_paid_item7: "Exports APA Word, PDF et Excel",
+    section_pay_per: "Paiement par Analyse",
+    section_pay_per_sub: "Aucun abonnement nécessaire. Achetez des crédits, dépensez-les exactement sur les tests que vous effectuez.",
+    loading_pricing: "Chargement des tarifs…",
+    section_packs: "Packs de Crédits",
+    section_packs_sub: "Les plus grands packs vous font économiser plus. Les crédits n'expirent jamais.",
+    loading_packs: "Chargement des packs de crédits…",
+    section_plans: "Forfaits Mensuels",
+    section_plans_sub: "Pour les utilisateurs intensifs — tarification prévisible, plus d'analyses incluses.",
+    loading_plans: "Chargement des forfaits…",
+    footer_text: "Plateforme d'Analyse Statistique Gratuite",
+    footer_home: "Accueil",
+    footer_stats: "Lancer une Analyse",
+    footer_contact: "Contact",
+    free: "Gratuit",
+    credits: "Crédits",
+    buy_now: "Acheter",
+    most_popular: "Le Plus Populaire",
+    choose: "Choisir",
+    analyses_per_month: "analyses/mois",
+    unlimited: "Analyses illimitées (usage équitable)",
+    loading_error: "Impossible de charger les tarifs. Veuillez actualiser.",
+    plan_student: "Forfait Étudiant",
+    plan_researcher: "Forfait Chercheur",
+    plan_professional: "Forfait Professionnel",
+    feat_ai: "Interprétations IA",
+    feat_all_tests: "Les 8 tests statistiques",
+    feat_export: "Export Excel/Word/PDF",
+    feat_everything_student: "Tout ce qui est dans Étudiant",
+    feat_advanced: "Exports avancés",
+    feat_priority: "Support prioritaire",
+    feat_everything_researcher: "Tout ce qui est dans Chercheur",
+    feat_unlimited: "Analyses illimitées (usage équitable)",
+    feat_priority_proc: "Traitement prioritaire",
+    feat_api: "Accès API"
+  },
+  es: {
+    nav_stats: "Análisis Estadístico",
+    nav_upload: "Limpieza de Datos",
+    nav_contact: "Reservar Auditoría",
+    hero_title: "Precios Simples y Honestos",
+    hero_sub: "Empieza gratis. Paga solo por las estadísticas avanzadas que necesites — créditos o un plan mensual, tú eliges.",
+    tier_free_badge: "Siempre Gratis",
+    tier_free_title: "Gratis para Siempre",
+    tier_free_desc: "Obtén todo el valor antes de pagar un centavo.",
+    tier_free_item1: "Carga y limpieza de datos",
+    tier_free_item2: "Estadísticas descriptivas",
+    tier_free_item3: "Tablas de frecuencia y gráficos",
+    tier_free_item4: "Perspectivas básicas de IA",
+    tier_free_item5: "Conjuntos de datos de hasta 500 filas",
+    tier_free_item6: "Pruebas inferenciales (Chi-cuadrado, ANOVA, Prueba T…)",
+    tier_free_item7: "Informes APA Word/PDF",
+    tier_paid_badge: "Pago por Uso",
+    tier_paid_title: "Créditos o Suscripción",
+    tier_paid_desc: "Desbloquea estadísticas avanzadas exactamente cuando las necesites.",
+    tier_paid_item1: "Regresión y Regresión Múltiple",
+    tier_paid_item2: "Regresión Logística y ACP",
+    tier_paid_item3: "ANOVA, Chi-cuadrado, Prueba T, Correlación",
+    tier_paid_item4: "Análisis Factorial y Fiabilidad",
+    tier_paid_item5: "Pronóstico de Series Temporales ARIMA",
+    tier_paid_item6: "Generador de informes de investigación IA",
+    tier_paid_item7: "Exportaciones APA Word, PDF y Excel",
+    section_pay_per: "Pago por Análisis",
+    section_pay_per_sub: "No se necesita suscripción. Compra créditos, úsalos exactamente en las pruebas que realices.",
+    loading_pricing: "Cargando precios…",
+    section_packs: "Paquetes de Créditos",
+    section_packs_sub: "Los paquetes más grandes te ahorran más. Los créditos nunca expiran.",
+    loading_packs: "Cargando paquetes de créditos…",
+    section_plans: "Planes Mensuales",
+    section_plans_sub: "Para usuarios intensivos — precios predecibles, más análisis incluidos.",
+    loading_plans: "Cargando planes…",
+    footer_text: "Plataforma de Análisis Estadístico Gratuita",
+    footer_home: "Inicio",
+    footer_stats: "Ejecutar Análisis",
+    footer_contact: "Contacto",
+    free: "Gratis",
+    credits: "Créditos",
+    buy_now: "Comprar",
+    most_popular: "Más Popular",
+    choose: "Elegir",
+    analyses_per_month: "análisis/mes",
+    unlimited: "Análisis ilimitados (uso justo)",
+    loading_error: "No se pudieron cargar los precios. Actualiza la página.",
+    plan_student: "Plan Estudiante",
+    plan_researcher: "Plan Investigador",
+    plan_professional: "Plan Profesional",
+    feat_ai: "Interpretaciones IA",
+    feat_all_tests: "Las 8 pruebas estadísticas",
+    feat_export: "Exportación Excel/Word/PDF",
+    feat_everything_student: "Todo lo del plan Estudiante",
+    feat_advanced: "Exportaciones avanzadas",
+    feat_priority: "Soporte prioritario",
+    feat_everything_researcher: "Todo lo del plan Investigador",
+    feat_unlimited: "Análisis ilimitados (uso justo)",
+    feat_priority_proc: "Procesamiento prioritario",
+    feat_api: "Acceso API"
   }
-});
+};
 
-// Load saved language preference, or auto-detect from browser
-const savedLang = localStorage.getItem('edux_lang');
-if (savedLang && ['en', 'fr', 'es'].includes(savedLang)) {
-  ml.setLanguage(savedLang);
-} else {
-  ml.setLanguageFromBrowser();
+// ============================================================
+// LANGUAGE STATE
+// ============================================================
+let activeLang = 'en';
+
+function t(key) {
+  return translations[activeLang]?.[key] || translations.en[key] || key;
+}
+
+function applyTranslations(lang) {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const text = translations[lang]?.[key];
+    if (text) el.textContent = text;
+  });
 }
 
 function setSiteLanguage(lang) {
-  ml.setLanguage(lang);
+  if (!translations[lang]) lang = 'en';
+  activeLang = lang;
   localStorage.setItem('edux_lang', lang);
+  document.documentElement.lang = lang;
+  applyTranslations(lang);
+  const switcher = document.getElementById('lang-switcher');
+  if (switcher) switcher.value = lang;
+  // Re-render dynamic content (test labels, packs, plans)
+  loadPricing();
 }
 
-// Sync the dropdown to the active language on page load
-document.addEventListener('DOMContentLoaded', () => {
-  const activeLang = ml.getActiveLanguage() || 'en';
+function initLanguage() {
+  const saved = localStorage.getItem('edux_lang');
+  if (saved && translations[saved]) {
+    activeLang = saved;
+  } else {
+    const nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    activeLang = translations[nav] ? nav : 'en';
+  }
+  document.documentElement.lang = activeLang;
+  applyTranslations(activeLang);
   const switcher = document.getElementById('lang-switcher');
   if (switcher) switcher.value = activeLang;
-});
+}
 
 // ============================================================
-// SUPABASE CLIENT (unchanged)
+// DYNAMIC TRANSLATION MAPS
+// ============================================================
+const testKeyToI18n = {
+  cleaning: 'test_cleaning',
+  descriptive: 'test_descriptive',
+  chi_square: 'test_chi_square',
+  correlation: 'test_correlation',
+  t_test: 'test_t_test',
+  mann_whitney: 'test_mann_whitney',
+  anova: 'test_anova',
+  kruskal_wallis: 'test_kruskal_wallis',
+  regression: 'test_regression',
+  multiple_regression: 'test_multiple_regression',
+  logistic_regression: 'test_logistic_regression',
+  pca: 'test_pca',
+  factor_analysis: 'test_factor_analysis',
+  arima: 'test_arima',
+  reliability: 'test_reliability',
+  thesis_package: 'test_thesis_package',
+  ai_interpretation: 'test_ai_interpretation',
+  export_docx: 'test_export_docx',
+  export_pdf: 'test_export_pdf',
+  export_xlsx: 'test_export_xlsx'
+};
+
+const featureMap = {
+  "AI interpretations": "feat_ai",
+  "All 8 statistical tests": "feat_all_tests",
+  "Excel/Word/PDF export": "feat_export",
+  "Everything in Student": "feat_everything_student",
+  "Advanced exports": "feat_advanced",
+  "Priority support": "feat_priority",
+  "Everything in Researcher": "feat_everything_researcher",
+  "Unlimited analyses (fair use)": "feat_unlimited",
+  "Priority processing": "feat_priority_proc",
+  "API access": "feat_api"
+};
+
+const planNameMap = {
+  "Student Plan": "plan_student",
+  "Researcher Plan": "plan_researcher",
+  "Professional Plan": "plan_professional"
+};
+
+// ============================================================
+// SUPABASE CLIENT
 // ============================================================
 const SUPABASE_URL = 'https://uvmmottlccuxvfmwckuf.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV2bW1vdHRsY2N1eHZmbXdja3VmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk3ODQxMzIsImV4cCI6MjA5NzM2MDEzMn0.e4789311KYwC-YXOuPheW9AXIIYRzT-te6YfNnnNdnk';
@@ -375,11 +501,12 @@ async function loadPricing(){
   try{
     const r = await fetch(`${API_BASE}/api/pricing?currency=${currentCurrency}`);
     const d = await r.json();
+    if (!d.tests) throw new Error('bad response');
     renderPriceTable(d.tests);
     renderPacks(d.credit_packs, d.currency);
     renderSubs(d.subscriptions, d.currency);
   }catch(e){
-    document.getElementById('price-table').innerHTML = `<div class="loading" data-i18n="loading_error">Could not load pricing. Please refresh.</div>`;
+    document.getElementById('price-table').innerHTML = `<div class="loading">${t('loading_error')}</div>`;
   }
 }
 
@@ -397,27 +524,20 @@ function renderPriceTable(tests){
   ];
 
   const testMap = {};
-  tests.forEach(t => testMap[t.key] = t);
+  tests.forEach(x => testMap[x.key] = x);
 
   let html = '';
-  order.forEach(key => {
-    const t = testMap[key];
-    if (t) {
-      html += `<div class="price-row">
-        <div class="pr-label">${t.label}</div>
-        <div class="pr-price ${t.free?'free':''}">${t.free?'Free':t.display_price}</div>
-      </div>`;
-    }
-  });
-
-  tests.forEach(t => {
-    if (!order.includes(t.key)) {
-      html += `<div class="price-row">
-        <div class="pr-label">${t.label}</div>
-        <div class="pr-price ${t.free?'free':''}">${t.free?'Free':t.display_price}</div>
-      </div>`;
-    }
-  });
+  const renderRow = (x) => {
+    const i18nKey = testKeyToI18n[x.key];
+    const label = i18nKey && translations[activeLang]?.[i18nKey] ? t(i18nKey) : x.label;
+    const price = x.free ? t('free') : x.display_price;
+    return `<div class="price-row">
+      <div class="pr-label">${label}</div>
+      <div class="pr-price ${x.free?'free':''}">${price}</div>
+    </div>`;
+  };
+  order.forEach(key => { if (testMap[key]) html += renderRow(testMap[key]); });
+  tests.forEach(x => { if (!order.includes(x.key)) html += renderRow(x); });
 
   document.getElementById('price-table').innerHTML = html;
 }
@@ -427,24 +547,34 @@ function renderPacks(packs, currency){
     <div class="pack-card ${p.badge && p.badge.includes('Best')?'best':''}">
       ${p.badge?`<div class="pack-badge">${p.badge}</div>`:''}
       <div class="pack-credits">${p.credits}</div>
-      <div class="pack-label">Credits</div>
+      <div class="pack-label">${t('credits')}</div>
       <div class="pack-price">${p.display_price}</div>
-      <button class="pack-btn" onclick="buyPack('${p.id}')">Buy Now</button>
+      <button class="pack-btn" onclick="buyPack('${p.id}')">${t('buy_now')}</button>
     </div>`).join('');
 }
 
 function renderSubs(plans, currency){
-  document.getElementById('sub-grid').innerHTML = plans.map(p=>`
+  document.getElementById('sub-grid').innerHTML = plans.map(p=>{
+    const planName = planNameMap[p.name] ? t(planNameMap[p.name]) : p.name;
+    const features = p.features.map(f => {
+      const key = featureMap[f];
+      return `<div class="sub-feat">${key && translations[activeLang]?.[key] ? t(key) : f}</div>`;
+    }).join('');
+    const analysesText = p.analyses_per_month === -1
+      ? t('unlimited')
+      : `${p.analyses_per_month} ${t('analyses_per_month')}`;
+    return `
     <div class="sub-card ${p.key==='researcher'?'popular':''}">
-      ${p.key==='researcher'?'<div class="sub-popular-badge">Most Popular</div>':''}
-      <div class="sub-name">${p.name}</div>
+      ${p.key==='researcher'?`<div class="sub-popular-badge">${t('most_popular')}</div>`:''}
+      <div class="sub-name">${planName}</div>
       <div class="sub-price">${p.display_price}</div>
       <div class="sub-features">
-        ${p.features.map(f=>`<div class="sub-feat">${f}</div>`).join('')}
-        <div class="sub-feat">${p.analyses_per_month===-1?'Unlimited analyses (fair use)':p.analyses_per_month+' analyses/month'}</div>
+        ${features}
+        <div class="sub-feat">${analysesText}</div>
       </div>
-      <button class="sub-btn" onclick="subscribePlan('${p.key}')">Choose ${p.name}</button>
-    </div>`).join('');
+      <button class="sub-btn" onclick="subscribePlan('${p.key}')">${t('choose')} ${planName}</button>
+    </div>`;
+  }).join('');
 }
 
 async function buyPack(packId){
@@ -503,6 +633,7 @@ async function startCheckout(){
 }
 
 (async () => {
+  initLanguage();
   const { data: { session } } = await supabaseClient.auth.getSession();
   if (!session) {
     console.log('User not signed in - pricing view only');
