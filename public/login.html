@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sign In — Eduxellence Analytics</title>
+<title data-i18n="page_title">Sign In — Eduxellence Analytics</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
@@ -64,6 +64,10 @@ body{font-family:'DM Sans',sans-serif;background:linear-gradient(160deg,var(--ny
 .foot-links{text-align:center;margin-top:1.5rem;font-size:.78rem}
 .foot-links a{color:rgba(255,255,255,.55);text-decoration:none}
 .foot-links a:hover{color:#fff}
+
+.lang-select{background:transparent;color:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.2);
+  border-radius:6px;padding:4px 8px;font-size:.75rem;cursor:pointer;margin-top:.75rem}
+.lang-select option{color:#000}
 </style>
 </head>
 <body>
@@ -71,7 +75,12 @@ body{font-family:'DM Sans',sans-serif;background:linear-gradient(160deg,var(--ny
 <div class="wrap">
   <div class="brand">
     <a href="/"><h1>Eduxellence<span>.</span></h1></a>
-    <p>Statistical Analysis Platform</p>
+    <p data-i18n="brand_sub">Statistical Analysis Platform</p>
+    <select id="lang-switcher" class="lang-select" onchange="setSiteLanguage(this.value)">
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+      <option value="es">Español</option>
+    </select>
   </div>
 
   <div class="card">
@@ -81,98 +90,274 @@ body{font-family:'DM Sans',sans-serif;background:linear-gradient(160deg,var(--ny
 
     <!-- LOGIN -->
     <div id="view-login">
-      <h2>Welcome back</h2>
-      <p class="sub">Sign in to continue your analysis.</p>
+      <h2 data-i18n="login_title">Welcome back</h2>
+      <p class="sub" data-i18n="login_sub">Sign in to continue your analysis.</p>
       <form id="loginForm">
         <div class="field">
-          <label for="email">Email address</label>
-          <input type="email" id="email" placeholder="you@institution.edu" required autocomplete="email">
+          <label for="email" data-i18n="label_email">Email address</label>
+          <input type="email" id="email" data-i18n-placeholder="placeholder_email" placeholder="you@institution.edu" required autocomplete="email">
         </div>
         <div class="field">
-          <label for="password">Password</label>
+          <label for="password" data-i18n="label_password">Password</label>
           <div class="field-input-wrap">
             <input type="password" id="password" placeholder="••••••••" required minlength="6" autocomplete="current-password">
-            <button type="button" class="pw-toggle" data-target="password">Show</button>
+            <button type="button" class="pw-toggle" data-target="password" data-i18n="show">Show</button>
           </div>
         </div>
         <div class="row-between">
           <span></span>
-          <a onclick="switchMode('forgot')">Forgot password?</a>
+          <a onclick="switchMode('forgot')" data-i18n="forgot_link">Forgot password?</a>
         </div>
         <button type="submit" class="btn" id="loginBtn">
-          <span class="spinner"></span><span class="btn-text">Sign In</span>
+          <span class="spinner"></span><span class="btn-text" data-i18n="btn_signin">Sign In</span>
         </button>
       </form>
-      <div class="switch">Don't have an account? <a onclick="switchMode('signup')">Create one</a></div>
+      <div class="switch"><span data-i18n="no_account">Don't have an account?</span> <a onclick="switchMode('signup')" data-i18n="create_one">Create one</a></div>
     </div>
 
     <!-- SIGNUP -->
     <div id="view-signup" style="display:none">
-      <h2>Create your account</h2>
-      <p class="sub">Start free — no card required.</p>
+      <h2 data-i18n="signup_title">Create your account</h2>
+      <p class="sub" data-i18n="signup_sub">Start free — no card required.</p>
       <form id="signupForm">
         <div class="field">
-          <label for="signupEmail">Email address</label>
-          <input type="email" id="signupEmail" placeholder="you@institution.edu" required autocomplete="email">
+          <label for="signupEmail" data-i18n="label_email">Email address</label>
+          <input type="email" id="signupEmail" data-i18n-placeholder="placeholder_email" placeholder="you@institution.edu" required autocomplete="email">
         </div>
         <div class="field">
-          <label for="signupPassword">Password</label>
+          <label for="signupPassword" data-i18n="label_password">Password</label>
           <div class="field-input-wrap">
-            <input type="password" id="signupPassword" placeholder="Min. 6 characters" required minlength="6" autocomplete="new-password">
-            <button type="button" class="pw-toggle" data-target="signupPassword">Show</button>
+            <input type="password" id="signupPassword" data-i18n-placeholder="placeholder_password_min" placeholder="Min. 6 characters" required minlength="6" autocomplete="new-password">
+            <button type="button" class="pw-toggle" data-target="signupPassword" data-i18n="show">Show</button>
           </div>
         </div>
         <button type="submit" class="btn" id="signupBtn">
-          <span class="spinner"></span><span class="btn-text">Create Account</span>
+          <span class="spinner"></span><span class="btn-text" data-i18n="btn_create">Create Account</span>
         </button>
       </form>
-      <div class="switch">Already have an account? <a onclick="switchMode('login')">Sign in</a></div>
+      <div class="switch"><span data-i18n="have_account">Already have an account?</span> <a onclick="switchMode('login')" data-i18n="signin_link">Sign in</a></div>
     </div>
 
     <!-- FORGOT PASSWORD -->
     <div id="view-forgot" style="display:none">
-      <h2>Reset your password</h2>
-      <p class="sub">We'll email you a link to reset it.</p>
+      <h2 data-i18n="forgot_title">Reset your password</h2>
+      <p class="sub" data-i18n="forgot_sub">We'll email you a link to reset it.</p>
       <form id="forgotForm">
         <div class="field">
-          <label for="forgotEmail">Email address</label>
-          <input type="email" id="forgotEmail" placeholder="you@institution.edu" required autocomplete="email">
+          <label for="forgotEmail" data-i18n="label_email">Email address</label>
+          <input type="email" id="forgotEmail" data-i18n-placeholder="placeholder_email" placeholder="you@institution.edu" required autocomplete="email">
         </div>
         <button type="submit" class="btn" id="forgotBtn">
-          <span class="spinner"></span><span class="btn-text">Send Reset Link</span>
+          <span class="spinner"></span><span class="btn-text" data-i18n="btn_reset">Send Reset Link</span>
         </button>
       </form>
-      <div class="switch"><a onclick="switchMode('login')">Back to sign in</a></div>
+      <div class="switch"><a onclick="switchMode('login')" data-i18n="back_signin">Back to sign in</a></div>
     </div>
   </div>
 
   <div class="foot-links">
-    <a href="/stats">Statistical Analysis</a> &nbsp;·&nbsp; <a href="/upload">Data Cleaner</a> &nbsp;·&nbsp; <a href="https://eduxellence.org/#contact">Contact</a>
+    <a href="/stats" data-i18n="foot_stats">Statistical Analysis</a> &nbsp;·&nbsp; <a href="/upload" data-i18n="foot_upload">Data Cleaner</a> &nbsp;·&nbsp; <a href="https://eduxellence.org/#contact" data-i18n="foot_contact">Contact</a>
   </div>
 
   <div id="edux-footer-slot" data-variant="light"></div>
 </div>
 
-<!-- ===== SUPABASE JS SDK =====
-     CRITICAL FIX: login.html previously signed in via the Flask backend
-     (/api/auth/login), which never touches the browser-side Supabase SDK.
-     stats.html and admin.html both rely on the SDK's own session
-     (getSession() / onAuthStateChange) to know whether someone is logged
-     in. That mismatch is exactly why a successful login here still showed
-     "Sign In" on /stats and could bounce /admin back to /login — the SDK
-     genuinely had no session, even though a raw token existed under a
-     different, backend-only storage scheme. Signing in through the SDK
-     directly (same as stats.html's embedded login modal does) makes this
-     one single, consistent source of truth across every page. -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-// Must match stats.html and admin.html exactly — same Supabase project.
+// ============================================================
+// TRANSLATIONS — English, French, Spanish
+// ============================================================
+// NOTE: French (fr) and Spanish (es) are machine-drafted.
+// Review and correct before launching to international users.
+const translations = {
+  en: {
+    page_title: "Sign In — Eduxellence Analytics",
+    brand_sub: "Statistical Analysis Platform",
+    login_title: "Welcome back",
+    login_sub: "Sign in to continue your analysis.",
+    label_email: "Email address",
+    label_password: "Password",
+    placeholder_email: "you@institution.edu",
+    placeholder_password_min: "Min. 6 characters",
+    show: "Show",
+    hide: "Hide",
+    forgot_link: "Forgot password?",
+    btn_signin: "Sign In",
+    no_account: "Don't have an account?",
+    create_one: "Create one",
+    signup_title: "Create your account",
+    signup_sub: "Start free — no card required.",
+    btn_create: "Create Account",
+    have_account: "Already have an account?",
+    signin_link: "Sign in",
+    forgot_title: "Reset your password",
+    forgot_sub: "We'll email you a link to reset it.",
+    btn_reset: "Send Reset Link",
+    back_signin: "Back to sign in",
+    foot_stats: "Statistical Analysis",
+    foot_upload: "Data Cleaner",
+    foot_contact: "Contact",
+    referral_applied: "Referral applied — you'll both get 5 free credits after your first analysis.",
+    err_invalid_credentials: "Incorrect email or password.",
+    err_signin_failed: "Sign-in failed. Please try again.",
+    err_signin_no_session: "Sign-in failed. No session returned.",
+    err_network: "Network error — please check your connection.",
+    err_password_short: "Password must be at least 6 characters.",
+    err_signup_failed: "Sign-up failed. Please try again.",
+    err_reset_failed: "Could not send reset email.",
+    success_signed_in_admin: "Signed in as admin — redirecting…",
+    success_signed_in: "Signed in — redirecting…",
+    success_signup_confirm: "Account created! Please check your email to confirm, then sign in.",
+    success_signup: "Account created — redirecting…",
+    success_reset: "If an account exists for that email, a reset link has been sent.",
+    please_wait: "Please wait…"
+  },
+  fr: {
+    page_title: "Connexion — Eduxellence Analytics",
+    brand_sub: "Plateforme d'Analyse Statistique",
+    login_title: "Bon retour",
+    login_sub: "Connectez-vous pour continuer votre analyse.",
+    label_email: "Adresse e-mail",
+    label_password: "Mot de passe",
+    placeholder_email: "vous@institution.edu",
+    placeholder_password_min: "Min. 6 caractères",
+    show: "Afficher",
+    hide: "Masquer",
+    forgot_link: "Mot de passe oublié ?",
+    btn_signin: "Se Connecter",
+    no_account: "Pas encore de compte ?",
+    create_one: "Créer un compte",
+    signup_title: "Créez votre compte",
+    signup_sub: "Commencez gratuitement — aucune carte requise.",
+    btn_create: "Créer le Compte",
+    have_account: "Vous avez déjà un compte ?",
+    signin_link: "Se connecter",
+    forgot_title: "Réinitialisez votre mot de passe",
+    forgot_sub: "Nous vous enverrons un lien par e-mail pour le réinitialiser.",
+    btn_reset: "Envoyer le Lien",
+    back_signin: "Retour à la connexion",
+    foot_stats: "Analyse Statistique",
+    foot_upload: "Nettoyage de Données",
+    foot_contact: "Contact",
+    referral_applied: "Parrainage appliqué — vous recevrez tous les deux 5 crédits gratuits après votre première analyse.",
+    err_invalid_credentials: "E-mail ou mot de passe incorrect.",
+    err_signin_failed: "Échec de la connexion. Veuillez réessayer.",
+    err_signin_no_session: "Échec de la connexion. Aucune session retournée.",
+    err_network: "Erreur réseau — veuillez vérifier votre connexion.",
+    err_password_short: "Le mot de passe doit contenir au moins 6 caractères.",
+    err_signup_failed: "Échec de l'inscription. Veuillez réessayer.",
+    err_reset_failed: "Impossible d'envoyer l'e-mail de réinitialisation.",
+    success_signed_in_admin: "Connecté en tant qu'admin — redirection…",
+    success_signed_in: "Connecté — redirection…",
+    success_signup_confirm: "Compte créé ! Vérifiez votre e-mail pour confirmer, puis connectez-vous.",
+    success_signup: "Compte créé — redirection…",
+    success_reset: "Si un compte existe pour cet e-mail, un lien de réinitialisation a été envoyé.",
+    please_wait: "Veuillez patienter…"
+  },
+  es: {
+    page_title: "Iniciar Sesión — Eduxellence Analytics",
+    brand_sub: "Plataforma de Análisis Estadístico",
+    login_title: "Bienvenido de nuevo",
+    login_sub: "Inicia sesión para continuar tu análisis.",
+    label_email: "Correo electrónico",
+    label_password: "Contraseña",
+    placeholder_email: "tu@institucion.edu",
+    placeholder_password_min: "Mín. 6 caracteres",
+    show: "Mostrar",
+    hide: "Ocultar",
+    forgot_link: "¿Olvidaste tu contraseña?",
+    btn_signin: "Iniciar Sesión",
+    no_account: "¿No tienes una cuenta?",
+    create_one: "Crea una",
+    signup_title: "Crea tu cuenta",
+    signup_sub: "Comienza gratis — no se requiere tarjeta.",
+    btn_create: "Crear Cuenta",
+    have_account: "¿Ya tienes una cuenta?",
+    signin_link: "Iniciar sesión",
+    forgot_title: "Restablece tu contraseña",
+    forgot_sub: "Te enviaremos un enlace por correo para restablecerla.",
+    btn_reset: "Enviar Enlace",
+    back_signin: "Volver a iniciar sesión",
+    foot_stats: "Análisis Estadístico",
+    foot_upload: "Limpieza de Datos",
+    foot_contact: "Contacto",
+    referral_applied: "Referido aplicado — ambos recibirán 5 créditos gratis después de tu primer análisis.",
+    err_invalid_credentials: "Correo o contraseña incorrectos.",
+    err_signin_failed: "Error al iniciar sesión. Inténtalo de nuevo.",
+    err_signin_no_session: "Error al iniciar sesión. No se devolvió ninguna sesión.",
+    err_network: "Error de red — verifica tu conexión.",
+    err_password_short: "La contraseña debe tener al menos 6 caracteres.",
+    err_signup_failed: "Error al registrarse. Inténtalo de nuevo.",
+    err_reset_failed: "No se pudo enviar el correo de restablecimiento.",
+    success_signed_in_admin: "Sesión iniciada como admin — redirigiendo…",
+    success_signed_in: "Sesión iniciada — redirigiendo…",
+    success_signup_confirm: "¡Cuenta creada! Revisa tu correo para confirmar, luego inicia sesión.",
+    success_signup: "Cuenta creada — redirigiendo…",
+    success_reset: "Si existe una cuenta para ese correo, se ha enviado un enlace de restablecimiento.",
+    please_wait: "Por favor espera…"
+  }
+};
+
+// ============================================================
+// LANGUAGE STATE
+// ============================================================
+let activeLang = 'en';
+
+function t(key) {
+  return translations[activeLang]?.[key] || translations.en[key] || key;
+}
+
+function applyTranslations(lang) {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const text = translations[lang]?.[key];
+    if (text) el.textContent = text;
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    const text = translations[lang]?.[key];
+    if (text) el.placeholder = text;
+  });
+  document.title = translations[lang]?.page_title || document.title;
+}
+
+function setSiteLanguage(lang) {
+  if (!translations[lang]) lang = 'en';
+  activeLang = lang;
+  localStorage.setItem('edux_lang', lang);
+  document.documentElement.lang = lang;
+  applyTranslations(lang);
+  const switcher = document.getElementById('lang-switcher');
+  if (switcher) switcher.value = lang;
+  // Re-apply the referral badge if visible, since its text is built in JS
+  const badge = document.getElementById('referral-badge');
+  if (badge && badge.style.display === 'block') {
+    badge.innerHTML = `🎁 <strong>${t('referral_applied').split('—')[0].trim()}</strong> — ${t('referral_applied').split('—')[1]?.trim() || ''}`;
+  }
+}
+
+function initLanguage() {
+  const saved = localStorage.getItem('edux_lang');
+  if (saved && translations[saved]) {
+    activeLang = saved;
+  } else {
+    const nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    activeLang = translations[nav] ? nav : 'en';
+  }
+  document.documentElement.lang = activeLang;
+  applyTranslations(activeLang);
+  const switcher = document.getElementById('lang-switcher');
+  if (switcher) switcher.value = activeLang;
+}
+
+// ============================================================
+// SUPABASE + API
+// ============================================================
 const SUPABASE_URL = 'https://uvmmottlccuxvfmwckuf.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV2bW1vdHRsY2N1eHZmbXdja3VmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3ODQxMzIsImV4cCI6MjA5NzM2MDEzMn0.e4789311KYwC-YXOuPheW9AXIIYRzT-te6YfNnnNdnk';
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-// Mirrors ADMIN_ONLY_EMAILS in app.py — keep these in sync.
 const ADMIN_ONLY_EMAILS = ['j.sylvester@eduxellence.org'];
 function isAdminOnly(email) {
   return !!email && ADMIN_ONLY_EMAILS.includes(email.toLowerCase());
@@ -185,18 +370,14 @@ const API_BASE = (() => {
   return 'https://eduxellence-eduxellence-api.hf.space';
 })();
 
-// ── FIX: honor a ?redirect= param instead of always going to /stats.
-// This is what makes /admin -> (not logged in) -> /login -> sign in
-// correctly return you to /admin instead of dumping you on /stats. ──
 const urlParams = new URLSearchParams(window.location.search);
 const redirectTarget = urlParams.get('redirect') || '/stats';
 
-// ── Referral capture ──────────────────────────────────────────────
 const referralCode = urlParams.get('ref');
 if (referralCode) {
   localStorage.setItem('edux_referral_code', referralCode);
   const badge = document.getElementById('referral-badge');
-  badge.innerHTML = `🎁 <strong>Referral applied</strong> — you'll both get 5 free credits after your first analysis.`;
+  badge.innerHTML = `🎁 <strong>${t('referral_applied').split('—')[0].trim()}</strong> — ${t('referral_applied').split('—')[1]?.trim() || ''}`;
   badge.style.display = 'block';
 }
 
@@ -224,10 +405,11 @@ function showSuccess(msg) {
   el.textContent = msg;
   el.style.display = 'block';
 }
-function setLoading(btn, isLoading, idleText) {
+function setLoading(btn, isLoading, idleTextKey) {
   btn.disabled = isLoading;
   btn.classList.toggle('loading', isLoading);
-  btn.querySelector('.btn-text').textContent = isLoading ? 'Please wait…' : idleText;
+  const textEl = btn.querySelector('.btn-text');
+  textEl.textContent = isLoading ? t('please_wait') : t(idleTextKey);
 }
 
 // Password visibility toggles
@@ -236,7 +418,7 @@ document.querySelectorAll('.pw-toggle').forEach(btn => {
     const input = document.getElementById(btn.dataset.target);
     const showing = input.type === 'text';
     input.type = showing ? 'password' : 'text';
-    btn.textContent = showing ? 'Show' : 'Hide';
+    btn.textContent = showing ? t('show') : t('hide');
   });
 });
 
@@ -253,12 +435,12 @@ async function recordReferralIfPresent(token) {
   } catch (e) { /* non-blocking */ }
 }
 
-// ── Login — now via the Supabase SDK directly, same as stats.html ──
+// ── Login ──────────────────────────────────────────────────────────
 document.getElementById('loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   hideAlerts();
   const btn = document.getElementById('loginBtn');
-  setLoading(btn, true, 'Sign In');
+  setLoading(btn, true, 'btn_signin');
 
   const email = document.getElementById('email').value.trim();
   const password = document.getElementById('password').value;
@@ -268,37 +450,36 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
 
     if (error) {
       showError(error.message.includes('Invalid login credentials')
-        ? 'Incorrect email or password.'
-        : (error.message || 'Sign-in failed. Please try again.'));
-      setLoading(btn, false, 'Sign In');
+        ? t('err_invalid_credentials')
+        : (error.message || t('err_signin_failed')));
+      setLoading(btn, false, 'btn_signin');
       return;
     }
 
     if (data.session) {
       if (data.session.user) localStorage.setItem('edux_user', JSON.stringify(data.session.user));
 
-      // Admin-only accounts always go to /admin, regardless of ?redirect=
       const userEmail = data.session.user?.email || '';
       if (isAdminOnly(userEmail)) {
-        showSuccess('Signed in as admin — redirecting…');
+        showSuccess(t('success_signed_in_admin'));
         setTimeout(() => { window.location.href = '/admin'; }, 900);
         return;
       }
 
       await recordReferralIfPresent(data.session.access_token);
-      showSuccess('Signed in — redirecting…');
+      showSuccess(t('success_signed_in'));
       setTimeout(() => { window.location.href = redirectTarget; }, 900);
     } else {
-      showError('Sign-in failed. No session returned.');
-      setLoading(btn, false, 'Sign In');
+      showError(t('err_signin_no_session'));
+      setLoading(btn, false, 'btn_signin');
     }
   } catch (err) {
-    showError('Network error — please check your connection.');
-    setLoading(btn, false, 'Sign In');
+    showError(t('err_network'));
+    setLoading(btn, false, 'btn_signin');
   }
 });
 
-// ── Signup — via the Supabase SDK directly ──────────────────────────
+// ── Signup ──────────────────────────────────────────────────────────
 document.getElementById('signupForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   hideAlerts();
@@ -307,23 +488,23 @@ document.getElementById('signupForm').addEventListener('submit', async (e) => {
   const password = document.getElementById('signupPassword').value;
 
   if (password.length < 6) {
-    showError('Password must be at least 6 characters.');
+    showError(t('err_password_short'));
     return;
   }
-  setLoading(btn, true, 'Create Account');
+  setLoading(btn, true, 'btn_create');
 
   try {
     const { data, error } = await supabaseClient.auth.signUp({ email, password });
 
     if (error) {
-      showError(error.message || 'Sign-up failed. Please try again.');
-      setLoading(btn, false, 'Create Account');
+      showError(error.message || t('err_signup_failed'));
+      setLoading(btn, false, 'btn_create');
       return;
     }
 
     if (data.user && !data.session) {
-      showSuccess('Account created! Please check your email to confirm, then sign in.');
-      setLoading(btn, false, 'Create Account');
+      showSuccess(t('success_signup_confirm'));
+      setLoading(btn, false, 'btn_create');
       switchMode('login');
       return;
     }
@@ -331,48 +512,50 @@ document.getElementById('signupForm').addEventListener('submit', async (e) => {
     if (data.session) {
       if (data.session.user) localStorage.setItem('edux_user', JSON.stringify(data.session.user));
       await recordReferralIfPresent(data.session.access_token);
-      showSuccess('Account created — redirecting…');
+      showSuccess(t('success_signup'));
       setTimeout(() => { window.location.href = redirectTarget; }, 1200);
     }
   } catch (err) {
-    showError('Network error — please check your connection.');
-    setLoading(btn, false, 'Create Account');
+    showError(t('err_network'));
+    setLoading(btn, false, 'btn_create');
   }
 });
 
-// ── Forgot password — via the Supabase SDK, matching stats.html ────
+// ── Forgot password ────────────────────────────────────────────────
 document.getElementById('forgotForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   hideAlerts();
   const btn = document.getElementById('forgotBtn');
   const email = document.getElementById('forgotEmail').value.trim();
-  setLoading(btn, true, 'Send Reset Link');
+  setLoading(btn, true, 'btn_reset');
 
   try {
     const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
       redirectTo: window.location.origin + '/stats'
     });
     if (error) {
-      showError(error.message || 'Could not send reset email.');
-      setLoading(btn, false, 'Send Reset Link');
+      showError(error.message || t('err_reset_failed'));
+      setLoading(btn, false, 'btn_reset');
       return;
     }
-    showSuccess('If an account exists for that email, a reset link has been sent.');
-    setLoading(btn, false, 'Send Reset Link');
+    showSuccess(t('success_reset'));
+    setLoading(btn, false, 'btn_reset');
   } catch (err) {
-    showError('Network error — please check your connection.');
-    setLoading(btn, false, 'Send Reset Link');
+    showError(t('err_network'));
+    setLoading(btn, false, 'btn_reset');
   }
 });
 
-// If already signed in and someone lands on /login anyway, skip straight
-// to their destination instead of making them log in again.
+// If already signed in, skip straight to destination
 supabaseClient.auth.getSession().then(({ data }) => {
   if (data?.session) {
     const email = data.session.user?.email || '';
     window.location.href = isAdminOnly(email) ? '/admin' : redirectTarget;
   }
 });
+
+// Initialize language after DOM is ready
+initLanguage();
 </script>
 <script src="/edux-footer.js" defer></script>
 </body>
