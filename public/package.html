@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Thesis Package — Eduxellence Analytics</title>
+<title data-i18n="page_title">Thesis Package — Eduxellence Analytics</title>
 <meta name="description" content="Run all statistical tests on your dataset in one batch. Upload once, select all tests, get a complete research report.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -19,6 +19,8 @@ a{color:var(--bl);text-decoration:none}
 .nav-links a{color:rgba(255,255,255,.65);font-size:.875rem;font-weight:500;transition:color .15s}
 .nav-links a:hover{color:#fff;text-decoration:none}
 .nav-cta{background:var(--tl)!important;color:var(--ny)!important;padding:5px 14px;border-radius:20px;font-weight:600!important}
+.lang-select{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:4px 10px;font-size:.72rem;cursor:pointer;font-family:'DM Sans',sans-serif;margin-left:1rem}
+.lang-select option{color:#000}
 .hero{background:linear-gradient(135deg,var(--ny) 0%,var(--ny2) 100%);padding:2rem 1.5rem 3rem;text-align:center;position:relative;overflow:hidden}
 .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% -20%,rgba(15,201,160,.2) 0%,transparent 60%);pointer-events:none}
 .hero h1{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:800;color:#fff;margin-bottom:.3rem;letter-spacing:-1px}
@@ -129,8 +131,6 @@ footer strong{color:rgba(255,255,255,.75)}
 .debug-log{background:#1E1E1E;color:#D4D4D4;font-family:'JetBrains Mono',monospace;font-size:.7rem;padding:.5rem .75rem;border-radius:var(--r8);max-height:200px;overflow-y:auto;white-space:pre-wrap;word-break:break-all;margin-top:.5rem;display:none}
 .debug-log.show{display:block}
 @media(max-width:640px){.test-grid{grid-template-columns:1fr}.nav-links{display:none}.main{padding:0 .75rem}.card{padding:1rem}}
-
-/* ===== LOGIN MODAL ===== */
 .login-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:1000;padding:1rem}
 .login-modal-overlay.show{display:flex}
 .login-modal{background:var(--wh);border-radius:var(--r24);max-width:420px;width:100%;padding:2rem;box-shadow:var(--shL);position:relative}
@@ -156,32 +156,37 @@ footer strong{color:rgba(255,255,255,.75)}
 <nav class="nav">
   <a class="logo" href="/">Eduxellence<span>.</span></a>
   <div class="nav-links">
-    <a href="/stats">Statistical Analysis</a>
-    <a href="/upload">Data Cleaner</a>
-    <a href="https://eduxellence.org/services">Services</a>
-    <a href="https://eduxellence.org/#contact" class="nav-cta">Book Audit</a>
+    <a href="/stats" data-i18n="nav_stats">Statistical Analysis</a>
+    <a href="/upload" data-i18n="nav_upload">Data Cleaner</a>
+    <a href="https://eduxellence.org/services" data-i18n="nav_services">Services</a>
+    <a href="https://eduxellence.org/#contact" class="nav-cta" data-i18n="nav_cta">Book Audit</a>
   </div>
+  <select id="lang-switcher" class="lang-select" onchange="setSiteLanguage(this.value)">
+    <option value="en">English</option>
+    <option value="fr">Français</option>
+    <option value="es">Español</option>
+  </select>
 </nav>
 
 <section class="hero">
-  <h1>🎓 Thesis Package</h1>
-  <p>Upload your dataset, select your analyses, and get a complete research report — all in one go.</p>
+  <h1 data-i18n="hero_title">🎓 Thesis Package</h1>
+  <p data-i18n="hero_sub">Upload your dataset, select your analyses, and get a complete research report — all in one go.</p>
 </section>
 
 <div class="main" id="main-content">
 
   <div class="card" id="step-upload">
-    <div class="card-title">📂 Step 1: Upload Your Dataset</div>
-    <p class="card-sub">CSV or Excel. We'll detect column types automatically.</p>
+    <div class="card-title" data-i18n="step1_title">📂 Step 1: Upload Your Dataset</div>
+    <p class="card-sub" data-i18n="step1_sub">CSV or Excel. We'll detect column types automatically.</p>
     <div class="dz" id="dz" onclick="document.getElementById('fi').click()">
       <div class="dz-ico">📊</div>
-      <div class="dz-t">Drop your file here</div>
-      <div class="dz-s">or use the button below</div>
-      <div class="dz-tags"><span>CSV</span><span>XLSX</span><span>XLS</span><span>Max 10 MB</span></div>
+      <div class="dz-t" data-i18n="drop_title">Drop your file here</div>
+      <div class="dz-s" data-i18n="drop_sub">or use the button below</div>
+      <div class="dz-tags"><span>CSV</span><span>XLSX</span><span>XLS</span><span data-i18n="drop_max">Max 10 MB</span></div>
     </div>
     <input type="file" id="fi" accept=".csv,.xlsx,.xls">
     <div class="upload-row">
-      <button class="btn-browse" onclick="document.getElementById('fi').click()">📁 Browse Files</button>
+      <button class="btn-browse" onclick="document.getElementById('fi').click()" data-i18n="browse_btn">📁 Browse Files</button>
     </div>
     <div id="file-info" style="display:none" class="file-info">
       <span style="font-size:1.1rem">📄</span>
@@ -191,169 +196,521 @@ footer strong{color:rgba(255,255,255,.75)}
     <div class="alert alert-error" id="upload-error"><span class="alert-ico">⚠</span><div class="al-body"><p id="upload-error-text"></p></div></div>
     <div id="upload-progress" style="display:none;margin-top:.5rem">
       <div class="progress-bar-wrap"><div class="progress-bar" id="upload-bar" style="width:0%"></div></div>
-      <div class="progress-stats"><span>Uploading…</span><span id="upload-pct">0%</span></div>
+      <div class="progress-stats"><span data-i18n="uploading">Uploading…</span><span id="upload-pct">0%</span></div>
     </div>
   </div>
 
   <div class="card" id="step-tests" style="display:none">
-    <div class="card-title">🎯 Step 2: Select Your Analyses</div>
+    <div class="card-title" data-i18n="step2_title">🎯 Step 2: Select Your Analyses</div>
     <p style="color:var(--sl);font-size:.72rem;margin-bottom:.3rem">
-      <span style="color:var(--ok);font-weight:600">✅ Sound</span> · 
-      <span style="color:var(--er);font-weight:600">❌ Check</span> · 
-      <span style="color:var(--bl);font-weight:600">Click test for details</span>
+      <span style="color:var(--ok);font-weight:600" data-i18n="legend_sound">✅ Sound</span> ·
+      <span style="color:var(--er);font-weight:600" data-i18n="legend_check">❌ Check</span> ·
+      <span style="color:var(--bl);font-weight:600" data-i18n="legend_click">Click test for details</span>
     </p>
     <div class="select-all-row">
-      <label><input type="checkbox" id="select-all" onchange="toggleAllTests()"> <span style="font-size:.72rem">Select All Sound Tests</span></label>
-      <span id="total-credits-display">Total: 0 credits</span>
+      <label><input type="checkbox" id="select-all" onchange="toggleAllTests()"> <span style="font-size:.72rem" data-i18n="select_all">Select All Sound Tests</span></label>
+      <span id="total-credits-display" data-i18n="total_zero">Total: 0 credits</span>
     </div>
     <div class="test-grid" id="test-grid"></div>
-    <div class="alert alert-warning" id="test-error"><span class="alert-ico">⚠</span><div class="al-body"><p id="test-error-text">Please select at least one test to run.</p></div></div>
+    <div class="alert alert-warning" id="test-error"><span class="alert-ico">⚠</span><div class="al-body"><p id="test-error-text" data-i18n="test_error_default">Please select at least one test to run.</p></div></div>
     <div class="alert alert-info" id="soundness-summary" style="display:none"><span class="alert-ico">📊</span><div class="al-body"><p id="soundness-summary-text"></p></div></div>
     <div class="btn-row">
-      <button class="btn btn-secondary" onclick="goBack()">← Back</button>
-      <button class="btn btn-primary" id="btn-run-thesis" onclick="runThesis()" style="flex:1">🚀 Run Selected Tests</button>
+      <button class="btn btn-secondary" onclick="goBack()" data-i18n="back_btn">← Back</button>
+      <button class="btn btn-primary" id="btn-run-thesis" onclick="runThesis()" style="flex:1" data-i18n="run_selected">🚀 Run Selected Tests</button>
     </div>
   </div>
 
   <div class="card" id="step-progress" style="display:none">
-    <div class="card-title">⚡ Running Your Analysis</div>
-    <p style="color:var(--sl);font-size:.72rem;margin-bottom:.4rem" id="progress-status">Preparing…</p>
+    <div class="card-title" data-i18n="progress_title">⚡ Running Your Analysis</div>
+    <p style="color:var(--sl);font-size:.72rem;margin-bottom:.4rem" id="progress-status" data-i18n="progress_preparing">Preparing…</p>
     <div class="progress-bar-wrap"><div class="progress-bar" id="run-bar" style="width:0%"></div></div>
-    <div class="progress-stats"><span id="progress-label">Initialising…</span><span id="progress-pct">0%</span></div>
+    <div class="progress-stats"><span id="progress-label" data-i18n="progress_initialising">Initialising…</span><span id="progress-pct">0%</span></div>
     <div id="progress-results" style="margin-top:.5rem"></div>
     <div class="debug-log" id="debug-log"></div>
-    <button class="btn btn-secondary btn-sm" onclick="toggleDebug()" style="margin-top:.5rem;font-size:.65rem">🐛 Toggle Debug</button>
+    <button class="btn btn-secondary btn-sm" onclick="toggleDebug()" style="margin-top:.5rem;font-size:.65rem" data-i18n="toggle_debug">🐛 Toggle Debug</button>
   </div>
 
   <div class="card" id="step-results" style="display:none">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.3rem;margin-bottom:.5rem">
       <div>
-        <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:.95rem">📊 Complete Research Report</div>
-        <div style="font-size:.6rem;color:var(--sl);margin-top:1px" id="results-meta">Thesis Package · Generated just now</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:.95rem" data-i18n="results_title">📊 Complete Research Report</div>
+        <div style="font-size:.6rem;color:var(--sl);margin-top:1px" id="results-meta" data-i18n="results_meta_default">Thesis Package · Generated just now</div>
       </div>
       <div style="display:flex;gap:.3rem;flex-wrap:wrap">
-        <button class="btn btn-success btn-sm" onclick="exportThesis('word')">⬇ Word</button>
-        <button class="btn btn-success btn-sm" onclick="exportThesis('pdf')" style="background:linear-gradient(135deg,#DC2626,#991B1B)">⬇ PDF</button>
-        <button class="btn btn-success btn-sm" onclick="exportThesis('excel')" style="background:linear-gradient(135deg,#16A34A,#15803D)">⬇ Excel</button>
-        <button class="btn-code btn-sm" onclick="downloadAllCode()">🐍 Code</button>
+        <button class="btn btn-success btn-sm" onclick="exportThesis('word')" data-i18n="btn_word">⬇ Word</button>
+        <button class="btn btn-success btn-sm" onclick="exportThesis('pdf')" style="background:linear-gradient(135deg,#DC2626,#991B1B)" data-i18n="btn_pdf">⬇ PDF</button>
+        <button class="btn btn-success btn-sm" onclick="exportThesis('excel')" style="background:linear-gradient(135deg,#16A34A,#15803D)" data-i18n="btn_excel">⬇ Excel</button>
+        <button class="btn-code btn-sm" onclick="downloadAllCode()" data-i18n="btn_code">🐍 Code</button>
       </div>
     </div>
     <div class="result-summary" id="result-summary"></div>
     <div id="result-items"></div>
     <div class="btn-row">
-      <button class="btn btn-secondary" onclick="resetAll()">← Start New</button>
-      <button class="btn btn-teal" onclick="window.location.href='/stats'" style="flex:1">📊 Individual Tests →</button>
+      <button class="btn btn-secondary" onclick="resetAll()" data-i18n="start_new">← Start New</button>
+      <button class="btn btn-teal" onclick="window.location.href='/stats'" style="flex:1" data-i18n="individual_tests">📊 Individual Tests →</button>
     </div>
   </div>
 
 </div>
 
-<!-- ===== ASSUMPTION MODAL ===== -->
 <div class="modal-overlay" id="assumption-modal">
   <div class="modal">
     <button class="modal-close" onclick="closeAssumptionModal()">✕</button>
-    <h3 id="modal-title">Assumption Checks</h3>
-    <div class="modal-score" id="modal-score">Loading…</div>
+    <h3 id="modal-title" data-i18n="modal_title_default">Assumption Checks</h3>
+    <div class="modal-score" id="modal-score" data-i18n="modal_loading">Loading…</div>
     <div id="modal-checks"></div>
     <div class="modal-btn-row">
-      <button class="btn btn-secondary" onclick="closeAssumptionModal()">Close</button>
-      <button class="btn btn-primary" id="modal-run-btn" onclick="runTestAnyway()" style="flex:1;background:var(--wn);box-shadow:none">⚠️ Run Test Anyway</button>
+      <button class="btn btn-secondary" onclick="closeAssumptionModal()" data-i18n="modal_close">Close</button>
+      <button class="btn btn-primary" id="modal-run-btn" onclick="runTestAnyway()" style="flex:1;background:var(--wn);box-shadow:none" data-i18n="modal_run_anyway">⚠️ Run Test Anyway</button>
     </div>
   </div>
 </div>
 
-<!-- ===== LOGIN MODAL ===== -->
 <div class="login-modal-overlay" id="login-modal">
   <div class="login-modal">
     <button class="close-btn" onclick="closeLoginModal()">✕</button>
-    <h2>🔐 Sign In</h2>
-    <p class="sub">Sign in to run analyses. Admins get free access.</p>
-    <div class="login-error" id="login-error">Invalid credentials. Please try again.</div>
+    <h2 data-i18n="login_title">🔐 Sign In</h2>
+    <p class="sub" data-i18n="login_sub">Sign in to run analyses. Admins get free access.</p>
+    <div class="login-error" id="login-error" data-i18n="login_error_default">Invalid credentials. Please try again.</div>
     <div class="form-group">
-      <label for="login-email">Email</label>
+      <label for="login-email" data-i18n="login_email">Email</label>
       <input type="email" id="login-email" placeholder="you@example.com" value="jesylvesterboy@gmail.com">
     </div>
     <div class="form-group">
-      <label for="login-password">Password</label>
+      <label for="login-password" data-i18n="login_password">Password</label>
       <input type="password" id="login-password" placeholder="••••••••">
     </div>
-    <button class="btn-login" id="btn-login" onclick="handleLogin()">Sign In</button>
-    <div class="signup-link">Don't have an account? <a href="#" onclick="closeLoginModal();window.location.href='/stats'">Sign up free</a></div>
+    <button class="btn-login" id="btn-login" onclick="handleLogin()" data-i18n="login_btn">Sign In</button>
+    <div class="signup-link"><span data-i18n="login_no_account">Don't have an account?</span> <a href="#" onclick="closeLoginModal();window.location.href='/stats'" data-i18n="login_signup">Sign up free</a></div>
   </div>
 </div>
 
 <footer>
-  <p><strong>Eduxellence Analytics</strong> — Research-grade data tools, built free for the world.</p>
-  <p style="margin-top:.2rem"><a href="/">Home</a> · <a href="/stats">Statistical Analysis</a> · <a href="/upload">Data Cleaner</a> · <a href="https://eduxellence.org/#contact">Contact</a></p>
+  <p><strong>Eduxellence Analytics</strong> — <span data-i18n="footer_tagline">Research-grade data tools, built free for the world.</span></p>
+  <p style="margin-top:.2rem"><a href="/" data-i18n="footer_home">Home</a> · <a href="/stats" data-i18n="footer_stats">Statistical Analysis</a> · <a href="/upload" data-i18n="footer_upload">Data Cleaner</a> · <a href="https://eduxellence.org/#contact" data-i18n="footer_contact">Contact</a></p>
 </footer>
 
 <script>
-// ===== API BASE - FIXED: Auto-detect environment =====
+const translations = {
+  en: {
+    page_title: "Thesis Package — Eduxellence Analytics",
+    nav_stats: "Statistical Analysis",
+    nav_upload: "Data Cleaner",
+    nav_services: "Services",
+    nav_cta: "Book Audit",
+    hero_title: "🎓 Thesis Package",
+    hero_sub: "Upload your dataset, select your analyses, and get a complete research report — all in one go.",
+    step1_title: "📂 Step 1: Upload Your Dataset",
+    step1_sub: "CSV or Excel. We'll detect column types automatically.",
+    drop_title: "Drop your file here",
+    drop_sub: "or use the button below",
+    drop_max: "Max 10 MB",
+    browse_btn: "📁 Browse Files",
+    uploading: "Uploading…",
+    step2_title: "🎯 Step 2: Select Your Analyses",
+    legend_sound: "✅ Sound",
+    legend_check: "❌ Check",
+    legend_click: "Click test for details",
+    select_all: "Select All Sound Tests",
+    total_zero: "Total: 0 credits",
+    test_error_default: "Please select at least one test to run.",
+    back_btn: "← Back",
+    run_selected: "🚀 Run Selected Tests",
+    progress_title: "⚡ Running Your Analysis",
+    progress_preparing: "Preparing…",
+    progress_initialising: "Initialising…",
+    toggle_debug: "🐛 Toggle Debug",
+    results_title: "📊 Complete Research Report",
+    results_meta_default: "Thesis Package · Generated just now",
+    btn_word: "⬇ Word",
+    btn_pdf: "⬇ PDF",
+    btn_excel: "⬇ Excel",
+    btn_code: "🐍 Code",
+    start_new: "← Start New",
+    individual_tests: "📊 Individual Tests →",
+    modal_title_default: "Assumption Checks",
+    modal_loading: "Loading…",
+    modal_close: "Close",
+    modal_run_anyway: "⚠️ Run Test Anyway",
+    modal_run_sound: "✅ Run Test (Sound)",
+    login_title: "🔐 Sign In",
+    login_sub: "Sign in to run analyses. Admins get free access.",
+    login_error_default: "Invalid credentials. Please try again.",
+    login_email: "Email",
+    login_password: "Password",
+    login_btn: "Sign In",
+    login_no_account: "Don't have an account?",
+    login_signup: "Sign up free",
+    footer_tagline: "Research-grade data tools, built free for the world.",
+    footer_home: "Home",
+    footer_stats: "Statistical Analysis",
+    footer_upload: "Data Cleaner",
+    footer_contact: "Contact",
+    sound_label: "✅ Sound",
+    check_label: "⚠️ Check",
+    checking_label: "⏳ Check",
+    free: "Free",
+    cr_suffix: " cr",
+    total_credits: "Total: {n} credits",
+    soundness_summary: "{sound}/{total} tests are statistically sound for your data. Click on any test to see full assumption details.",
+    soundness_score: "Statistical Soundness: {pct}%",
+    soundness_passed: "✅ PASSED",
+    soundness_failed: "❌ FAILED",
+    soundness_met: "{passed}/{total} assumptions met",
+    soundness_always_valid: "✅ Always valid — no assumptions to check.",
+    soundness_desc_note: "Descriptive statistics are always valid for any data.",
+    soundness_not_checked: "⏳ Assumptions not yet checked. Upload your data first.",
+    soundness_upload_first: "Please upload a dataset to check assumptions.",
+    tests_run: "Tests Run",
+    dataset: "Dataset",
+    date: "Date",
+    complete_label: "✅ Complete",
+    status_done: "Done ✓",
+    status_error: "Error",
+    status_running: "⏳ Running…",
+    initialising: "Initialising…",
+    processing: "Processing…",
+    complete: "Complete",
+    no_apa: "No APA citation available.",
+    no_interpretation: "No interpretation available.",
+    soundness_inline: "Soundness: {pct}%",
+    soundness_passed_inline: "✅ Passed",
+    soundness_violations_inline: "⚠️ Violations",
+    running_test_label: "Running {test}…",
+    all_complete: "✅ All analyses complete!",
+    some_complete: "✅ {n} tests complete, {m} failed",
+    test_failed: "Analysis failed",
+    file_too_large: "File too large. Maximum size is 10 MB.",
+    file_unsupported: "Unsupported type. Use .csv, .xlsx or .xls.",
+    upload_failed: "Upload failed.",
+    network_error: "Network error: {msg}",
+    login_need: "Please sign in to run analyses.",
+    login_invalid: "Invalid credentials. Please try again.",
+    login_no_token: "No token received. Please try again.",
+    login_missing: "Please enter both email and password.",
+    signing_in: "Signing in…",
+    signed_in: "✅ Signed in successfully!",
+    no_tests_selected: "Please select at least one test to run.",
+    override_toast: "\"{test}\" will run despite assumption violations.",
+    select_data_first: "Please upload a dataset first.",
+    started_new: "Started new package.",
+    export_loading: "⏳ Generating {format} export...",
+    export_success: "✅ {format} export downloaded successfully!",
+    code_generating: "⏳ Generating combined Python script...",
+    code_success: "✅ Combined Python script downloaded ({n} analyses)",
+    code_no_tests: "No completed tests to generate code for.",
+    code_error: "Could not generate code for this test.",
+    run_all_failed: "Test took too long - try again with fewer tests",
+    timeout_error: "Timeout - test took too long"
+  },
+  fr: {
+    page_title: "Forfait Thèse — Eduxellence Analytics",
+    nav_stats: "Analyse Statistique",
+    nav_upload: "Nettoyage de Données",
+    nav_services: "Services",
+    nav_cta: "Réserver un Audit",
+    hero_title: "🎓 Forfait Thèse",
+    hero_sub: "Téléchargez votre jeu de données, sélectionnez vos analyses et obtenez un rapport de recherche complet — en une seule fois.",
+    step1_title: "📂 Étape 1 : Téléchargez Votre Jeu de Données",
+    step1_sub: "CSV ou Excel. Nous détecterons automatiquement les types de colonnes.",
+    drop_title: "Déposez votre fichier ici",
+    drop_sub: "ou utilisez le bouton ci-dessous",
+    drop_max: "Max 10 Mo",
+    browse_btn: "📁 Parcourir les Fichiers",
+    uploading: "Téléchargement…",
+    step2_title: "🎯 Étape 2 : Sélectionnez Vos Analyses",
+    legend_sound: "✅ Valide",
+    legend_check: "❌ Vérifier",
+    legend_click: "Cliquez sur un test pour les détails",
+    select_all: "Sélectionner Tous les Tests Valides",
+    total_zero: "Total : 0 crédits",
+    test_error_default: "Veuillez sélectionner au moins un test à exécuter.",
+    back_btn: "← Retour",
+    run_selected: "🚀 Exécuter les Tests Sélectionnés",
+    progress_title: "⚡ Exécution de Votre Analyse",
+    progress_preparing: "Préparation…",
+    progress_initialising: "Initialisation…",
+    toggle_debug: "🐛 Basculer le Débogage",
+    results_title: "📊 Rapport de Recherche Complet",
+    results_meta_default: "Forfait Thèse · Généré à l'instant",
+    btn_word: "⬇ Word",
+    btn_pdf: "⬇ PDF",
+    btn_excel: "⬇ Excel",
+    btn_code: "🐍 Code",
+    start_new: "← Recommencer",
+    individual_tests: "📊 Tests Individuels →",
+    modal_title_default: "Vérifications des Hypothèses",
+    modal_loading: "Chargement…",
+    modal_close: "Fermer",
+    modal_run_anyway: "⚠️ Exécuter le Test Quand Même",
+    modal_run_sound: "✅ Exécuter le Test (Valide)",
+    login_title: "🔐 Connexion",
+    login_sub: "Connectez-vous pour exécuter des analyses. Les administrateurs ont un accès gratuit.",
+    login_error_default: "Identifiants invalides. Veuillez réessayer.",
+    login_email: "E-mail",
+    login_password: "Mot de passe",
+    login_btn: "Se Connecter",
+    login_no_account: "Pas de compte ?",
+    login_signup: "Inscrivez-vous gratuitement",
+    footer_tagline: "Outils de données de qualité recherche, créés gratuitement pour le monde.",
+    footer_home: "Accueil",
+    footer_stats: "Analyse Statistique",
+    footer_upload: "Nettoyage de Données",
+    footer_contact: "Contact",
+    sound_label: "✅ Valide",
+    check_label: "⚠️ Vérifier",
+    checking_label: "⏳ Vérifier",
+    free: "Gratuit",
+    cr_suffix: " cr",
+    total_credits: "Total : {n} crédits",
+    soundness_summary: "{sound}/{total} tests sont statistiquement valides pour vos données. Cliquez sur n'importe quel test pour voir les détails complets des hypothèses.",
+    soundness_score: "Validité Statistique : {pct}%",
+    soundness_passed: "✅ RÉUSSI",
+    soundness_failed: "❌ ÉCHOUÉ",
+    soundness_met: "{passed}/{total} hypothèses satisfaites",
+    soundness_always_valid: "✅ Toujours valide — aucune hypothèse à vérifier.",
+    soundness_desc_note: "Les statistiques descriptives sont toujours valides pour toutes les données.",
+    soundness_not_checked: "⏳ Hypothèses pas encore vérifiées. Téléchargez d'abord vos données.",
+    soundness_upload_first: "Veuillez télécharger un jeu de données pour vérifier les hypothèses.",
+    tests_run: "Tests Exécutés",
+    dataset: "Jeu de Données",
+    date: "Date",
+    complete_label: "✅ Terminé",
+    status_done: "Terminé ✓",
+    status_error: "Erreur",
+    status_running: "⏳ En cours…",
+    initialising: "Initialisation…",
+    processing: "Traitement…",
+    complete: "Terminé",
+    no_apa: "Aucune citation APA disponible.",
+    no_interpretation: "Aucune interprétation disponible.",
+    soundness_inline: "Validité : {pct}%",
+    soundness_passed_inline: "✅ Réussi",
+    soundness_violations_inline: "⚠️ Violations",
+    running_test_label: "Exécution de {test}…",
+    all_complete: "✅ Toutes les analyses sont terminées !",
+    some_complete: "✅ {n} tests terminés, {m} échoués",
+    test_failed: "L'analyse a échoué",
+    file_too_large: "Fichier trop volumineux. Taille maximale : 10 Mo.",
+    file_unsupported: "Type non pris en charge. Utilisez .csv, .xlsx ou .xls.",
+    upload_failed: "Échec du téléchargement.",
+    network_error: "Erreur réseau : {msg}",
+    login_need: "Veuillez vous connecter pour exécuter des analyses.",
+    login_invalid: "Identifiants invalides. Veuillez réessayer.",
+    login_no_token: "Aucun jeton reçu. Veuillez réessayer.",
+    login_missing: "Veuillez saisir l'e-mail et le mot de passe.",
+    signing_in: "Connexion…",
+    signed_in: "✅ Connecté avec succès !",
+    no_tests_selected: "Veuillez sélectionner au moins un test à exécuter.",
+    override_toast: "« {test} » s'exécutera malgré les violations d'hypothèses.",
+    select_data_first: "Veuillez d'abord télécharger un jeu de données.",
+    started_new: "Nouveau forfait démarré.",
+    export_loading: "⏳ Génération de l'export {format}...",
+    export_success: "✅ Export {format} téléchargé avec succès !",
+    code_generating: "⏳ Génération du script Python combiné...",
+    code_success: "✅ Script Python combiné téléchargé ({n} analyses)",
+    code_no_tests: "Aucun test terminé pour générer du code.",
+    code_error: "Impossible de générer du code pour ce test.",
+    run_all_failed: "Le test a pris trop de temps - réessayez avec moins de tests",
+    timeout_error: "Délai dépassé - le test a pris trop de temps"
+  },
+  es: {
+    page_title: "Paquete de Tesis — Eduxellence Analytics",
+    nav_stats: "Análisis Estadístico",
+    nav_upload: "Limpieza de Datos",
+    nav_services: "Servicios",
+    nav_cta: "Reservar Auditoría",
+    hero_title: "🎓 Paquete de Tesis",
+    hero_sub: "Sube tu conjunto de datos, selecciona tus análisis y obtén un informe de investigación completo — todo de una vez.",
+    step1_title: "📂 Paso 1: Sube Tu Conjunto de Datos",
+    step1_sub: "CSV o Excel. Detectaremos automáticamente los tipos de columnas.",
+    drop_title: "Suelta tu archivo aquí",
+    drop_sub: "o usa el botón de abajo",
+    drop_max: "Máx 10 MB",
+    browse_btn: "📁 Examinar Archivos",
+    uploading: "Subiendo…",
+    step2_title: "🎯 Paso 2: Selecciona Tus Análisis",
+    legend_sound: "✅ Válido",
+    legend_check: "❌ Verificar",
+    legend_click: "Haz clic en una prueba para detalles",
+    select_all: "Seleccionar Todas las Pruebas Válidas",
+    total_zero: "Total: 0 créditos",
+    test_error_default: "Selecciona al menos una prueba para ejecutar.",
+    back_btn: "← Atrás",
+    run_selected: "🚀 Ejecutar Pruebas Seleccionadas",
+    progress_title: "⚡ Ejecutando Tu Análisis",
+    progress_preparing: "Preparando…",
+    progress_initialising: "Inicializando…",
+    toggle_debug: "🐛 Alternar Depuración",
+    results_title: "📊 Informe de Investigación Completo",
+    results_meta_default: "Paquete de Tesis · Generado ahora",
+    btn_word: "⬇ Word",
+    btn_pdf: "⬇ PDF",
+    btn_excel: "⬇ Excel",
+    btn_code: "🐍 Código",
+    start_new: "← Empezar de Nuevo",
+    individual_tests: "📊 Pruebas Individuales →",
+    modal_title_default: "Verificaciones de Supuestos",
+    modal_loading: "Cargando…",
+    modal_close: "Cerrar",
+    modal_run_anyway: "⚠️ Ejecutar Prueba de Todos Modos",
+    modal_run_sound: "✅ Ejecutar Prueba (Válida)",
+    login_title: "🔐 Iniciar Sesión",
+    login_sub: "Inicia sesión para ejecutar análisis. Los administradores tienen acceso gratuito.",
+    login_error_default: "Credenciales inválidas. Inténtalo de nuevo.",
+    login_email: "Correo",
+    login_password: "Contraseña",
+    login_btn: "Iniciar Sesión",
+    login_no_account: "¿No tienes cuenta?",
+    login_signup: "Regístrate gratis",
+    footer_tagline: "Herramientas de datos de calidad investigación, creadas gratis para el mundo.",
+    footer_home: "Inicio",
+    footer_stats: "Análisis Estadístico",
+    footer_upload: "Limpieza de Datos",
+    footer_contact: "Contacto",
+    sound_label: "✅ Válido",
+    check_label: "⚠️ Verificar",
+    checking_label: "⏳ Verificar",
+    free: "Gratis",
+    cr_suffix: " cr",
+    total_credits: "Total: {n} créditos",
+    soundness_summary: "{sound}/{total} pruebas son estadísticamente válidas para tus datos. Haz clic en cualquier prueba para ver los detalles completos de los supuestos.",
+    soundness_score: "Validez Estadística: {pct}%",
+    soundness_passed: "✅ APROBADO",
+    soundness_failed: "❌ FALLIDO",
+    soundness_met: "{passed}/{total} supuestos cumplidos",
+    soundness_always_valid: "✅ Siempre válido — sin supuestos que verificar.",
+    soundness_desc_note: "Las estadísticas descriptivas son siempre válidas para cualquier dato.",
+    soundness_not_checked: "⏳ Supuestos aún no verificados. Sube tus datos primero.",
+    soundness_upload_first: "Sube un conjunto de datos para verificar los supuestos.",
+    tests_run: "Pruebas Ejecutadas",
+    dataset: "Conjunto de Datos",
+    date: "Fecha",
+    complete_label: "✅ Completado",
+    status_done: "Completado ✓",
+    status_error: "Error",
+    status_running: "⏳ Ejecutando…",
+    initialising: "Inicializando…",
+    processing: "Procesando…",
+    complete: "Completado",
+    no_apa: "No hay cita APA disponible.",
+    no_interpretation: "No hay interpretación disponible.",
+    soundness_inline: "Validez: {pct}%",
+    soundness_passed_inline: "✅ Aprobado",
+    soundness_violations_inline: "⚠️ Violaciones",
+    running_test_label: "Ejecutando {test}…",
+    all_complete: "✅ ¡Todos los análisis completados!",
+    some_complete: "✅ {n} pruebas completadas, {m} fallidas",
+    test_failed: "El análisis falló",
+    file_too_large: "Archivo demasiado grande. Tamaño máximo: 10 MB.",
+    file_unsupported: "Tipo no admitido. Usa .csv, .xlsx o .xls.",
+    upload_failed: "Error al subir.",
+    network_error: "Error de red: {msg}",
+    login_need: "Inicia sesión para ejecutar análisis.",
+    login_invalid: "Credenciales inválidas. Inténtalo de nuevo.",
+    login_no_token: "No se recibió token. Inténtalo de nuevo.",
+    login_missing: "Ingresa correo y contraseña.",
+    signing_in: "Iniciando sesión…",
+    signed_in: "✅ ¡Sesión iniciada con éxito!",
+    no_tests_selected: "Selecciona al menos una prueba para ejecutar.",
+    override_toast: "«{test}» se ejecutará a pesar de las violaciones de supuestos.",
+    select_data_first: "Sube primero un conjunto de datos.",
+    started_new: "Nuevo paquete iniciado.",
+    export_loading: "⏳ Generando exportación {format}...",
+    export_success: "✅ ¡Exportación {format} descargada con éxito!",
+    code_generating: "⏳ Generando script Python combinado...",
+    code_success: "✅ Script Python combinado descargado ({n} análisis)",
+    code_no_tests: "No hay pruebas completadas para generar código.",
+    code_error: "No se pudo generar código para esta prueba.",
+    run_all_failed: "La prueba tardó demasiado - intenta con menos pruebas",
+    timeout_error: "Tiempo agotado - la prueba tardó demasiado"
+  }
+};
+
+let activeLang = 'en';
+
+function t(key, vars) {
+  let text = translations[activeLang]?.[key] || translations.en[key] || key;
+  if (vars) {
+    for (const [k, v] of Object.entries(vars)) {
+      text = text.replace(new RegExp('\\{' + k + '\\}', 'g'), v);
+    }
+  }
+  return text;
+}
+
+function applyTranslations(lang) {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const text = translations[lang]?.[key];
+    if (text) el.textContent = text;
+  });
+  if (translations[lang]?.page_title) document.title = translations[lang].page_title;
+}
+
+function setSiteLanguage(lang) {
+  if (!translations[lang]) lang = 'en';
+  activeLang = lang;
+  localStorage.setItem('edux_lang', lang);
+  document.documentElement.lang = lang;
+  applyTranslations(lang);
+  const switcher = document.getElementById('lang-switcher');
+  if (switcher) switcher.value = lang;
+  if (typeof renderTests === 'function' && document.getElementById('test-grid')?.children.length) renderTests();
+  if (typeof updateTotal === 'function' && S.selectedTests?.length) updateTotal();
+}
+
+function initLanguage() {
+  const saved = localStorage.getItem('edux_lang');
+  if (saved && translations[saved]) {
+    activeLang = saved;
+  } else {
+    const nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    activeLang = translations[nav] ? nav : 'en';
+  }
+  document.documentElement.lang = activeLang;
+  applyTranslations(activeLang);
+  const switcher = document.getElementById('lang-switcher');
+  if (switcher) switcher.value = activeLang;
+}
+
 const API_BASE = (() => {
-  // If running on localhost, use local API
   if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
     return 'http://localhost:7860';
   }
-  // Otherwise use Hugging Face space
   return 'https://Eduxellence-eduxellence-api.hf.space';
 })();
 
-console.log(`🔗 API_BASE: ${API_BASE}`);
-
-// ===== AUTH HELPER =====
 function getAuthToken() {
-  return localStorage.getItem('edux_auth_token') || 
-         document.cookie.split('; ').find(row => row.startsWith('supabase_token='))?.split('=')[1] ||
-         null;
+  return localStorage.getItem('edux_auth_token') || null;
 }
 
-// ===== GET STORED USER EMAIL =====
 function getStoredEmail() {
   return localStorage.getItem('edux_user_email') || null;
 }
 
-// ===== ADMIN EMAIL =====
 const ADMIN_EMAIL = 'jesylvesterboy@gmail.com';
+function isAdminUser(email) { return email === ADMIN_EMAIL; }
 
-// ===== CHECK IF USER IS ADMIN =====
-function isAdminUser(email) {
-  return email === ADMIN_EMAIL;
-}
-
-// ===== DEBUG LOG =====
 let debugLines = [];
-
 function debugLog(msg) {
   const timestamp = new Date().toLocaleTimeString();
   const line = `[${timestamp}] ${msg}`;
   debugLines.push(line);
   const el = document.getElementById('debug-log');
-  if (el) {
-    el.textContent = debugLines.join('\n');
-    el.scrollTop = el.scrollHeight;
-  }
+  if (el) { el.textContent = debugLines.join('\n'); el.scrollTop = el.scrollHeight; }
   console.log(line);
 }
+function toggleDebug() { document.getElementById('debug-log').classList.toggle('show'); }
 
-function toggleDebug() {
-  const el = document.getElementById('debug-log');
-  el.classList.toggle('show');
-}
-
-// ===== LOGIN MODAL =====
 function showLoginModal(message) {
   const modal = document.getElementById('login-modal');
   const error = document.getElementById('login-error');
-  if (message) {
-    error.textContent = message;
-    error.classList.add('show');
-  } else {
-    error.classList.remove('show');
-  }
+  if (message) { error.textContent = message; error.classList.add('show'); }
+  else error.classList.remove('show');
   modal.classList.add('show');
   document.body.style.overflow = 'hidden';
 }
-
 function closeLoginModal() {
   document.getElementById('login-modal').classList.remove('show');
   document.body.style.overflow = '';
@@ -364,96 +721,87 @@ async function handleLogin() {
   const password = document.getElementById('login-password').value;
   const error = document.getElementById('login-error');
   const btn = document.getElementById('btn-login');
-  
+
   if (!email || !password) {
-    error.textContent = 'Please enter both email and password.';
+    error.textContent = t('login_missing');
     error.classList.add('show');
     return;
   }
-  
-  btn.disabled = true;
-  btn.textContent = 'Signing in…';
+  btn.disabled = true; btn.textContent = t('signing_in');
   error.classList.remove('show');
-  
+
   try {
-    debugLog(`🔑 Attempting login for: ${email}`);
-    
     const r = await fetch(`${API_BASE}/api/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password })
     });
-    
     const d = await r.json();
-    
     if (!r.ok || d.error) {
-      error.textContent = d.error || 'Login failed. Please try again.';
+      error.textContent = d.error || t('login_invalid');
       error.classList.add('show');
-      btn.disabled = false;
-      btn.textContent = 'Sign In';
+      btn.disabled = false; btn.textContent = t('login_btn');
       return;
     }
-    
     if (d.token) {
       localStorage.setItem('edux_auth_token', d.token);
       localStorage.setItem('edux_user_email', email);
-      
-      debugLog(`✅ Login successful. Admin: ${d.user?.is_admin || isAdminUser(email)}`);
       closeLoginModal();
-      showToast('✅ Signed in successfully!');
-      
-      // Resume the thesis run
+      showToast(t('signed_in'));
       runThesis();
     } else {
-      error.textContent = 'No token received. Please try again.';
+      error.textContent = t('login_no_token');
       error.classList.add('show');
     }
   } catch(e) {
-    error.textContent = 'Network error: ' + e.message;
+    error.textContent = t('network_error', {msg: e.message});
     error.classList.add('show');
   }
-  
-  btn.disabled = false;
-  btn.textContent = 'Sign In';
+  btn.disabled = false; btn.textContent = t('login_btn');
 }
 
-// ===== TEST DEFINITIONS =====
 const ALL_TESTS = [
-  { id: 'descriptive',   label: 'Descriptive Statistics', cost: 0,  icon: '📊', category: 'Free', alwaysValid: true },
-  { id: 'chi_square',    label: 'Chi-Square Test',        cost: 1,  icon: '🔲', category: '1 Credit' },
-  { id: 't_test',        label: 'Independent T-Test',     cost: 1,  icon: '⚖️', category: '1 Credit' },
-  { id: 'anova',         label: 'One-Way ANOVA',          cost: 2,  icon: '📈', category: '2 Credits' },
-  { id: 'correlation',   label: 'Correlation Analysis',   cost: 1,  icon: '🔗', category: '1 Credit' },
-  { id: 'regression',    label: 'Linear Regression',      cost: 3,  icon: '📉', category: '3 Credits' },
-  { id: 'logistic_regression', label: 'Logistic Regression', cost: 5, icon: '🔄', category: '5 Credits' },
-  { id: 'pca',           label: 'PCA',                    cost: 5,  icon: '📐', category: '5 Credits' },
-  { id: 'factor_analysis', label: 'Factor Analysis',      cost: 6,  icon: '🧩', category: '6 Credits' },
-  { id: 'arima',         label: 'ARIMA',                  cost: 8,  icon: '📈', category: '8 Credits' },
-  { id: 'mann_whitney',  label: 'Mann-Whitney U',         cost: 1,  icon: '🥊', category: '1 Credit' },
-  { id: 'kruskal_wallis', label: 'Kruskal-Wallis',        cost: 2,  icon: '🏆', category: '2 Credits' }
+  { id: 'descriptive', label: 'descriptive', cost: 0, icon: '📊', alwaysValid: true },
+  { id: 'chi_square', label: 'chi_square', cost: 1, icon: '🔲' },
+  { id: 't_test', label: 't_test', cost: 1, icon: '⚖️' },
+  { id: 'anova', label: 'anova', cost: 2, icon: '📈' },
+  { id: 'correlation', label: 'correlation', cost: 1, icon: '🔗' },
+  { id: 'regression', label: 'regression', cost: 3, icon: '📉' },
+  { id: 'logistic_regression', label: 'logistic_regression', cost: 5, icon: '🔄' },
+  { id: 'pca', label: 'pca', cost: 5, icon: '📐' },
+  { id: 'factor_analysis', label: 'factor_analysis', cost: 6, icon: '🧩' },
+  { id: 'arima', label: 'arima', cost: 8, icon: '📈' },
+  { id: 'mann_whitney', label: 'mann_whitney', cost: 1, icon: '🥊' },
+  { id: 'kruskal_wallis', label: 'kruskal_wallis', cost: 2, icon: '🏆' }
 ];
 
-// ===== STATE =====
-let S = { 
-  metaPath: null, 
-  filename: null, 
-  selectedTests: [], 
-  results: null,
-  columns: [],
-  soundness: {},
-  packageId: null,
-  testOverrides: {},
-  testParams: {},
-  fileData: null,
-  config: {}  // Store config for export
+const TEST_LABELS = {
+  descriptive: { en: "Descriptive Statistics", fr: "Statistiques Descriptives", es: "Estadísticas Descriptivas" },
+  chi_square: { en: "Chi-Square Test", fr: "Test du Khi-deux", es: "Prueba de Chi-cuadrado" },
+  t_test: { en: "Independent T-Test", fr: "Test T Indépendant", es: "Prueba T Independiente" },
+  anova: { en: "One-Way ANOVA", fr: "ANOVA à Un Facteur", es: "ANOVA de Un Factor" },
+  correlation: { en: "Correlation Analysis", fr: "Analyse de Corrélation", es: "Análisis de Correlación" },
+  regression: { en: "Linear Regression", fr: "Régression Linéaire", es: "Regresión Lineal" },
+  logistic_regression: { en: "Logistic Regression", fr: "Régression Logistique", es: "Regresión Logística" },
+  pca: { en: "PCA", fr: "ACP", es: "ACP" },
+  factor_analysis: { en: "Factor Analysis", fr: "Analyse Factorielle", es: "Análisis Factorial" },
+  arima: { en: "ARIMA", fr: "ARIMA", es: "ARIMA" },
+  mann_whitney: { en: "Mann-Whitney U", fr: "U de Mann-Whitney", es: "U de Mann-Whitney" },
+  kruskal_wallis: { en: "Kruskal-Wallis", fr: "Kruskal-Wallis", es: "Kruskal-Wallis" }
 };
 
-// ===== BUILD PARAMS =====
+function testLabel(id) { return TEST_LABELS[id]?.[activeLang] || TEST_LABELS[id]?.en || id; }
+
+let S = {
+  metaPath: null, filename: null, selectedTests: [], results: null,
+  columns: [], soundness: {}, packageId: null, testOverrides: {},
+  testParams: {}, fileData: null, config: {}, pendingTestId: null
+};
+
 function buildParamsForTest(testId) {
   const numCols = S.columns.filter(c => c.dtype === 'numeric').map(c => c.name);
   const catCols = S.columns.filter(c => c.dtype === 'categorical').map(c => c.name);
   const allCols = S.columns.map(c => c.name);
-  
   switch(testId) {
     case 'descriptive': return { columns: numCols.slice(0, 10) };
     case 'chi_square': return { var1: catCols[0] || allCols[0], var2: catCols[1] || allCols[1] };
@@ -470,48 +818,20 @@ function buildParamsForTest(testId) {
     case 'factor_analysis': return { columns: numCols.slice(0, 8), n_factors: 3, rotation: 'varimax' };
     case 'arima': {
       const dateCols = S.columns.filter(c => {
-        const name = c.name.toLowerCase();
-        return name.includes('date') || name.includes('time') || name.includes('year') || 
-               name.includes('month') || name.includes('day') || name.includes('timestamp');
+        const n = c.name.toLowerCase();
+        return n.includes('date') || n.includes('time') || n.includes('year') || n.includes('month') || n.includes('day') || n.includes('timestamp');
       });
-      
       const valueCols = S.columns.filter(c => {
-        const name = c.name.toLowerCase();
-        return c.dtype === 'numeric' && 
-               !name.includes('id') && 
-               !name.includes('index') && 
-               !name.includes('student') &&
-               !name.includes('number');
+        const n = c.name.toLowerCase();
+        return c.dtype === 'numeric' && !n.includes('id') && !n.includes('index') && !n.includes('student') && !n.includes('number');
       });
-      
-      const timeVar = dateCols[0]?.name || allCols[0] || 'student_id';
+      const timeVar = dateCols[0]?.name || allCols[0];
       let valueVar = valueCols[0]?.name || numCols[0] || allCols[1] || allCols[0];
-      
       if (timeVar === valueVar) {
-        const otherNumCols = S.columns.filter(c => c.dtype === 'numeric' && c.name !== timeVar);
-        if (otherNumCols.length > 0) {
-          valueVar = otherNumCols[0].name;
-        }
+        const otherNum = S.columns.filter(c => c.dtype === 'numeric' && c.name !== timeVar);
+        if (otherNum.length > 0) valueVar = otherNum[0].name;
       }
-      
-      let finalTimeVar = timeVar;
-      let finalValueVar = valueVar;
-      
-      if (finalTimeVar === finalValueVar) {
-        const otherCols = S.columns.filter(c => c.name !== finalTimeVar);
-        if (otherCols.length > 0) {
-          finalTimeVar = otherCols[0].name;
-        }
-      }
-      
-      const isDateColumn = dateCols.some(c => c.name === finalTimeVar);
-      debugLog(`📅 ARIMA: time_var="${finalTimeVar}", value_var="${finalValueVar}", isDate=${isDateColumn}`);
-      
-      return { 
-        time_var: finalTimeVar, 
-        value_var: finalValueVar, 
-        forecast_periods: 12 
-      };
+      return { time_var: timeVar, value_var: valueVar, forecast_periods: 12 };
     }
     case 'mann_whitney': return { numeric_var: numCols[0] || allCols[0], group_var: catCols[0] || allCols[1] };
     case 'kruskal_wallis': return { numeric_var: numCols[0] || allCols[0], group_var: catCols[0] || allCols[1] };
@@ -519,40 +839,35 @@ function buildParamsForTest(testId) {
   }
 }
 
-// ===== CALCULATE TOTAL CREDITS =====
 function calculateTotalCredits() {
-  const selected = S.selectedTests;
-  return selected.reduce((sum, id) => {
+  return S.selectedTests.reduce((sum, id) => {
     const test = ALL_TESTS.find(t => t.id === id);
     return sum + (test ? test.cost : 0);
   }, 0);
 }
 
-// ===== RENDER TESTS =====
 function renderTests() {
   const grid = document.getElementById('test-grid');
-  
   grid.innerHTML = ALL_TESTS.map(t => {
     const sound = S.soundness[t.id];
     let soundnessHtml = '';
-    
     if (sound && sound.checks !== undefined) {
       const passed = sound.sound || sound.score >= 0.6;
-      const label = passed ? '✅ Sound' : '⚠️ Check';
+      const label = passed ? t('sound_label') : t('check_label');
       const cls = passed ? 'pass' : 'fail';
       soundnessHtml = `<span class="to-soundness ${cls}" onclick="event.stopPropagation();openAssumptionModal('${t.id}')">${label}</span>`;
     } else if (t.alwaysValid) {
-      soundnessHtml = `<span class="to-soundness pass">✅ Sound</span>`;
+      soundnessHtml = `<span class="to-soundness pass">${t('sound_label')}</span>`;
     } else {
-      soundnessHtml = `<span class="to-soundness unknown" onclick="event.stopPropagation();openAssumptionModal('${t.id}')">⏳ Check</span>`;
+      soundnessHtml = `<span class="to-soundness unknown" onclick="event.stopPropagation();openAssumptionModal('${t.id}')">${t('checking_label')}</span>`;
     }
-    
+    const costText = t.cost === 0 ? t('free') : t.cost + t('cr_suffix');
     return `
       <label class="test-option" id="to-${t.id}" data-testid="${t.id}">
         <input type="checkbox" value="${t.id}" onchange="updateTotal()">
-        <span class="to-name">${t.icon} ${t.label}</span>
+        <span class="to-name">${t.icon} ${testLabel(t.id)}</span>
         ${soundnessHtml}
-        <span class="to-cost">${t.cost === 0 ? 'Free' : t.cost + ' cr'}</span>
+        <span class="to-cost">${costText}</span>
       </label>
     `;
   }).join('');
@@ -564,7 +879,7 @@ function updateTotal() {
     const test = ALL_TESTS.find(t => t.id === cb.value);
     return sum + (test ? test.cost : 0);
   }, 0);
-  document.getElementById('total-credits-display').textContent = `Total: ${total} credits`;
+  document.getElementById('total-credits-display').textContent = t('total_credits', {n: total});
   S.selectedTests = Array.from(checked).map(cb => cb.value);
   document.getElementById('test-error').classList.remove('show');
 }
@@ -575,72 +890,44 @@ function toggleAllTests() {
     const testId = cb.value;
     if (checked) {
       const sound = S.soundness[testId];
-      if (sound && sound.sound !== undefined) {
-        cb.checked = sound.sound || sound.score >= 0.6;
-      } else {
-        cb.checked = false;
-      }
-    } else {
-      cb.checked = false;
-    }
+      if (sound && sound.sound !== undefined) cb.checked = sound.sound || sound.score >= 0.6;
+      else cb.checked = false;
+    } else cb.checked = false;
   });
   updateTotal();
 }
 
-// ===== FETCH ASSUMPTIONS =====
 async function fetchAssumptionsForTest(testId) {
   if (!S.metaPath) return null;
-  
   try {
     const params = buildParamsForTest(testId);
     S.testParams[testId] = params;
-    
     const r = await fetch(`${API_BASE}/api/assumptions`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ 
-        meta_path: S.metaPath, 
-        analysis_type: testId,
-        params: params
-      })
+      body: JSON.stringify({ meta_path: S.metaPath, analysis_type: testId, params })
     });
     const d = await r.json();
-    
     if (d.checks && d.checks.length > 0) {
       const passed = d.checks.filter(c => c.passed).length;
       const total = d.checks.length;
       const score = passed / total;
-      
-      return {
-        sound: score >= 0.6,
-        score: score,
-        checks: d.checks,
-        all_passed: d.all_passed
-      };
+      return { sound: score >= 0.6, score, checks: d.checks, all_passed: d.all_passed };
     }
     return null;
-  } catch(e) {
-    console.warn(`Could not fetch assumptions for ${testId}:`, e);
-    return null;
-  }
+  } catch(e) { return null; }
 }
 
-// ===== CHECK ALL SOUNDNESS =====
 async function checkAllSoundness() {
   if (!S.metaPath) return;
-  
   document.getElementById('soundness-summary').style.display = 'none';
-  
-  let soundCount = 0;
-  let totalChecked = 0;
-  
+  let soundCount = 0, totalChecked = 0;
   for (const test of ALL_TESTS) {
     if (test.alwaysValid) {
       S.soundness[test.id] = { sound: true, score: 1.0, checks: [] };
       soundCount++;
       continue;
     }
-    
     const result = await fetchAssumptionsForTest(test.id);
     if (result) {
       S.soundness[test.id] = result;
@@ -650,43 +937,35 @@ async function checkAllSoundness() {
       S.soundness[test.id] = { sound: false, score: 0.5, checks: [] };
     }
   }
-  
   const summary = document.getElementById('soundness-summary');
   const text = document.getElementById('soundness-summary-text');
   const totalTests = ALL_TESTS.filter(t => !t.alwaysValid).length;
-  text.textContent = `${soundCount}/${totalTests} tests are statistically sound for your data. Click on any test to see full assumption details.`;
+  text.textContent = t('soundness_summary', {sound: soundCount, total: totalTests});
   summary.style.display = 'flex';
-  
   renderTests();
   document.getElementById('select-all').checked = true;
   toggleAllTests();
 }
 
-// ===== ASSUMPTION MODAL =====
 function openAssumptionModal(testId) {
   const modal = document.getElementById('assumption-modal');
   const title = document.getElementById('modal-title');
   const scoreDiv = document.getElementById('modal-score');
   const checksDiv = document.getElementById('modal-checks');
   const runBtn = document.getElementById('modal-run-btn');
-  
   const test = ALL_TESTS.find(t => t.id === testId);
-  title.textContent = `📊 ${test.icon} ${test.label} — Assumption Checks`;
-  
+  title.textContent = `📊 ${test.icon} ${testLabel(testId)} — ${t('modal_title_default')}`;
   const sound = S.soundness[testId];
-  
   if (sound && sound.checks && sound.checks.length > 0) {
     const passed = sound.checks.filter(c => c.passed).length;
     const total = sound.checks.length;
     const score = passed / total;
     const isSound = score >= 0.6;
-    
     scoreDiv.innerHTML = `
-      <strong>Statistical Soundness: ${(score * 100).toFixed(0)}%</strong>
-      <span class="${isSound ? 'pass' : 'fail'}">${isSound ? '✅ PASSED' : '❌ FAILED'}</span>
-      <span style="font-size:.7rem;color:var(--sl);display:block;margin-top:1px">${passed}/${total} assumptions met</span>
+      <strong>${t('soundness_score', {pct: (score * 100).toFixed(0)})}</strong>
+      <span class="${isSound ? 'pass' : 'fail'}">${isSound ? t('soundness_passed') : t('soundness_failed')}</span>
+      <span style="font-size:.7rem;color:var(--sl);display:block;margin-top:1px">${t('soundness_met', {passed, total})}</span>
     `;
-    
     checksDiv.innerHTML = sound.checks.map(c => `
       <div class="assumption-detail-item">
         <span class="status ${c.passed ? 'pass' : 'fail'}">${c.passed ? '✅' : '❌'}</span>
@@ -697,26 +976,18 @@ function openAssumptionModal(testId) {
         </div>
       </div>
     `).join('');
-    
-    if (!isSound) {
-      runBtn.style.display = 'inline-flex';
-      runBtn.textContent = '⚠️ Run Test Anyway';
-      runBtn.style.background = 'var(--wn)';
-    } else {
-      runBtn.style.display = 'inline-flex';
-      runBtn.textContent = '✅ Run Test (Sound)';
-      runBtn.style.background = 'var(--ok)';
-    }
+    runBtn.style.display = 'inline-flex';
+    runBtn.textContent = isSound ? t('modal_run_sound') : t('modal_run_anyway');
+    runBtn.style.background = isSound ? 'var(--ok)' : 'var(--wn)';
   } else if (test.alwaysValid) {
-    scoreDiv.innerHTML = '✅ Always valid — no assumptions to check.';
-    checksDiv.innerHTML = '<div style="color:var(--sl);font-size:.78rem">Descriptive statistics are always valid for any data.</div>';
+    scoreDiv.innerHTML = t('soundness_always_valid');
+    checksDiv.innerHTML = `<div style="color:var(--sl);font-size:.78rem">${t('soundness_desc_note')}</div>`;
     runBtn.style.display = 'none';
   } else {
-    scoreDiv.innerHTML = '⏳ Assumptions not yet checked. Upload your data first.';
-    checksDiv.innerHTML = '<div style="color:var(--sl);font-size:.78rem">Please upload a dataset to check assumptions.</div>';
+    scoreDiv.innerHTML = t('soundness_not_checked');
+    checksDiv.innerHTML = `<div style="color:var(--sl);font-size:.78rem">${t('soundness_upload_first')}</div>`;
     runBtn.style.display = 'none';
   }
-  
   S.pendingTestId = testId;
   modal.classList.add('show');
   document.body.style.overflow = 'hidden';
@@ -731,26 +1002,22 @@ function closeAssumptionModal() {
 function runTestAnyway() {
   if (S.pendingTestId) {
     S.testOverrides[S.pendingTestId] = true;
+    const id = S.pendingTestId;
     closeAssumptionModal();
-    const checkbox = document.querySelector(`#to-${S.pendingTestId} input[type="checkbox"]`);
-    if (checkbox) {
-      checkbox.checked = true;
-      updateTotal();
-    }
+    const cb = document.querySelector(`#to-${id} input[type="checkbox"]`);
+    if (cb) { cb.checked = true; updateTotal(); }
     renderTests();
-    showToast(`⚠️ "${ALL_TESTS.find(t => t.id === S.pendingTestId)?.label}" will run despite assumption violations.`);
+    showToast(t('override_toast', {test: testLabel(id)}));
   }
 }
 
 function showToast(message) {
   const existing = document.querySelector('.toast-notification');
   if (existing) existing.remove();
-  
   const toast = document.createElement('div');
   toast.className = 'toast-notification';
   toast.textContent = message;
   document.body.appendChild(toast);
-  
   setTimeout(() => {
     toast.style.opacity = '0';
     toast.style.transition = 'opacity .3s';
@@ -758,7 +1025,6 @@ function showToast(message) {
   }, 4000);
 }
 
-// ===== UPLOAD =====
 const dz = document.getElementById('dz'), fi = document.getElementById('fi');
 dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
 dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
@@ -780,14 +1046,11 @@ function fileToBase64(file) {
 async function handleFile(file) {
   const ext = file.name.split('.').pop().toLowerCase();
   if (!['csv','xlsx','xls'].includes(ext)) {
-    showError('upload-error', 'upload-error-text', 'Unsupported type. Use .csv, .xlsx or .xls.');
+    showError('upload-error', 'upload-error-text', t('file_unsupported'));
     return;
   }
   hideError('upload-error');
-  
   S.fileData = await fileToBase64(file);
-  debugLog(`📁 File loaded: ${file.name} (${file.size} bytes, base64 length: ${S.fileData?.length || 0})`);
-  
   const fd = new FormData(); fd.append('file', file);
   document.getElementById('upload-progress').style.display = 'block';
   animateProgress('upload-bar', 'upload-pct', 3500);
@@ -795,25 +1058,17 @@ async function handleFile(file) {
     const r = await fetch(`${API_BASE}/api/upload`, { method: 'POST', body: fd });
     const d = await r.json();
     document.getElementById('upload-progress').style.display = 'none';
-    if (!r.ok || d.error) { showError('upload-error', 'upload-error-text', d.error || 'Upload failed.'); return; }
-    S.metaPath = d.meta_path; S.filename = d.filename;
-    S.columns = d.columns || [];
-    
-    debugLog(`✅ Upload successful: ${d.rows} rows, ${d.cols} columns`);
-    debugLog(`📊 metaPath: ${S.metaPath}`);
-    
+    if (!r.ok || d.error) { showError('upload-error', 'upload-error-text', d.error || t('upload_failed')); return; }
+    S.metaPath = d.meta_path; S.filename = d.filename; S.columns = d.columns || [];
     document.getElementById('fn').textContent = file.name;
     document.getElementById('fm').textContent = `${d.rows} rows · ${d.cols} columns · ${(file.size/1024).toFixed(1)} KB`;
     document.getElementById('file-info').style.display = 'flex';
     document.getElementById('step-upload').style.display = 'none';
     document.getElementById('step-tests').style.display = 'block';
-    
     await checkAllSoundness();
-    
   } catch(e) {
     document.getElementById('upload-progress').style.display = 'none';
-    showError('upload-error', 'upload-error-text', 'Network error: ' + e.message);
-    debugLog(`❌ Upload error: ${e.message}`);
+    showError('upload-error', 'upload-error-text', t('network_error', {msg: e.message}));
   }
 }
 
@@ -829,283 +1084,150 @@ function resetUpload() {
   document.getElementById('debug-log').textContent = '';
 }
 
-// ===== RUN THESIS - WITH AUTHENTICATION AND TIMEOUT =====
 async function runThesis() {
   const selected = S.selectedTests;
-  debugLog(`🚀 Starting Thesis Package with ${selected.length} tests: ${selected.join(', ')}`);
-  
   if (!selected.length) {
     document.getElementById('test-error').classList.add('show');
-    document.getElementById('test-error-text').textContent = 'Please select at least one test to run.';
+    document.getElementById('test-error-text').textContent = t('no_tests_selected');
     return;
   }
-  
-  // Check if we have file data
-  if (!S.fileData) {
-    debugLog('❌ ERROR: No fileData available!');
-    showToast('❌ Error: File data not loaded. Please re-upload.');
-    return;
-  }
-  debugLog(`📄 fileData length: ${S.fileData.length} characters`);
-  
-  // ===== AUTH CHECK: Get user info =====
+  if (!S.fileData) { showToast(t('select_data_first')); return; }
   const token = getAuthToken();
   const userEmail = getStoredEmail();
   const isAdmin = isAdminUser(userEmail);
-  const requiredCredits = calculateTotalCredits();
-  
-  debugLog(`🔑 Auth: token=${token ? '✅ Yes' : '❌ No'}, email=${userEmail || 'none'}, admin=${isAdmin}, credits_needed=${requiredCredits}`);
-  
-  // ===== If not admin and no token, show login modal =====
-  if (!isAdmin && !token) {
-    debugLog('🔑 No auth - showing login modal');
-    showLoginModal('Please sign in to run analyses.');
-    return;
-  }
-  
-  // If not admin but has token, we can proceed (backend will handle credits)
-  if (!isAdmin && token) {
-    debugLog(`👤 Regular user: ${userEmail}, credits needed: ${requiredCredits}`);
-  }
-  
-  // Admin users skip all checks
-  if (isAdmin) {
-    debugLog('👑 Admin user - skipping credit checks');
-  }
-  
+  if (!isAdmin && !token) { showLoginModal(t('login_need')); return; }
+
   document.getElementById('step-tests').style.display = 'none';
   document.getElementById('step-progress').style.display = 'block';
   document.getElementById('btn-run-thesis').disabled = true;
 
   const progressEl = document.getElementById('progress-results');
   progressEl.innerHTML = '';
-
-  let completed = 0;
-  let failedCount = 0;
+  let completed = 0, failedCount = 0;
   const totalTests = selected.length;
 
   const updateProgress = (testId, status, message) => {
     const pct = Math.round(((completed + failedCount) / totalTests) * 100);
     document.getElementById('run-bar').style.width = pct + '%';
     document.getElementById('progress-pct').textContent = pct + '%';
-    document.getElementById('progress-label').textContent = `Running ${testId}...`;
     const item = document.getElementById(`pr-${testId}`);
     if (item) {
       const statusEl = item.querySelector('.ri-status');
       statusEl.textContent = status;
-      statusEl.className = 'ri-status ' + (status === 'Done ✓' ? 'ok' : status === 'Error' ? 'err' : 'running');
+      statusEl.className = 'ri-status ' + (status === t('status_done') ? 'ok' : status === t('status_error') ? 'err' : 'running');
       const previewEl = item.querySelector('.ri-preview');
       if (message) previewEl.textContent = message;
     }
   };
 
   const completeTest = (testId, result, error) => {
-    if (error) {
-      failedCount++;
-      debugLog(`❌ Test ${testId} failed: ${error}`);
-    } else {
-      completed++;
-      debugLog(`✅ Test ${testId} completed successfully`);
-    }
+    if (error) failedCount++; else completed++;
     const pct = Math.round(((completed + failedCount) / totalTests) * 100);
     document.getElementById('run-bar').style.width = pct + '%';
     document.getElementById('progress-pct').textContent = pct + '%';
     const item = document.getElementById(`pr-${testId}`);
     if (item) {
       const statusEl = item.querySelector('.ri-status');
-      if (error) {
-        statusEl.textContent = 'Error';
-        statusEl.className = 'ri-status err';
-      } else {
-        statusEl.textContent = 'Done ✓';
-        statusEl.className = 'ri-status ok';
-      }
+      if (error) { statusEl.textContent = t('status_error'); statusEl.className = 'ri-status err'; }
+      else { statusEl.textContent = t('status_done'); statusEl.className = 'ri-status ok'; }
       const previewEl = item.querySelector('.ri-preview');
-      if (result && result.interpretation) {
-        previewEl.textContent = result.interpretation.slice(0, 120) + '…';
-      } else if (error) {
-        previewEl.textContent = error;
-      } else {
-        previewEl.textContent = 'Complete';
-      }
+      if (result?.interpretation) previewEl.textContent = result.interpretation.slice(0, 120) + '…';
+      else if (error) previewEl.textContent = error;
+      else previewEl.textContent = t('complete');
     }
     if (completed + failedCount === totalTests) {
-      // ===== FIX: Store the package ID from the server response =====
-      // The server sets the package ID in the response
-      // We need to store it for export
-      if (!S.packageId) {
-        // Check if any result has a package_id or generate fallback
-        for (const [id, data] of Object.entries(S.results || {})) {
-          if (data.package_id) {
-            S.packageId = data.package_id;
-            debugLog(`📦 Found package ID in results: ${S.packageId}`);
-            break;
-          }
-        }
-        if (!S.packageId) {
-          S.packageId = 'pkg_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
-          debugLog(`⚠️ Fallback package ID generated: ${S.packageId}`);
-        }
-      } else {
-        debugLog(`📦 Using server package ID: ${S.packageId}`);
-      }
-      document.getElementById('progress-label').textContent = failedCount > 0 ? 
-        `✅ ${completed} tests complete, ${failedCount} failed` : 
-        '✅ All analyses complete!';
-      debugLog(`🏁 Finished: ${completed} completed, ${failedCount} failed`);
+      document.getElementById('progress-label').textContent = failedCount > 0
+        ? t('some_complete', {n: completed, m: failedCount})
+        : t('all_complete');
       setTimeout(() => showResults(), 500);
     }
   };
 
-  // Show each test being run
   selected.forEach(id => {
     const test = ALL_TESTS.find(t => t.id === id);
     progressEl.innerHTML += `
       <div class="result-item" id="pr-${id}">
         <div class="ri-header">
-          <span class="ri-name">${test.icon} ${test.label}</span>
-          <span class="ri-status running">⏳ Running…</span>
+          <span class="ri-name">${test.icon} ${testLabel(id)}</span>
+          <span class="ri-status running">${t('status_running')}</span>
         </div>
-        <div class="ri-preview">Initialising…</div>
+        <div class="ri-preview">${t('initialising')}</div>
       </div>
     `;
   });
 
-  // Run each test sequentially with timeout
   for (const testId of selected) {
-    const test = ALL_TESTS.find(t => t.id === testId);
-    document.getElementById('progress-label').textContent = `Running ${test.label}…`;
-    updateProgress(testId, 'Running…', 'Processing…');
-    
+    document.getElementById('progress-label').textContent = t('running_test_label', {test: testLabel(testId)});
+    updateProgress(testId, t('status_running'), t('processing'));
     try {
       const params = buildParamsForTest(testId);
-      debugLog(`📤 Sending request for ${testId} with params: ${JSON.stringify(params)}`);
-      
       const headers = { 'Content-Type': 'application/json' };
       const authToken = getAuthToken();
-      if (authToken) {
-        headers['Authorization'] = `Bearer ${authToken}`;
-        debugLog(`🔑 Added Authorization header`);
-      }
-      
-      const requestBody = { 
-        meta_path: S.metaPath, 
-        analysis_type: testId, 
-        params: params,
-        file_data: S.fileData
-      };
-      
-      // ===== ADD TIMEOUT (45 seconds) =====
+      if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
+      const requestBody = { meta_path: S.metaPath, analysis_type: testId, params, file_data: S.fileData };
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 45000);
-      
       const r = await fetch(`${API_BASE}/api/analyze`, {
-        method: 'POST',
-        headers: headers,
-        body: JSON.stringify(requestBody),
-        signal: controller.signal
+        method: 'POST', headers, body: JSON.stringify(requestBody), signal: controller.signal
       });
-      
       clearTimeout(timeoutId);
-      
-      debugLog(`📥 Response status for ${testId}: ${r.status} ${r.statusText}`);
-      
       const d = await r.json();
-      debugLog(`📄 Response data keys: ${Object.keys(d).join(', ')}`);
-      
-      // If unauthorized, show login modal
       if (r.status === 401) {
-        debugLog(`🔑 401 Unauthorized - showing login modal`);
         document.getElementById('step-progress').style.display = 'none';
         document.getElementById('step-tests').style.display = 'block';
         document.getElementById('btn-run-thesis').disabled = false;
-        showLoginModal('Please sign in to run analyses.');
+        showLoginModal(t('login_need'));
         return;
       }
-      
-      if (!r.ok || d.error) {
-        debugLog(`❌ Test ${testId} returned error: ${d.error || 'Unknown error'}`);
-        updateProgress(testId, 'Error', d.error || 'Failed');
-        completeTest(testId, null, d.error || 'Analysis failed');
-        continue;
-      }
-      
-      if (d.error) {
-        debugLog(`❌ Test ${testId} returned error in data: ${d.error}`);
-        completeTest(testId, null, d.error);
-        continue;
-      }
-      
-      // ===== FIX: Store package ID from server response =====
-      if (d.package_id) {
-        S.packageId = d.package_id;
-        debugLog(`📦 Server returned package ID: ${S.packageId}`);
-      }
-      
-      // ===== FIX: Build config for export =====
-      if (params) {
-        S.config[testId] = params;
-      }
-      
-      debugLog(`✅ Test ${testId} completed with result keys: ${Object.keys(d).join(', ')}`);
+      if (!r.ok || d.error) { completeTest(testId, null, d.error || t('test_failed')); continue; }
+      if (d.package_id) S.packageId = d.package_id;
+      if (params) S.config[testId] = params;
       completeTest(testId, d, null);
       S.results = S.results || {};
       S.results[testId] = d;
-      
     } catch(e) {
-      // ===== HANDLE TIMEOUT =====
       if (e.name === 'AbortError') {
-        debugLog(`⏰ Test ${testId} timed out after 45 seconds`);
-        updateProgress(testId, 'Timeout', 'Test took too long - try again with fewer tests');
-        completeTest(testId, null, 'Timeout - test took too long');
+        updateProgress(testId, t('status_error'), t('run_all_failed'));
+        completeTest(testId, null, t('timeout_error'));
       } else {
-        debugLog(`💥 Test ${testId} exception: ${e.message}`);
-        updateProgress(testId, 'Error', e.message);
+        updateProgress(testId, t('status_error'), e.message);
         completeTest(testId, null, e.message);
       }
     }
   }
 }
 
-// ===== SHOW RESULTS =====
 function showResults() {
   document.getElementById('step-progress').style.display = 'none';
   document.getElementById('step-results').style.display = 'block';
   document.getElementById('btn-run-thesis').disabled = false;
-
   const results = S.results || {};
   const keys = Object.keys(results);
   const total = keys.length;
-  
-  debugLog(`📊 Showing results for ${total} tests`);
-
   document.getElementById('result-summary').innerHTML = `
-    <div class="result-stat"><div class="num" style="font-size:1.1rem">${total}</div><div class="lbl" style="font-size:.55rem">Tests Run</div></div>
-    <div class="result-stat"><div class="num" style="font-size:.85rem">${S.filename || 'Unknown'}</div><div class="lbl" style="font-size:.55rem">Dataset</div></div>
-    <div class="result-stat"><div class="num" style="font-size:1rem">${new Date().toLocaleDateString()}</div><div class="lbl" style="font-size:.55rem">Date</div></div>
+    <div class="result-stat"><div class="num" style="font-size:1.1rem">${total}</div><div class="lbl" style="font-size:.55rem">${t('tests_run')}</div></div>
+    <div class="result-stat"><div class="num" style="font-size:.85rem">${S.filename || 'Unknown'}</div><div class="lbl" style="font-size:.55rem">${t('dataset')}</div></div>
+    <div class="result-stat"><div class="num" style="font-size:1rem">${new Date().toLocaleDateString()}</div><div class="lbl" style="font-size:.55rem">${t('date')}</div></div>
   `;
-
   let html = '';
   for (const [id, data] of Object.entries(results)) {
     const test = ALL_TESTS.find(t => t.id === id);
-    const name = test ? test.label : id;
+    const name = testLabel(id);
     const icon = test ? test.icon : '📊';
-    const apa = data.apa_citation || 'No APA citation available.';
-    const interp = data.interpretation || 'No interpretation available.';
-    
+    const apa = data.apa_citation || t('no_apa');
+    const interp = data.interpretation || t('no_interpretation');
     const sound = S.soundness[id];
     const soundnessHtml = sound && sound.checks && sound.checks.length > 0 ? `
       <div style="font-size:.65rem;padding:.2rem .5rem;background:var(--of);border-radius:var(--r8);margin:.2rem 0">
-        <span style="font-weight:700">Soundness: ${(sound.score * 100).toFixed(0)}%</span>
-        ${sound.sound ? ' <span style="color:var(--ok)">✅ Passed</span>' : ' <span style="color:var(--er)">⚠️ Violations</span>'}
+        <span style="font-weight:700">${t('soundness_inline', {pct: (sound.score * 100).toFixed(0)})}</span>
+        ${sound.sound ? ` <span style="color:var(--ok)">${t('soundness_passed_inline')}</span>` : ` <span style="color:var(--er)">${t('soundness_violations_inline')}</span>`}
       </div>
     ` : '';
-    
     html += `
       <div class="result-item">
         <div class="ri-header">
           <span class="ri-name">${icon} ${name}</span>
-          <span class="ri-status ok">✅ Complete</span>
+          <span class="ri-status ok">${t('complete_label')}</span>
           <button class="btn-code btn-sm" onclick="downloadCode('${id}')" style="font-size:.55rem;padding:.15rem .5rem">🐍 Code</button>
         </div>
         ${soundnessHtml}
@@ -1116,89 +1238,53 @@ function showResults() {
   }
   document.getElementById('result-items').innerHTML = html;
   document.getElementById('results-meta').textContent = `Thesis Package · ${total} tests · ${new Date().toLocaleString()}`;
-  
-  debugLog(`📦 Package ID for export: ${S.packageId}`);
 }
 
-// ===== CODE DOWNLOAD =====
 async function downloadCode(testId) {
   const params = buildParamsForTest(testId);
-  debugLog(`📥 Downloading code for ${testId}`);
-  
   try {
     const r = await fetch(`${API_BASE}/api/code-snippet`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        analysis_type: testId,
-        params: params,
-        format: 'py'
-      })
+      body: JSON.stringify({ analysis_type: testId, params, format: 'py' })
     });
-    
-    if (!r.ok) {
-      const d = await r.json().catch(() => ({}));
-      debugLog(`❌ Code download failed: ${d.error || 'Unknown error'}`);
-      alert(d.error || 'Could not generate code for this test.');
-      return;
-    }
-    
+    if (!r.ok) { alert(t('code_error')); return; }
     const blob = await r.blob();
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = url;
-    a.download = `eduxellence_${testId}_code.py`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    a.href = url; a.download = `eduxellence_${testId}_code.py`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 5000);
-    debugLog(`✅ Code downloaded for ${testId}`);
-    
-  } catch(e) {
-    debugLog(`💥 Code download error: ${e.message}`);
-    alert('Error downloading code: ' + e.message);
-  }
+  } catch(e) { alert(t('code_error')); }
 }
 
-// ===== FIXED: DOWNLOAD ALL CODE - Combined Python Script =====
 async function downloadAllCode() {
   const results = S.results || {};
   const keys = Object.keys(results);
-
-  if (!keys.length) {
-    alert('No completed tests to generate code for.');
-    return;
-  }
-
-  showToast('⏳ Generating combined Python script...');
-
+  if (!keys.length) { alert(t('code_no_tests')); return; }
+  showToast(t('code_generating'));
   const codeSections = [];
   codeSections.push(
     `# Combined Analysis Script — generated by Eduxellence Analytics\n` +
     `# Contains all ${keys.length} analyses from your Thesis Package\n` +
     `# Generated: ${new Date().toLocaleString()}\n` +
-    `# Replace 'your_data.csv' with the path to your actual dataset.\n` +
-    `# Visit https://eduxellence.org for more information.\n`
+    `# Replace 'your_data.csv' with the path to your actual dataset.\n`
   );
-
   for (const testId of keys) {
     const params = S.config[testId] || buildParamsForTest(testId);
     try {
       const r = await fetch(`${API_BASE}/api/code-snippet`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ analysis_type: testId, params: params, format: 'py' })
+        body: JSON.stringify({ analysis_type: testId, params, format: 'py' })
       });
-
       if (r.ok) {
         const text = await r.text();
         const lines = text.split('\n');
-        // Skip the header lines (first 6 lines) to avoid duplication
         const codeOnly = lines.slice(6).join('\n');
-        const test = ALL_TESTS.find(t => t.id === testId);
         codeSections.push(
           `\n# ${'='.repeat(60)}\n` +
-          `# ${(test ? test.label : testId).toUpperCase()}\n` +
+          `# ${testLabel(testId).toUpperCase()}\n` +
           `# ${'='.repeat(60)}\n` +
           codeOnly
         );
@@ -1209,126 +1295,55 @@ async function downloadAllCode() {
       codeSections.push(`\n# ${testId.toUpperCase()} — error: ${e.message}\n`);
     }
   }
-
   const fullCode = codeSections.join('\n');
   const blob = new Blob([fullCode], { type: 'text/x-python' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
   a.download = `thesis_package_all_analyses_${new Date().toISOString().slice(0,10)}.py`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(url), 5000);
-
-  showToast(`✅ Combined Python script downloaded (${keys.length} analyses)`);
+  showToast(t('code_success', {n: keys.length}));
 }
 
-// ===== FIXED EXPORT - Uses POST endpoint with meta_path and config =====
 async function exportThesis(format) {
-  debugLog(`📤 Exporting as ${format}`);
-  
-  // Map format names to backend expected values
-  const formatMap = {
-    'word': 'docx',
-    'pdf': 'pdf',
-    'excel': 'xlsx'
-  };
-  
+  const formatMap = { word: 'docx', pdf: 'pdf', excel: 'xlsx' };
   const backendFormat = formatMap[format] || format;
-  
-  // ===== FIX: Use the POST endpoint with meta_path and config =====
   const exportUrl = `${API_BASE}/api/package/export`;
-  
-  // Build the complete config from all test params
   const config = {};
-  for (const [testId, params] of Object.entries(S.config || {})) {
-    config[testId] = params;
-  }
-  
-  // If config is empty, try to build from selected tests
+  for (const [testId, params] of Object.entries(S.config || {})) config[testId] = params;
   if (Object.keys(config).length === 0) {
-    for (const testId of S.selectedTests || []) {
-      config[testId] = buildParamsForTest(testId);
-    }
+    for (const testId of S.selectedTests || []) config[testId] = buildParamsForTest(testId);
   }
-  
-  debugLog(`📦 Export config: ${JSON.stringify(config).slice(0, 200)}...`);
-  
   try {
-    // Show loading state
-    showToast(`⏳ Generating ${format} export...`);
-    
+    showToast(t('export_loading', {format}));
     const headers = { 'Content-Type': 'application/json' };
     const authToken = getAuthToken();
-    if (authToken) {
-      headers['Authorization'] = `Bearer ${authToken}`;
-    }
-    
-    const requestBody = {
-      meta_path: S.metaPath,
-      config: config,
-      dataset_name: S.filename || 'Thesis Package',
-      format: backendFormat
-    };
-    
-    debugLog(`📤 POST to ${exportUrl}`);
-    
+    if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
     const r = await fetch(exportUrl, {
-      method: 'POST',
-      headers: headers,
-      body: JSON.stringify(requestBody)
+      method: 'POST', headers,
+      body: JSON.stringify({ meta_path: S.metaPath, config, dataset_name: S.filename || 'Thesis Package', format: backendFormat })
     });
-    
-    if (!r.ok) {
-      let errorMsg = `Export failed (${r.status})`;
-      try {
-        const d = await r.json();
-        if (d.error) errorMsg = d.error;
-      } catch(e) {}
-      
-      debugLog(`❌ Export failed: ${errorMsg}`);
-      
-      if (r.status === 404 || r.status === 400) {
-        alert(`Export error: ${errorMsg}\n\nPlease try regenerating the thesis package.`);
-      } else {
-        alert(`Export failed: ${errorMsg}\n\nPlease try again.`);
-      }
-      return;
-    }
-    
+    if (!r.ok) { alert(`Export failed (${r.status})`); return; }
     const blob = await r.blob();
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    const extMap = {
-      'word': 'docx',
-      'pdf': 'pdf',
-      'excel': 'xlsx'
-    };
-    const filename = `thesis_package_${new Date().toISOString().slice(0,10)}.${extMap[format] || format}`;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    const extMap = { word: 'docx', pdf: 'pdf', excel: 'xlsx' };
+    a.download = `thesis_package_${new Date().toISOString().slice(0,10)}.${extMap[format] || format}`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 5000);
-    debugLog(`✅ Export successful: ${filename}`);
-    showToast(`✅ ${format} export downloaded successfully!`);
-    
-  } catch(e) {
-    debugLog(`💥 Export error: ${e.message}`);
-    alert('Export error: ' + e.message);
-  }
+    showToast(t('export_success', {format}));
+  } catch(e) { alert('Export error: ' + e.message); }
 }
 
-// ===== NAVIGATION =====
 function goBack() {
   document.getElementById('step-tests').style.display = 'none';
   document.getElementById('step-upload').style.display = 'block';
 }
 
 function resetAll() {
-  S = { metaPath: null, filename: null, selectedTests: [], results: null, columns: [], soundness: {}, packageId: null, testOverrides: {}, testParams: {}, fileData: null, config: {} };
+  S = { metaPath: null, filename: null, selectedTests: [], results: null, columns: [], soundness: {}, packageId: null, testOverrides: {}, testParams: {}, fileData: null, config: {}, pendingTestId: null };
   document.getElementById('step-results').style.display = 'none';
   document.getElementById('step-progress').style.display = 'none';
   document.getElementById('step-tests').style.display = 'none';
@@ -1336,7 +1351,6 @@ function resetAll() {
   resetUpload();
 }
 
-// ===== UTILITIES =====
 function showError(id, textId, msg) {
   document.getElementById(textId).textContent = msg;
   document.getElementById(id).classList.add('show');
@@ -1344,31 +1358,20 @@ function showError(id, textId, msg) {
 function hideError(id) { document.getElementById(id).classList.remove('show'); }
 
 function animateProgress(barId, pctId, dur) {
-  let t = 0; const interval = 50;
+  let tt = 0; const interval = 50;
   const timer = setInterval(() => {
-    t += interval;
-    const p = Math.min(95, Math.round(95 * (1 - Math.pow(1 - t / dur, 2.5))));
+    tt += interval;
+    const p = Math.min(95, Math.round(95 * (1 - Math.pow(1 - tt / dur, 2.5))));
     document.getElementById(barId).style.width = p + '%';
     document.getElementById(pctId).textContent = p + '%';
-    if (t >= dur) clearInterval(timer);
+    if (tt >= dur) clearInterval(timer);
   }, interval);
 }
 
-// ===== INIT =====
-debugLog('🚀 Thesis Package loaded');
-debugLog(`🔗 API_BASE: ${API_BASE}`);
-if (window.location.search.includes('package=thesis')) {
-  document.getElementById('step-upload').style.display = 'block';
-  debugLog('📌 Thesis Package mode detected');
-}
+document.getElementById('login-password').addEventListener('keydown', function(e) { if (e.key === 'Enter') handleLogin(); });
+document.getElementById('login-email').addEventListener('keydown', function(e) { if (e.key === 'Enter') document.getElementById('login-password').focus(); });
 
-// Handle Enter key on login
-document.getElementById('login-password').addEventListener('keydown', function(e) {
-  if (e.key === 'Enter') handleLogin();
-});
-document.getElementById('login-email').addEventListener('keydown', function(e) {
-  if (e.key === 'Enter') document.getElementById('login-password').focus();
-});
+initLanguage();
 </script>
 </body>
 </html>

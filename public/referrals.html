@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Refer Friends — Eduxellence Analytics</title>
+<title data-i18n="page_title">Refer Friends — Eduxellence Analytics</title>
 <meta name="description" content="Invite friends to Eduxellence Analytics and earn free credits.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -19,6 +19,8 @@ a{color:var(--bl);text-decoration:none}
 .nav-links{display:flex;gap:1.25rem;align-items:center}
 .nav-links a{color:rgba(255,255,255,.65);font-size:.85rem;font-weight:500}
 .nav-cta{background:var(--tl)!important;color:var(--ny)!important;padding:6px 16px;border-radius:20px;font-weight:700!important;font-family:'Syne',sans-serif}
+.lang-select{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:4px 10px;font-size:.72rem;cursor:pointer;font-family:'DM Sans',sans-serif;margin-left:1rem}
+.lang-select option{color:#000}
 .hero{background:linear-gradient(135deg,var(--ny),var(--ny2));padding:3.5rem 1.5rem 5rem;text-align:center;position:relative;overflow:hidden}
 .hero::before{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(15,201,160,.18) 0%,transparent 70%);top:-180px;left:50%;transform:translateX(-50%);pointer-events:none}
 .hero h1{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,2.75rem);font-weight:800;color:#fff;margin-bottom:.75rem;letter-spacing:-1px}
@@ -79,43 +81,260 @@ footer a{color:var(--tl)}
 <nav class="nav">
   <a class="nav-logo" href="/">Eduxellence<span>.</span></a>
   <div class="nav-links">
-    <a href="/stats">Statistical Analysis</a>
-    <a href="/pricing">Pricing</a>
-    <a href="https://eduxellence.org/#contact" class="nav-cta">Book Audit</a>
+    <a href="/stats" data-i18n="nav_stats">Statistical Analysis</a>
+    <a href="/pricing" data-i18n="nav_pricing">Pricing</a>
+    <a href="https://eduxellence.org/#contact" class="nav-cta" data-i18n="nav_cta">Book Audit</a>
   </div>
+  <select id="lang-switcher" class="lang-select" onchange="setSiteLanguage(this.value)">
+    <option value="en">English</option>
+    <option value="fr">Français</option>
+    <option value="es">Español</option>
+  </select>
 </nav>
 
 <section class="hero">
-  <h1>Invite Friends, Earn Free Credits</h1>
-  <p>Share your link. When a friend joins and runs their first analysis, you both win.</p>
+  <h1 data-i18n="hero_title">Invite Friends, Earn Free Credits</h1>
+  <p data-i18n="hero_sub">Share your link. When a friend joins and runs their first analysis, you both win.</p>
 </section>
 
 <div class="main" id="main-content">
-  <!-- Signin Card - Will be replaced by JS when logged in -->
   <div class="signin-card" id="signin-card">
     <div class="signin-icon">🔒</div>
-    <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;margin-bottom:.5rem">Sign In to See Your Referral Link</div>
-    <p class="sub-text">Create a free account to get your personal referral link and start earning credits.</p>
+    <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;margin-bottom:.5rem" data-i18n="signin_title">Sign In to See Your Referral Link</div>
+    <p class="sub-text" data-i18n="signin_sub">Create a free account to get your personal referral link and start earning credits.</p>
     <div class="how-text">
-      <strong>How it works:</strong> Share your referral link. When friends sign up and run their first analysis, 
-      you both get <strong>5 free credits</strong>!
+      <strong data-i18n="signin_how_label">How it works:</strong>
+      <span data-i18n="signin_how_body">Share your referral link. When friends sign up and run their first analysis, you both get 5 free credits!</span>
     </div>
-    <a href="/login" style="display:inline-block;background:var(--bl);color:#fff;font-family:'Syne',sans-serif;font-weight:700;padding:.8rem 2rem;border-radius:10px;margin-top:1rem">Sign In / Create Free Account</a>
+    <a href="/login" style="display:inline-block;background:var(--bl);color:#fff;font-family:'Syne',sans-serif;font-weight:700;padding:.8rem 2rem;border-radius:10px;margin-top:1rem" data-i18n="signin_cta">Sign In / Create Free Account</a>
   </div>
 </div>
 
-<!-- Toast Notification -->
 <div class="toast" id="toast"></div>
 
 <footer>
-  <p><strong style="color:rgba(255,255,255,.75)">Eduxellence Analytics</strong> — Free Statistical Analysis Platform</p>
-  <p style="margin-top:.4rem"><a href="/">Home</a> · <a href="/stats">Run Analysis</a> · <a href="https://eduxellence.org/#contact">Contact</a></p>
+  <p><strong style="color:rgba(255,255,255,.75)">Eduxellence Analytics</strong> — <span data-i18n="footer_tagline">Free Statistical Analysis Platform</span></p>
+  <p style="margin-top:.4rem"><a href="/" data-i18n="footer_home">Home</a> · <a href="/stats" data-i18n="footer_stats">Run Analysis</a> · <a href="https://eduxellence.org/#contact" data-i18n="footer_contact">Contact</a></p>
 </footer>
 
 <script>
-// ============================================================
-// ===== API BASE (auto-detect environment) =====
-// ============================================================
+const translations = {
+  en: {
+    page_title: "Refer Friends — Eduxellence Analytics",
+    nav_stats: "Statistical Analysis",
+    nav_pricing: "Pricing",
+    nav_cta: "Book Audit",
+    hero_title: "Invite Friends, Earn Free Credits",
+    hero_sub: "Share your link. When a friend joins and runs their first analysis, you both win.",
+    signin_title: "Sign In to See Your Referral Link",
+    signin_sub: "Create a free account to get your personal referral link and start earning credits.",
+    signin_how_label: "How it works:",
+    signin_how_body: "Share your referral link. When friends sign up and run their first analysis, you both get 5 free credits!",
+    signin_cta: "Sign In / Create Free Account",
+    footer_tagline: "Free Statistical Analysis Platform",
+    footer_home: "Home",
+    footer_stats: "Run Analysis",
+    footer_contact: "Contact",
+    code_label: "Your Referral Code",
+    copy_btn: "Copy Link",
+    copy_copied: "Copied!",
+    copy_success: "✅ Link copied to clipboard!",
+    share_whatsapp: "💬 WhatsApp",
+    share_twitter: "🐦 X / Twitter",
+    share_email: "✉️ Email",
+    share_whatsapp_text: "Clean your data and run statistical analysis free — I use Eduxellence Analytics. Join with my link: ",
+    share_twitter_text: "Free statistical analysis tool for researchers and students:",
+    share_email_subject: "Free statistical analysis tool",
+    share_email_body: "I think you would find this useful: ",
+    progress_title: "Your Referral Progress",
+    milestone_3: "5 free credits",
+    milestone_10: "1 free Thesis Package",
+    stats_total: "Total Invited",
+    stats_qualified: "Qualified",
+    stats_rewards: "Rewards Earned",
+    next_remaining: "🎯 {n} more referral{s} to unlock {label}",
+    next_reward_fallback: "3 referrals = 5 free credits · 10 referrals = Free Thesis Package",
+    next_share: "🎯 Share your link to start earning!",
+    all_unlocked: "🎉 You have unlocked every referral milestone!",
+    all_unlocked_sub: "Keep referring — every qualified friend still helps grow the community.",
+    how_title: "How It Works",
+    how_1_title: "Share your link",
+    how_1_desc: "Send your unique code to classmates, colleagues, or your research WhatsApp group.",
+    how_2_title: "They run an analysis",
+    how_2_desc: "Once your friend signs up and completes any analysis — even a free one — they qualify.",
+    how_3_title: "You get rewarded",
+    how_3_desc: "3 qualified friends = 5 free credits. 10 qualified friends = a free Thesis Package.",
+    referrals_title: "Your Referrals",
+    refs_empty: "No referrals yet — share your link to get started!",
+    ref_referred_on: "Referred {date}",
+    ref_unknown_date: "Unknown date",
+    status_pending: "⏳ Pending first analysis",
+    status_qualified: "✓ Qualified",
+    load_error: "Could not load referral data. Please try signing in again.",
+    network_error: "Network error: {msg}",
+    sign_in: "Sign In"
+  },
+  fr: {
+    page_title: "Parrainer des Amis — Eduxellence Analytics",
+    nav_stats: "Analyse Statistique",
+    nav_pricing: "Tarifs",
+    nav_cta: "Réserver un Audit",
+    hero_title: "Invitez des Amis, Gagnez des Crédits Gratuits",
+    hero_sub: "Partagez votre lien. Quand un ami rejoint et exécute sa première analyse, vous gagnez tous les deux.",
+    signin_title: "Connectez-vous pour Voir Votre Lien de Parrainage",
+    signin_sub: "Créez un compte gratuit pour obtenir votre lien de parrainage personnel et commencer à gagner des crédits.",
+    signin_how_label: "Comment ça marche :",
+    signin_how_body: "Partagez votre lien de parrainage. Quand des amis s'inscrivent et exécutent leur première analyse, vous recevez tous les deux 5 crédits gratuits !",
+    signin_cta: "Se Connecter / Créer un Compte Gratuit",
+    footer_tagline: "Plateforme d'Analyse Statistique Gratuite",
+    footer_home: "Accueil",
+    footer_stats: "Lancer une Analyse",
+    footer_contact: "Contact",
+    code_label: "Votre Code de Parrainage",
+    copy_btn: "Copier le Lien",
+    copy_copied: "Copié !",
+    copy_success: "✅ Lien copié dans le presse-papiers !",
+    share_whatsapp: "💬 WhatsApp",
+    share_twitter: "🐦 X / Twitter",
+    share_email: "✉️ E-mail",
+    share_whatsapp_text: "Nettoyez vos données et exécutez une analyse statistique gratuitement — j'utilise Eduxellence Analytics. Rejoignez-moi avec mon lien : ",
+    share_twitter_text: "Outil gratuit d'analyse statistique pour chercheurs et étudiants :",
+    share_email_subject: "Outil gratuit d'analyse statistique",
+    share_email_body: "Je pense que cela pourrait vous être utile : ",
+    progress_title: "Votre Progression de Parrainage",
+    milestone_3: "5 crédits gratuits",
+    milestone_10: "1 Forfait Thèse gratuit",
+    stats_total: "Total Invités",
+    stats_qualified: "Qualifiés",
+    stats_rewards: "Récompenses Gagnées",
+    next_remaining: "🎯 {n} parrainage{s} de plus pour débloquer {label}",
+    next_reward_fallback: "3 parrainages = 5 crédits gratuits · 10 parrainages = Forfait Thèse gratuit",
+    next_share: "🎯 Partagez votre lien pour commencer à gagner !",
+    all_unlocked: "🎉 Vous avez débloqué tous les jalons de parrainage !",
+    all_unlocked_sub: "Continuez à parrainer — chaque ami qualifié aide encore à faire grandir la communauté.",
+    how_title: "Comment Ça Marche",
+    how_1_title: "Partagez votre lien",
+    how_1_desc: "Envoyez votre code unique à vos camarades de classe, collègues ou votre groupe WhatsApp de recherche.",
+    how_2_title: "Ils exécutent une analyse",
+    how_2_desc: "Une fois que votre ami s'inscrit et termine une analyse — même gratuite — il est qualifié.",
+    how_3_title: "Vous êtes récompensé",
+    how_3_desc: "3 amis qualifiés = 5 crédits gratuits. 10 amis qualifiés = un Forfait Thèse gratuit.",
+    referrals_title: "Vos Parrainages",
+    refs_empty: "Aucun parrainage pour l'instant — partagez votre lien pour commencer !",
+    ref_referred_on: "Parrainé le {date}",
+    ref_unknown_date: "Date inconnue",
+    status_pending: "⏳ En attente de la première analyse",
+    status_qualified: "✓ Qualifié",
+    load_error: "Impossible de charger les données de parrainage. Veuillez vous reconnecter.",
+    network_error: "Erreur réseau : {msg}",
+    sign_in: "Se Connecter"
+  },
+  es: {
+    page_title: "Referir Amigos — Eduxellence Analytics",
+    nav_stats: "Análisis Estadístico",
+    nav_pricing: "Precios",
+    nav_cta: "Reservar Auditoría",
+    hero_title: "Invita Amigos, Gana Créditos Gratis",
+    hero_sub: "Comparte tu enlace. Cuando un amigo se une y ejecuta su primer análisis, ambos ganan.",
+    signin_title: "Inicia Sesión para Ver Tu Enlace de Referido",
+    signin_sub: "Crea una cuenta gratuita para obtener tu enlace de referido personal y comenzar a ganar créditos.",
+    signin_how_label: "Cómo funciona:",
+    signin_how_body: "Comparte tu enlace de referido. Cuando tus amigos se registran y ejecutan su primer análisis, ¡ambos reciben 5 créditos gratis!",
+    signin_cta: "Iniciar Sesión / Crear Cuenta Gratis",
+    footer_tagline: "Plataforma de Análisis Estadístico Gratuita",
+    footer_home: "Inicio",
+    footer_stats: "Ejecutar Análisis",
+    footer_contact: "Contacto",
+    code_label: "Tu Código de Referido",
+    copy_btn: "Copiar Enlace",
+    copy_copied: "¡Copiado!",
+    copy_success: "✅ ¡Enlace copiado al portapapeles!",
+    share_whatsapp: "💬 WhatsApp",
+    share_twitter: "🐦 X / Twitter",
+    share_email: "✉️ Correo",
+    share_whatsapp_text: "Limpia tus datos y ejecuta análisis estadístico gratis — uso Eduxellence Analytics. Únete con mi enlace: ",
+    share_twitter_text: "Herramienta gratuita de análisis estadístico para investigadores y estudiantes:",
+    share_email_subject: "Herramienta gratuita de análisis estadístico",
+    share_email_body: "Creo que esto te podría resultar útil: ",
+    progress_title: "Tu Progreso de Referidos",
+    milestone_3: "5 créditos gratis",
+    milestone_10: "1 Paquete de Tesis gratis",
+    stats_total: "Total Invitados",
+    stats_qualified: "Calificados",
+    stats_rewards: "Recompensas Ganadas",
+    next_remaining: "🎯 {n} referido{s} más para desbloquear {label}",
+    next_reward_fallback: "3 referidos = 5 créditos gratis · 10 referidos = Paquete de Tesis gratis",
+    next_share: "🎯 ¡Comparte tu enlace para empezar a ganar!",
+    all_unlocked: "🎉 ¡Has desbloqueado todos los hitos de referidos!",
+    all_unlocked_sub: "Sigue refiriendo — cada amigo calificado aún ayuda a hacer crecer la comunidad.",
+    how_title: "Cómo Funciona",
+    how_1_title: "Comparte tu enlace",
+    how_1_desc: "Envía tu código único a compañeros de clase, colegas o tu grupo de WhatsApp de investigación.",
+    how_2_title: "Ellos ejecutan un análisis",
+    how_2_desc: "Una vez que tu amigo se registra y completa cualquier análisis — incluso uno gratis — califica.",
+    how_3_title: "Recibes recompensas",
+    how_3_desc: "3 amigos calificados = 5 créditos gratis. 10 amigos calificados = un Paquete de Tesis gratis.",
+    referrals_title: "Tus Referidos",
+    refs_empty: "Aún no hay referidos — ¡comparte tu enlace para empezar!",
+    ref_referred_on: "Referido el {date}",
+    ref_unknown_date: "Fecha desconocida",
+    status_pending: "⏳ Esperando primer análisis",
+    status_qualified: "✓ Calificado",
+    load_error: "No se pudieron cargar los datos de referidos. Intenta iniciar sesión nuevamente.",
+    network_error: "Error de red: {msg}",
+    sign_in: "Iniciar Sesión"
+  }
+};
+
+let activeLang = 'en';
+
+function t(key, vars) {
+  let text = translations[activeLang]?.[key] || translations.en[key] || key;
+  if (vars) {
+    for (const [k, v] of Object.entries(vars)) {
+      text = text.replace(new RegExp('\\{' + k + '\\}', 'g'), v);
+    }
+  }
+  return text;
+}
+
+function applyTranslations(lang) {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const text = translations[lang]?.[key];
+    if (text) el.textContent = text;
+  });
+  if (translations[lang]?.page_title) document.title = translations[lang].page_title;
+}
+
+function setSiteLanguage(lang) {
+  if (!translations[lang]) lang = 'en';
+  activeLang = lang;
+  localStorage.setItem('edux_lang', lang);
+  document.documentElement.lang = lang;
+  applyTranslations(lang);
+  const switcher = document.getElementById('lang-switcher');
+  if (switcher) switcher.value = lang;
+  // Re-render the dynamic dashboard if it's already loaded
+  if (lastCodeData && lastStatsData && typeof render === 'function') {
+    render(lastCodeData, lastStatsData);
+  }
+}
+
+function initLanguage() {
+  const saved = localStorage.getItem('edux_lang');
+  if (saved && translations[saved]) {
+    activeLang = saved;
+  } else {
+    const nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    activeLang = translations[nav] ? nav : 'en';
+  }
+  document.documentElement.lang = activeLang;
+  applyTranslations(activeLang);
+  const switcher = document.getElementById('lang-switcher');
+  if (switcher) switcher.value = activeLang;
+}
+
 const API_BASE = (() => {
   if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
     return 'http://localhost:7860';
@@ -123,117 +342,68 @@ const API_BASE = (() => {
   return 'https://Eduxellence-eduxellence-api.hf.space';
 })();
 
-console.log(`🔗 API_BASE: ${API_BASE}`);
-
-// ============================================================
-// ===== AUTH HELPERS =====
-// ============================================================
-function getAuthToken() { 
-  return localStorage.getItem('edux_auth_token') || 
-         document.cookie.split('; ').find(row => row.startsWith('supabase_token='))?.split('=')[1] ||
-         null; 
+function getAuthToken() {
+  return localStorage.getItem('edux_auth_token') || null;
 }
 
-function getUserEmail() {
-  return localStorage.getItem('edux_user_email') || null;
-}
-
-// ============================================================
-// ===== TOAST NOTIFICATION =====
-// ============================================================
 function showToast(message, duration = 3000) {
   const toast = document.getElementById('toast');
   toast.textContent = message;
   toast.classList.add('show');
   clearTimeout(toast._timeout);
-  toast._timeout = setTimeout(() => {
-    toast.classList.remove('show');
-  }, duration);
+  toast._timeout = setTimeout(() => toast.classList.remove('show'), duration);
 }
 
-// ============================================================
-// ===== MILESTONES DEFINITION =====
-// ============================================================
-const MILESTONES = [
-  {threshold: 3,  label: '5 free credits',       pos: 30},
-  {threshold: 10, label: '1 free Thesis Package', pos: 100},
-];
+let lastCodeData = null;
+let lastStatsData = null;
 
-// ============================================================
-// ===== MAIN INITIALIZATION =====
-// ============================================================
 async function init() {
   const token = getAuthToken();
-  console.log(`🔑 Auth token: ${token ? '✅ Present' : '❌ Missing'}`);
-  
-  if (!token) {
-    console.log('👤 No auth token - showing sign-in card');
-    return;
-  }
+  if (!token) return;
 
   try {
-    console.log('📡 Fetching referral data...');
     const [codeR, statsR] = await Promise.all([
-      fetch(`${API_BASE}/api/referrals/code`, {
-        headers: { 'Authorization': 'Bearer ' + token }
-      }),
-      fetch(`${API_BASE}/api/referrals/stats`, {
-        headers: { 'Authorization': 'Bearer ' + token }
-      }),
+      fetch(`${API_BASE}/api/referrals/code`, { headers: { 'Authorization': 'Bearer ' + token } }),
+      fetch(`${API_BASE}/api/referrals/stats`, { headers: { 'Authorization': 'Bearer ' + token } }),
     ]);
 
-    console.log(`📥 Code response: ${codeR.status}, Stats response: ${statsR.status}`);
-
     if (!codeR.ok || !statsR.ok) {
-      const errorMsg = !codeR.ok ? `Code API error (${codeR.status})` : `Stats API error (${statsR.status})`;
-      console.error('❌ ' + errorMsg);
-      document.getElementById('main-content').innerHTML = 
-        '<div class="signin-card"><p style="color:var(--sl)">Could not load referral data. Please try signing in again.</p>' +
-        '<a href="/login" style="display:inline-block;background:var(--bl);color:#fff;font-family:\'Syne\',sans-serif;font-weight:700;padding:.8rem 2rem;border-radius:10px;margin-top:1rem">Sign In</a></div>';
+      document.getElementById('main-content').innerHTML =
+        '<div class="signin-card"><p style="color:var(--sl)">' + t('load_error') + '</p>' +
+        '<a href="/login" style="display:inline-block;background:var(--bl);color:#fff;font-family:\'Syne\',sans-serif;font-weight:700;padding:.8rem 2rem;border-radius:10px;margin-top:1rem">' + t('sign_in') + '</a></div>';
       return;
     }
 
     const codeD = await codeR.json();
     const statsD = await statsR.json();
-    
-    console.log(`📊 Stats: ${statsD.total_referred || 0} referrals, ${statsD.qualified_count || 0} qualified`);
-    console.log(`📋 Referral code: ${codeD.code || 'N/A'}`);
-    
+    lastCodeData = codeD;
+    lastStatsData = statsD;
     render(codeD, statsD);
   } catch (e) {
-    console.error('💥 Network error:', e.message);
-    document.getElementById('main-content').innerHTML = 
-      '<div class="signin-card"><p style="color:var(--sl)">Network error: ' + e.message + '</p>' +
-      '<a href="/login" style="display:inline-block;background:var(--bl);color:#fff;font-family:\'Syne\',sans-serif;font-weight:700;padding:.8rem 2rem;border-radius:10px;margin-top:1rem">Sign In</a></div>';
+    document.getElementById('main-content').innerHTML =
+      '<div class="signin-card"><p style="color:var(--sl)">' + t('network_error', {msg: e.message}) + '</p>' +
+      '<a href="/login" style="display:inline-block;background:var(--bl);color:#fff;font-family:\'Syne\',sans-serif;font-weight:700;padding:.8rem 2rem;border-radius:10px;margin-top:1rem">' + t('sign_in') + '</a></div>';
   }
 }
 
-// ============================================================
-// ===== RENDER DASHBOARD =====
-// ============================================================
 function render(codeD, statsD) {
-  console.log('🎨 Rendering dashboard...');
-  
-  // ===== FIX: Safely extract values with defaults =====
   const totalReferred = statsD.total_referred || 0;
   const qualifiedCount = statsD.qualified_count || 0;
   const referralCode = codeD.code || 'Loading...';
   const referralLink = codeD.referral_link || `https://eduxellence.org/signup?ref=${referralCode}`;
   const milestonesReached = statsD.milestones_reached || [];
-  
-  // ===== FIX: Safely handle next milestone =====
+
   let nextMilestoneHtml = '';
   if (statsD.next_milestone) {
     const remaining = statsD.next_milestone.remaining || 0;
     const reward = statsD.next_milestone.reward || 'credits';
-    const threshold = statsD.next_milestone.threshold || 0;
-    const label = statsD.next_milestone.label || `${threshold} referrals`;
-    
+    const label = statsD.next_milestone.label || statsD.next_milestone.threshold + ' referrals';
+
     if (remaining > 0) {
       nextMilestoneHtml = `
         <div class="next-reward-box">
           <div style="font-weight:700;font-size:.95rem;margin-bottom:.25rem">
-            🎯 ${remaining} more referral${remaining === 1 ? '' : 's'} to unlock ${label}
+            ${t('next_remaining', {n: remaining, s: remaining === 1 ? '' : 's', label})}
           </div>
           <div style="font-size:.85rem;color:var(--txM)">${reward}</div>
         </div>
@@ -241,144 +411,117 @@ function render(codeD, statsD) {
     } else {
       nextMilestoneHtml = `
         <div class="next-reward-box complete">
-          <div style="font-weight:700;font-size:.95rem">🎉 You have unlocked every referral milestone!</div>
-          <div style="font-size:.85rem;color:var(--txM);margin-top:.25rem">
-            Keep referring — every qualified friend still helps grow the community.
-          </div>
+          <div style="font-weight:700;font-size:.95rem">${t('all_unlocked')}</div>
+          <div style="font-size:.85rem;color:var(--txM);margin-top:.25rem">${t('all_unlocked_sub')}</div>
         </div>
       `;
     }
   } else {
-    // Fallback if no next milestone
     nextMilestoneHtml = `
       <div class="next-reward-box">
-        <div style="font-weight:700;font-size:.95rem">🎯 Share your link to start earning!</div>
-        <div style="font-size:.85rem;color:var(--txM)">3 referrals = 5 free credits · 10 referrals = Free Thesis Package</div>
+        <div style="font-weight:700;font-size:.95rem">${t('next_share')}</div>
+        <div style="font-size:.85rem;color:var(--txM)">${t('next_reward_fallback')}</div>
       </div>
     `;
   }
 
-  // ===== MILESTONE MARKERS =====
   const fillPct = Math.min(100, (qualifiedCount / 10) * 100);
-  
-  const milestoneMarkers = MILESTONES.map(m => {
+
+  const MILESTONES_I18N = [
+    { threshold: 3,  label: t('milestone_3'),  pos: 30 },
+    { threshold: 10, label: t('milestone_10'), pos: 100 },
+  ];
+
+  const milestoneMarkers = MILESTONES_I18N.map(m => {
     const reached = qualifiedCount >= m.threshold;
     const isCurrent = !reached && statsD.next_milestone && statsD.next_milestone.threshold === m.threshold;
     return '<div class="milestone-marker ' + (reached ? 'reached' : isCurrent ? 'current' : '') + '" style="left:' + m.pos + '%">' + (reached ? '✓' : m.threshold) + '</div>' +
       '<div class="milestone-label" style="left:' + m.pos + '%">' + m.label + '</div>';
   }).join('');
 
-  // ===== REFERRALS LIST =====
   const referralsListHtml = statsD.referrals && statsD.referrals.length
     ? statsD.referrals.map(r => {
-        const date = r.created_at ? new Date(r.created_at).toLocaleDateString() : 'Unknown date';
+        const date = r.created_at ? new Date(r.created_at).toLocaleDateString() : t('ref_unknown_date');
         const status = r.status || 'pending';
-        const statusLabel = status === 'pending' ? '⏳ Pending first analysis' : '✓ Qualified';
+        const statusLabel = status === 'pending' ? t('status_pending') : t('status_qualified');
         const statusClass = status === 'pending' ? 'status-pending' : 'status-qualified';
-        return `<div class="ref-row"><span>Referred ${date}</span><span class="ref-status ${statusClass}">${statusLabel}</span></div>`;
+        return `<div class="ref-row"><span>${t('ref_referred_on', {date})}</span><span class="ref-status ${statusClass}">${statusLabel}</span></div>`;
       }).join('')
-    : '<div class="empty-state">No referrals yet — share your link to get started!</div>';
+    : `<div class="empty-state">${t('refs_empty')}</div>`;
 
-  // ===== BUILD THE COMPLETE HTML =====
   document.getElementById('main-content').innerHTML = `
-    <!-- Referral Code Card -->
     <div class="code-card">
-      <div class="code-label">Your Referral Code</div>
+      <div class="code-label">${t('code_label')}</div>
       <div class="code-display">${referralCode}</div>
       <div class="link-row">
         <input class="link-input" id="ref-link-input" readonly value="${referralLink}">
-        <button class="copy-btn" onclick="copyLink()">Copy Link</button>
+        <button class="copy-btn" onclick="copyLink(event)">${t('copy_btn')}</button>
       </div>
       <div class="share-row">
-        <a class="share-btn" target="_blank" href="https://wa.me/?text=${encodeURIComponent('Clean your data and run statistical analysis free — I use Eduxellence Analytics. Join with my link: ' + referralLink)}">💬 WhatsApp</a>
-        <a class="share-btn" target="_blank" href="https://twitter.com/intent/tweet?text=${encodeURIComponent('Free statistical analysis tool for researchers and students:')}&url=${encodeURIComponent(referralLink)}">🐦 X / Twitter</a>
-        <a class="share-btn" target="_blank" href="mailto:?subject=${encodeURIComponent('Free statistical analysis tool')}&body=${encodeURIComponent('I think you would find this useful: ' + referralLink)}">✉️ Email</a>
+        <a class="share-btn" target="_blank" href="https://wa.me/?text=${encodeURIComponent(t('share_whatsapp_text') + referralLink)}">${t('share_whatsapp')}</a>
+        <a class="share-btn" target="_blank" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(t('share_twitter_text'))}&url=${encodeURIComponent(referralLink)}">${t('share_twitter')}</a>
+        <a class="share-btn" target="_blank" href="mailto:?subject=${encodeURIComponent(t('share_email_subject'))}&body=${encodeURIComponent(t('share_email_body') + referralLink)}">${t('share_email')}</a>
       </div>
     </div>
 
-    <!-- Progress Section -->
     <div class="progress-section">
-      <div class="progress-title">Your Referral Progress</div>
+      <div class="progress-title">${t('progress_title')}</div>
       <div class="milestone-track">
         <div class="milestone-bar"><div class="milestone-fill" style="width:${fillPct}%"></div></div>
         ${milestoneMarkers}
       </div>
       ${nextMilestoneHtml}
       <div class="stats-grid">
-        <div class="stat-box"><div class="stat-num">${totalReferred}</div><div class="stat-lbl">Total Invited</div></div>
-        <div class="stat-box"><div class="stat-num">${qualifiedCount}</div><div class="stat-lbl">Qualified</div></div>
-        <div class="stat-box"><div class="stat-num">${milestonesReached.length}</div><div class="stat-lbl">Rewards Earned</div></div>
+        <div class="stat-box"><div class="stat-num">${totalReferred}</div><div class="stat-lbl">${t('stats_total')}</div></div>
+        <div class="stat-box"><div class="stat-num">${qualifiedCount}</div><div class="stat-lbl">${t('stats_qualified')}</div></div>
+        <div class="stat-box"><div class="stat-num">${milestonesReached.length}</div><div class="stat-lbl">${t('stats_rewards')}</div></div>
       </div>
     </div>
 
-    <!-- How It Works -->
     <div class="how-it-works">
-      <div class="progress-title">How It Works</div>
+      <div class="progress-title">${t('how_title')}</div>
       <div class="steps-grid">
-        <div class="step-card"><div class="step-num-circle">1</div><div class="step-title">Share your link</div><div class="step-desc">Send your unique code to classmates, colleagues, or your research WhatsApp group.</div></div>
-        <div class="step-card"><div class="step-num-circle">2</div><div class="step-title">They run an analysis</div><div class="step-desc">Once your friend signs up and completes any analysis — even a free one — they qualify.</div></div>
-        <div class="step-card"><div class="step-num-circle">3</div><div class="step-title">You get rewarded</div><div class="step-desc">3 qualified friends = 5 free credits. 10 qualified friends = a free Thesis Package.</div></div>
+        <div class="step-card"><div class="step-num-circle">1</div><div class="step-title">${t('how_1_title')}</div><div class="step-desc">${t('how_1_desc')}</div></div>
+        <div class="step-card"><div class="step-num-circle">2</div><div class="step-title">${t('how_2_title')}</div><div class="step-desc">${t('how_2_desc')}</div></div>
+        <div class="step-card"><div class="step-num-circle">3</div><div class="step-title">${t('how_3_title')}</div><div class="step-desc">${t('how_3_desc')}</div></div>
       </div>
     </div>
 
-    <!-- Referrals List -->
     <div class="referrals-list">
-      <div class="progress-title">Your Referrals</div>
+      <div class="progress-title">${t('referrals_title')}</div>
       ${referralsListHtml}
     </div>
   `;
-  
-  console.log('✅ Dashboard rendered successfully');
 }
 
-// ============================================================
-// ===== COPY LINK FUNCTION =====
-// ============================================================
-function copyLink() {
+function copyLink(ev) {
   const input = document.getElementById('ref-link-input');
-  if (!input) {
-    console.warn('⚠️ Link input not found');
-    return;
-  }
-  
+  if (!input) return;
   input.select();
-  
   if (navigator.clipboard) {
-    navigator.clipboard.writeText(input.value)
-      .then(() => {
-        showToast('✅ Link copied to clipboard!');
-        const btn = event.target;
+    navigator.clipboard.writeText(input.value).then(() => {
+      showToast(t('copy_success'));
+      const btn = ev?.target;
+      if (btn) {
         const orig = btn.textContent;
-        btn.textContent = 'Copied!';
+        btn.textContent = t('copy_copied');
         setTimeout(() => btn.textContent = orig, 2000);
-      })
-      .catch(() => {
-        // Fallback to document.execCommand
-        document.execCommand('copy');
-        showToast('✅ Link copied to clipboard!');
-      });
+      }
+    }).catch(() => {
+      document.execCommand('copy');
+      showToast(t('copy_success'));
+    });
   } else {
-    // Fallback for older browsers
     document.execCommand('copy');
-    showToast('✅ Link copied to clipboard!');
+    showToast(t('copy_success'));
   }
 }
 
-// ============================================================
-// ===== INIT ON PAGE LOAD =====
-// ============================================================
-console.log('🚀 Referrals page loaded');
-console.log(`🔗 API_BASE: ${API_BASE}`);
-
-// Run initialization
-init();
-
-// ============================================================
-// ===== EXPOSE FUNCTIONS TO GLOBAL SCOPE =====
-// ============================================================
 window.copyLink = copyLink;
-window.getAuthToken = getAuthToken;
 window.showToast = showToast;
+
+initLanguage();
+init();
 </script>
 </body>
 </html>
