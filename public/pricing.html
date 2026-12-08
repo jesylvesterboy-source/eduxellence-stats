@@ -242,7 +242,27 @@ const translations = {
     feat_everything_researcher: "Everything in Researcher",
     feat_unlimited: "Unlimited analyses (fair use)",
     feat_priority_proc: "Priority processing",
-    feat_api: "API access"
+    feat_api: "API access",
+    test_cleaning: "Data Cleaning",
+    test_descriptive: "Descriptive Statistics",
+    test_chi_square: "Chi-Square Test",
+    test_correlation: "Correlation Analysis",
+    test_t_test: "T-Test",
+    test_mann_whitney: "Mann-Whitney U Test",
+    test_anova: "ANOVA",
+    test_kruskal_wallis: "Kruskal-Wallis Test",
+    test_regression: "Linear Regression",
+    test_multiple_regression: "Multiple Regression",
+    test_logistic_regression: "Logistic Regression",
+    test_pca: "Principal Component Analysis (PCA)",
+    test_factor_analysis: "Factor Analysis",
+    test_arima: "Time Series Forecasting (ARIMA)",
+    test_reliability: "Reliability Test (Cronbach's Alpha)",
+    test_thesis_package: "Full Research / Thesis Package",
+    test_ai_interpretation: "AI-Powered Interpretation",
+    test_export_docx: "APA Word Export",
+    test_export_pdf: "PDF Export",
+    test_export_xlsx: "Excel Export"
   },
   fr: {
     nav_stats: "Analyse Statistique",
@@ -303,7 +323,27 @@ const translations = {
     feat_everything_researcher: "Tout ce qui est dans Chercheur",
     feat_unlimited: "Analyses illimitées (usage équitable)",
     feat_priority_proc: "Traitement prioritaire",
-    feat_api: "Accès API"
+    feat_api: "Accès API",
+    test_cleaning: "Nettoyage des Données",
+    test_descriptive: "Statistiques Descriptives",
+    test_chi_square: "Test du Khi-deux",
+    test_correlation: "Analyse de Corrélation",
+    test_t_test: "Test T",
+    test_mann_whitney: "Test U de Mann-Whitney",
+    test_anova: "ANOVA",
+    test_kruskal_wallis: "Test de Kruskal-Wallis",
+    test_regression: "Régression Linéaire",
+    test_multiple_regression: "Régression Multiple",
+    test_logistic_regression: "Régression Logistique",
+    test_pca: "Analyse en Composantes Principales (ACP)",
+    test_factor_analysis: "Analyse Factorielle",
+    test_arima: "Prévision de Séries Temporelles (ARIMA)",
+    test_reliability: "Test de Fiabilité (Alpha de Cronbach)",
+    test_thesis_package: "Forfait Recherche / Thèse Complet",
+    test_ai_interpretation: "Interprétation par IA",
+    test_export_docx: "Export Word APA",
+    test_export_pdf: "Export PDF",
+    test_export_xlsx: "Export Excel"
   },
   es: {
     nav_stats: "Análisis Estadístico",
@@ -364,7 +404,27 @@ const translations = {
     feat_everything_researcher: "Todo lo del plan Investigador",
     feat_unlimited: "Análisis ilimitados (uso justo)",
     feat_priority_proc: "Procesamiento prioritario",
-    feat_api: "Acceso API"
+    feat_api: "Acceso API",
+    test_cleaning: "Limpieza de Datos",
+    test_descriptive: "Estadísticas Descriptivas",
+    test_chi_square: "Prueba de Chi-cuadrado",
+    test_correlation: "Análisis de Correlación",
+    test_t_test: "Prueba T",
+    test_mann_whitney: "Prueba U de Mann-Whitney",
+    test_anova: "ANOVA",
+    test_kruskal_wallis: "Prueba de Kruskal-Wallis",
+    test_regression: "Regresión Lineal",
+    test_multiple_regression: "Regresión Múltiple",
+    test_logistic_regression: "Regresión Logística",
+    test_pca: "Análisis de Componentes Principales (ACP)",
+    test_factor_analysis: "Análisis Factorial",
+    test_arima: "Pronóstico de Series Temporales (ARIMA)",
+    test_reliability: "Prueba de Fiabilidad (Alfa de Cronbach)",
+    test_thesis_package: "Paquete Completo de Investigación / Tesis",
+    test_ai_interpretation: "Interpretación con IA",
+    test_export_docx: "Exportación Word APA",
+    test_export_pdf: "Exportación PDF",
+    test_export_xlsx: "Exportación Excel"
   }
 };
 
@@ -393,7 +453,6 @@ function setSiteLanguage(lang) {
   applyTranslations(lang);
   const switcher = document.getElementById('lang-switcher');
   if (switcher) switcher.value = lang;
-  // Re-render dynamic content (test labels, packs, plans)
   loadPricing();
 }
 
