@@ -1,122 +1,1782 @@
-Find this block in stats.html (around line 1200, in the <nav>):
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/x-icon" href="/Eduxellence.ico">
+<title>Statistical Analysis Tool — Eduxellence Analytics</title>
+<meta name="description" content="Free professional statistical analysis online: Chi-Square, T-Test, ANOVA, Regression, Correlation, PCA, Factor Analysis, ARIMA. Charts, APA tables, plain-English interpretation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ny:#0B1829;--ny2:#112240;--bl:#1E6BFF;--bl2:#4B8AFF;--tl:#0FC9A0;--tl2:#09A882;
+  --wh:#fff;--of:#F7F9FC;--sl:#64748B;--slL:#CBD5E1;--bd:#E2E8F0;
+  --ok:#16A34A;--er:#DC2626;--wn:#D97706;--tx:#0F172A;--txM:#475569;
+  --shS:0 1px 3px rgba(0,0,0,.08);--shM:0 4px 16px rgba(0,0,0,.10);--shL:0 12px 40px rgba(0,0,0,.14);
+  --r8:8px;--r12:12px;--r16:16px;--r24:24px;}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--of);color:var(--tx);min-height:100vh;line-height:1.6}
+a{color:var(--bl);text-decoration:none}a:hover{text-decoration:underline}
+code{font-family:'JetBrains Mono',monospace;font-size:.83em;background:#f1f5f9;padding:2px 6px;border-radius:4px}
+/* NAV */
+.nav{background:var(--ny);height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;position:sticky;top:0;z-index:200;box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.05rem;color:#fff;display:flex;align-items:center;gap:6px;text-decoration:none}
+.nav-logo span{color:var(--tl)}
+.nav-links{display:flex;gap:1.25rem;align-items:center}
+.nav-links a{color:rgba(255,255,255,.65);font-size:.85rem;font-weight:500;transition:color .15s}
+.nav-links a:hover{color:#fff;text-decoration:none}
+.nav-links .nav-refer{color:rgba(255,255,255,.65);font-size:.85rem;font-weight:500;cursor:pointer;transition:color .15s;background:none;border:none;font-family:'DM Sans',sans-serif}
+.nav-links .nav-refer:hover{color:#0FC9A0;text-decoration:none}
+.nav-cta{background:var(--tl)!important;color:var(--ny)!important;padding:5px 14px;border-radius:20px;font-weight:600!important}
+.balance-pill{display:inline-flex;align-items:center;gap:5px;background:rgba(15,201,160,.12);border:1px solid rgba(15,201,160,.3);color:var(--tl);font-size:.78rem;font-weight:700;padding:5px 12px;border-radius:20px;cursor:pointer;transition:all .15s;font-family:'Syne',sans-serif}
+.balance-pill:hover{background:rgba(15,201,160,.2)}
+.balance-pill.low{background:rgba(217,119,6,.14);border-color:rgba(217,119,6,.35);color:#FBBF24}
+.nav-user{display:flex;align-items:center;gap:.5rem}
+.nav-user-email{color:rgba(255,255,255,.7);font-size:.78rem;font-weight:400}
+.nav-login-btn{background:rgba(255,255,255,.1);color:#fff;padding:5px 14px;border-radius:20px;font-size:.78rem;font-weight:500;border:1px solid rgba(255,255,255,.15);cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif}
+.nav-login-btn:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.3)}
+.nav-logout-btn{background:rgba(220,38,38,.15);color:#ef4444;padding:4px 12px;border-radius:20px;font-size:.72rem;font-weight:500;border:1px solid rgba(220,38,38,.2);cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif}
+.nav-logout-btn:hover{background:rgba(220,38,38,.25)}
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--ny) 0%,var(--ny2) 100%);padding:4rem 1.5rem 5rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(30,107,255,.18) 0%,transparent 70%);top:-200px;left:50%;transform:translateX(-50%);pointer-events:none}
+.h-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(15,201,160,.12);border:1px solid rgba(15,201,160,.3);color:var(--tl);font-size:.78rem;font-weight:600;padding:4px 14px;border-radius:20px;margin-bottom:1.25rem;letter-spacing:.04em;text-transform:uppercase}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4.5vw,3rem);font-weight:800;color:#fff;line-height:1.15;max-width:700px;margin:0 auto 1rem;letter-spacing:-1px}
+.hero h1 span{color:var(--tl)}
+.hero-sub{color:rgba(255,255,255,.6);max-width:520px;margin:0 auto 2rem;font-size:1rem}
+.tp{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+.tp span{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.75);font-size:.78rem;padding:4px 12px;border-radius:20px}
+/* MAIN */
+.main{max-width:1100px;margin:-2.5rem auto 4rem;padding:0 1rem;position:relative;z-index:2}
+/* WIZARD */
+.wizard{background:var(--wh);border-radius:var(--r24);box-shadow:var(--shL);overflow:hidden}
+/* STEP BAR */
+.sb{display:flex;border-bottom:1px solid var(--bd);background:var(--of);padding:.75rem 1.5rem;gap:0;overflow-x:auto}
+.si{display:flex;align-items:center;gap:.5rem;flex-shrink:0}
+.sc{width:28px;height:28px;border-radius:50%;border:2px solid var(--slL);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:var(--sl);transition:all .2s;flex-shrink:0}
+.sc.active{border-color:var(--bl);background:var(--bl);color:#fff}
+.sc.done{border-color:var(--ok);background:var(--ok);color:#fff}
+.sl-label{font-size:.8rem;font-weight:500;color:var(--sl);white-space:nowrap}
+.sl-label.active{color:var(--bl);font-weight:600}
+.sl-label.done{color:var(--ok)}
+.ss{width:32px;height:2px;background:var(--bd);margin:0 .5rem;flex-shrink:0;transition:background .3s}
+.ss.done{background:var(--ok)}
+/* PANELS */
+.panel{display:none;padding:2rem}
+.panel.active{display:block}
+/* DROPZONE */
+.dz{border:2px dashed var(--slL);border-radius:var(--r16);padding:2.5rem;text-align:center;cursor:pointer;transition:all .2s;background:var(--of)}
+.dz:hover,.dz.drag{border-color:var(--bl);background:rgba(30,107,255,.04)}
+.dz-ico{width:56px;height:56px;background:linear-gradient(135deg,rgba(30,107,255,.12),rgba(15,201,160,.12));border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.75rem}
+.dz-t{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;color:var(--tx);margin-bottom:.4rem}
+.dz-s{font-size:.875rem;color:var(--sl);margin-bottom:1rem}
+.dz-tags{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap}
+.dz-tags span{background:var(--of);border:1px solid var(--bd);color:var(--txM);font-size:.75rem;font-weight:600;padding:2px 9px;border-radius:5px}
+#fi{display:none}
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:'Syne',sans-serif;font-weight:700;border:none;border-radius:var(--r8);cursor:pointer;transition:all .2s;letter-spacing:.02em}
+.btn-p{background:linear-gradient(135deg,var(--bl),#1452CC);color:#fff;padding:.85rem 2rem;font-size:.95rem;box-shadow:0 4px 14px rgba(30,107,255,.3);width:100%}
+.btn-p:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 20px rgba(30,107,255,.4)}
+.btn-p:disabled{background:var(--slL);cursor:not-allowed;box-shadow:none}
+.btn-s{background:transparent;border:1.5px solid var(--bd);color:var(--sl);padding:.7rem 1.5rem;font-size:.875rem;font-family:'DM Sans',sans-serif;font-weight:500}
+.btn-s:hover{border-color:var(--bl);color:var(--bl)}
+.btn-ok{background:linear-gradient(135deg,var(--ok),#15803D);color:#fff;padding:.7rem 1.5rem;font-size:.875rem}
+.btn-ok:hover{opacity:.9;transform:translateY(-1px)}
+.btn-sm{padding:.5rem 1rem!important;font-size:.8rem!important}
+.btn-tl{background:var(--tl);color:var(--ny);padding:.7rem 1.5rem;font-size:.875rem}
+.btn-row{display:flex;gap:.75rem;margin-top:1.25rem;flex-wrap:wrap}
+.btn-share{background:linear-gradient(135deg,var(--tl),var(--tl2));color:var(--ny);padding:.5rem 1rem;font-size:.8rem;font-family:'Syne',sans-serif;font-weight:700;border:none;border-radius:var(--r8);cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:6px}
+.btn-share:hover{transform:translateY(-1px);opacity:.9}
+/* ALERTS */
+.alert{border-radius:var(--r8);padding:.9rem 1.1rem;display:none;align-items:flex-start;gap:.75rem;margin-top:.75rem}
+.alert.show{display:flex}
+.alert-e{background:rgba(220,38,38,.06);border:1.5px solid rgba(220,38,38,.25);color:var(--er)}
+.alert-i{background:rgba(30,107,255,.06);border:1.5px solid rgba(30,107,255,.2);color:var(--bl)}
+.alert-w{background:rgba(217,119,6,.07);border:1.5px solid rgba(217,119,6,.25);color:var(--wn)}
+.alert-ico{font-size:1.1rem;flex-shrink:0;margin-top:1px}
+.al-body p{font-size:.875rem;line-height:1.55}
+/* PROGRESS */
+.pw{margin-top:1.25rem;display:none}
+.pw.show{display:block}
+.pl{font-size:.875rem;color:var(--sl);display:flex;justify-content:space-between;margin-bottom:.4rem}
+.pt{height:6px;background:var(--bd);border-radius:3px;overflow:hidden}
+.pf{height:100%;background:linear-gradient(90deg,var(--bl),var(--tl));border-radius:3px;width:0;transition:width .3s}
+/* PREVIEW TABLE */
+.pscroll{overflow-x:auto;border-radius:var(--r8);border:1px solid var(--bd);margin-top:1rem}
+.dtbl{width:100%;border-collapse:collapse;font-size:.8rem;min-width:500px}
+.dtbl th{background:var(--ny);color:rgba(255,255,255,.9);padding:.6rem .9rem;text-align:left;font-weight:600;white-space:nowrap;font-size:.75rem}
+.dtbl td{padding:.55rem .9rem;border-top:1px solid var(--bd);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dtbl tr:nth-child(even) td{background:var(--of)}
+.nv{color:var(--slL);font-style:italic}
+/* COLUMN CHIPS */
+.cc-wrap{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.cc{display:inline-flex;align-items:center;gap:.4rem;padding:4px 10px;border-radius:20px;font-size:.78rem;font-weight:500;border:1px solid var(--bd);background:var(--of)}
+.ct-n{background:#DBEAFE;color:#1D4ED8;font-size:.7rem;padding:1px 6px;border-radius:10px;font-weight:600}
+.ct-c{background:#D1FAE5;color:#065F46;font-size:.7rem;padding:1px 6px;border-radius:10px;font-weight:600}
+/* TEST CARDS */
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.75rem}
+.tc{border:1.5px solid var(--bd);border-radius:var(--r12);padding:1.1rem 1.25rem;cursor:pointer;transition:all .15s;background:var(--wh);position:relative}
+.tc:hover{border-color:var(--bl);box-shadow:var(--shS)}
+.tc.sel{border-color:var(--bl);background:rgba(30,107,255,.04)}
+.tc.sel::after{content:'✓';position:absolute;top:.7rem;right:.8rem;color:var(--bl);font-weight:700;font-size:.9rem}
+.t-ico{font-size:1.5rem;margin-bottom:.5rem}
+.t-name{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--tx);margin-bottom:.25rem}
+.t-desc{font-size:.78rem;color:var(--sl);line-height:1.5}
+.t-bdg{display:inline-block;font-size:.68rem;font-weight:600;padding:2px 8px;border-radius:10px;margin-top:.5rem}
+.b-par{background:#DBEAFE;color:#1E40AF}.b-np{background:#FEF3C7;color:#92400E}.b-dsc{background:#F3E8FF;color:#6B21A8}.b-adv{background:#D1FAE5;color:#065F46}
+/* RECOMMENDATIONS */
+.recs{background:rgba(15,201,160,.06);border:1.5px solid rgba(15,201,160,.2);border-radius:var(--r12);padding:1rem 1.25rem;margin-bottom:1.25rem}
+.rec-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;color:var(--ny);margin-bottom:.6rem}
+.rec-list{display:flex;flex-direction:column;gap:.4rem}
+.rec-item{display:flex;align-items:center;gap:.5rem;font-size:.82rem;cursor:pointer;padding:.35rem .5rem;border-radius:6px;transition:background .15s}
+.rec-item:hover{background:rgba(30,107,255,.07)}
+.rec-badge{font-size:.7rem;font-weight:700;background:var(--tl);color:var(--ny);padding:2px 8px;border-radius:10px;white-space:nowrap}
+/* VARIABLE SELECTORS */
+.vs{margin-bottom:1.5rem}
+.vs-lbl{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;color:var(--tx);margin-bottom:.3rem}
+.vs-hint{font-size:.8rem;color:var(--sl);margin-bottom:.5rem}
+.vs-sel{width:100%;padding:.65rem .9rem;border:1.5px solid var(--bd);border-radius:var(--r8);font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--tx);background:#fff;cursor:pointer;transition:border-color .15s}
+.vs-sel:focus{outline:none;border-color:var(--bl)}
+.mc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.4rem}
+.mc label{display:flex;align-items:center;gap:.4rem;cursor:pointer;padding:4px 10px;border-radius:20px;border:1.5px solid var(--bd);font-size:.8rem;transition:all .15s;background:#fff;user-select:none}
+.mc label:hover{border-color:var(--bl)}
+.mc label:has(input:checked){border-color:var(--bl);background:rgba(30,107,255,.05);color:var(--bl);font-weight:600}
+.mr{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:.4rem}
+.mr label{display:flex;align-items:center;gap:.4rem;cursor:pointer;padding:6px 14px;border-radius:20px;border:1.5px solid var(--bd);font-size:.85rem;font-weight:500;transition:all .15s}
+.mr label:hover{border-color:var(--bl)}
+.mr label:has(input:checked){border-color:var(--bl);background:rgba(30,107,255,.05);color:var(--bl)}
+/* ASSUMPTION CARDS */
+.asum-grid{display:flex;flex-direction:column;gap:.5rem;margin-top:1rem}
+.asum{display:flex;gap:.75rem;align-items:flex-start;padding:.75rem 1rem;border-radius:var(--r8);border:1px solid var(--bd);background:var(--wh)}
+.asum.pass{border-color:rgba(22,163,74,.3);background:rgba(22,163,74,.04)}
+.asum.fail{border-color:rgba(220,38,38,.3);background:rgba(220,38,38,.04)}
+.asum-ico{font-size:1.1rem;flex-shrink:0;margin-top:2px}
+.asum-name{font-weight:600;font-size:.85rem;color:var(--tx)}
+.asum-note{font-size:.8rem;color:var(--txM);margin-top:2px;line-height:1.4}
+.asum-fix{display:inline-flex;align-items:center;gap:4px;margin-top:.4rem;font-size:.78rem;font-weight:600;color:var(--bl);background:rgba(30,107,255,.08);padding:3px 10px;border-radius:20px;cursor:pointer;border:1px solid rgba(30,107,255,.2)}
+.asum-fix:hover{background:rgba(30,107,255,.15)}
+/* RESULTS */
+.rh{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.5rem;gap:1rem;flex-wrap:wrap}
+.rt{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--tx)}
+.rm{font-size:.78rem;color:var(--sl);margin-top:3px}
+.rbtns{display:flex;gap:.5rem;flex-wrap:wrap}
+/* STAT CHIPS */
+.chips{display:flex;gap:.65rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.chip{background:var(--wh);border:1px solid var(--bd);border-radius:var(--r12);padding:.8rem 1rem;text-align:center;min-width:105px;box-shadow:var(--shS)}
+.cv{font-family:'Syne',sans-serif;font-size:1.45rem;font-weight:800;color:var(--tx)}
+.cv.sig{color:var(--ok)}.cv.ns{color:var(--sl)}.cv.red{color:var(--er)}
+.cl{font-size:.7rem;color:var(--sl);margin-top:2px;text-transform:uppercase;letter-spacing:.04em}
+/* SECTION BLOCKS */
+.rs{margin-bottom:2rem}
+.rs-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--tx);margin-bottom:.75rem;padding-bottom:.5rem;border-bottom:2px solid var(--bd);display:flex;align-items:center;gap:.5rem}
+/* APA */
+.apa{background:#F8F7FF;border:1.5px solid #C4B5FD;border-radius:var(--r8);padding:.9rem 1.1rem}
+.apa-l{font-size:.72rem;font-weight:700;color:#6D28D9;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.35rem}
+.apa-t{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:#1E1B4B;line-height:1.6;user-select:all}
+/* INTERPRETATION */
+.itb{background:rgba(15,201,160,.06);border:1.5px solid rgba(15,201,160,.25);border-radius:var(--r8);padding:1rem 1.25rem}
+.itb p{font-size:.9rem;color:var(--tx);line-height:1.7}
+/* RESULTS TABLE */
+.rt-w{overflow-x:auto;border-radius:var(--r8);border:1px solid var(--bd)}
+.rtbl{width:100%;border-collapse:collapse;font-size:.82rem}
+.rtbl th{background:var(--ny);color:rgba(255,255,255,.9);padding:.65rem .9rem;text-align:left;font-weight:600;font-size:.76rem;white-space:nowrap}
+.rtbl td{padding:.6rem .9rem;border-top:1px solid var(--bd)}
+.rtbl tr:nth-child(even) td{background:var(--of)}
+.sig-y{color:var(--ok);font-weight:700}.sig-n{color:var(--sl)}.sig-s{color:var(--er);font-weight:700}
+/* CHARTS */
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:1.25rem}
+.cc-card{background:var(--wh);border:1px solid var(--bd);border-radius:var(--r12);overflow:hidden;box-shadow:var(--shS)}
+.cc-title{font-family:'Syne',sans-serif;font-size:.85rem;font-weight:700;color:var(--tx);padding:.75rem 1rem;border-bottom:1px solid var(--bd);background:var(--of);display:flex;align-items:center;justify-content:space-between}
+.cc-img{width:100%;display:block}
+.dl-img{font-size:.72rem;color:var(--bl);cursor:pointer;padding:2px 8px;border:1px solid var(--bl);border-radius:6px}
+.dl-img:hover{background:rgba(30,107,255,.08)}
+/* AI STYLES */
+.ai-mode-btn{padding:6px 14px;border-radius:20px;border:1.5px solid var(--bd);background:#fff;font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:500;color:var(--sl);cursor:pointer;transition:all .15s}
+.ai-mode-btn:hover{border-color:var(--tl);color:var(--tl)}
+.ai-mode-btn.active{border-color:var(--tl);background:rgba(15,201,160,.1);color:var(--tl2);font-weight:600}
+.ai-box{background:linear-gradient(135deg,rgba(15,201,160,.06),rgba(30,107,255,.04));border:1.5px solid rgba(15,201,160,.3);border-radius:var(--r12);padding:1.1rem 1.4rem;margin-bottom:1.5rem}
+.ai-box-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem;flex-wrap:wrap;gap:.5rem}
+.ai-box-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;color:var(--ny);display:flex;align-items:center;gap:.4rem}
+.ai-badge{font-size:.68rem;font-weight:600;padding:2px 8px;border-radius:10px}
+.ai-badge-gemini{background:linear-gradient(135deg,#4285F4,#0F9D58);color:#fff}
+.ai-badge-template{background:#F1F5F9;color:var(--sl)}
+.ai-text{font-size:.92rem;color:var(--tx);line-height:1.75}
+.ai-mode-row{display:flex;gap:.4rem;margin-top:.75rem;flex-wrap:wrap}
+.ai-switch-btn{font-size:.72rem;padding:3px 10px;border-radius:20px;border:1px solid var(--bd);background:#fff;color:var(--sl);cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif}
+.ai-switch-btn:hover{border-color:var(--bl);color:var(--bl)}
+.ai-switch-btn.active{border-color:var(--tl);color:var(--tl2);font-weight:600}
+/* LARGE FILE MODAL */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(11,24,41,.7);z-index:500;align-items:center;justify-content:center;padding:1rem}
+.modal-bg.show{display:flex}
+.modal{background:var(--wh);border-radius:var(--r24);padding:2.5rem;max-width:520px;width:100%;text-align:center;box-shadow:var(--shL)}
+.modal h2{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--tx);margin-bottom:.75rem}
+.modal p{color:var(--sl);font-size:.95rem;line-height:1.65;margin-bottom:1.5rem}
+.modal-icon{font-size:3rem;margin-bottom:1rem}
+/* SHARE MODAL */
+#share-modal{display:none;position:fixed;inset:0;background:rgba(11,24,41,.7);z-index:600;align-items:center;justify-content:center;padding:1rem}
+#share-modal.show{display:flex}
+.share-modal-box{background:var(--wh);border-radius:var(--r24);padding:2rem;max-width:480px;width:100%;text-align:center;box-shadow:var(--shL);position:relative}
+.share-modal-box .close-btn{position:absolute;top:1rem;right:1.25rem;background:none;border:none;font-size:1.25rem;color:var(--sl);cursor:pointer;font-family:'DM Sans',sans-serif}
+.share-modal-box .close-btn:hover{color:var(--tx)}
+.share-url-box{display:flex;gap:.5rem;align-items:center;background:var(--of);border:1px solid var(--bd);border-radius:10px;padding:.6rem .8rem;margin:1rem 0}
+.share-url-box input{flex:1;border:none;background:none;font-size:.82rem;color:var(--tx);font-family:'JetBrains Mono',monospace;outline:none}
+.share-url-box .copy-btn{background:var(--bl);color:#fff;border:none;padding:.4rem .9rem;border-radius:6px;font-size:.78rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .15s}
+.share-url-box .copy-btn:hover{background:#1452CC}
+.spinner{width:32px;height:32px;border:3px solid var(--bd);border-top-color:var(--bl);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* PASSWORD VISIBILITY TOGGLE */
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:2.4rem!important}
+.pw-toggle{position:absolute;right:.6rem;top:50%;transform:translateY(-50%);background:none;border:none;padding:2px;cursor:pointer;color:var(--sl);display:flex;align-items:center;transition:color .15s}
+.pw-toggle:hover{color:var(--bl)}
+.pw-toggle svg{width:18px;height:18px;display:block}
+/* REFERRAL MODAL STYLES */
+#referral-modal{display:none;position:fixed;inset:0;background:rgba(11,24,41,.8);z-index:800;align-items:center;justify-content:center;padding:1rem}
+#referral-modal.show{display:flex}
+.referral-modal-box{background:var(--wh);border-radius:var(--r24);padding:2.5rem;max-width:520px;width:100%;box-shadow:var(--shL);position:relative;max-height:90vh;overflow-y:auto}
+.referral-modal-box .close-btn{position:absolute;top:1rem;right:1.25rem;background:none;border:none;font-size:1.25rem;color:var(--sl);cursor:pointer;font-family:'DM Sans',sans-serif}
+.referral-modal-box .close-btn:hover{color:var(--tx)}
+/* CTA SECTION */
+.cta-s{background:linear-gradient(135deg,var(--ny) 0%,var(--ny2) 100%);padding:3.5rem 2rem;text-align:center}
+.cta-s h2{font-family:'Syne',sans-serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:800;color:#fff;margin-bottom:.75rem}
+.cta-s p{color:rgba(255,255,255,.6);max-width:480px;margin:0 auto 2rem;font-size:.95rem}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-tl2{display:inline-flex;align-items:center;gap:8px;background:var(--tl);color:var(--ny);font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;padding:.85rem 2rem;border-radius:10px;border:none;cursor:pointer;transition:all .15s;text-decoration:none}
+.btn-tl2:hover{background:#0DB890;transform:translateY(-1px);text-decoration:none}
+.btn-gh{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);color:#fff;font-family:'Syne',sans-serif;font-weight:600;font-size:.95rem;padding:.85rem 2rem;border-radius:10px;border:1px solid rgba(255,255,255,.2);text-decoration:none;transition:all .15s}
+.btn-gh:hover{background:rgba(255,255,255,.16);text-decoration:none}
+footer{background:var(--ny);color:rgba(255,255,255,.5);text-align:center;padding:1.75rem;font-size:.82rem;border-top:1px solid rgba(255,255,255,.06)}
+footer a{color:var(--tl)}footer strong{color:rgba(255,255,255,.75)}
+@media(max-width:640px){.panel{padding:1.25rem}.tg{grid-template-columns:1fr 1fr}.sb{gap:0}.ss{width:16px}.nav-links{display:none}.chips{gap:.4rem}.chip{min-width:85px}}
+</style>
+</head>
+<body>
 
-html
+<!-- LARGE FILE MODAL -->
+<div class="modal-bg" id="large-modal">
+  <div class="modal">
+    <div class="modal-icon">📦</div>
+    <h2>Large Dataset Detected</h2>
+    <p>Your file exceeds <strong>10 MB</strong>. For datasets of this size, automated processing on free infrastructure can be unreliable.<br><br>Our expert team at <strong>Eduxellence Analytics</strong> handles large-scale statistical projects with full R, Python, SPSS, and EViews pipelines — and delivers a complete, publication-ready report.</p>
+    <div style="display:flex;flex-direction:column;gap:.75rem">
+      <a href="https://eduxellence.org/#contact" target="_blank" class="btn btn-tl2" style="width:100%;justify-content:center">📞 Book a Free Expert Consultation</a>
+      <button class="btn btn-s" onclick="document.getElementById('large-modal').classList.remove('show')">← Try a smaller file instead</button>
+    </div>
+    <p style="font-size:.75rem;margin-top:1rem;color:var(--sl)">Consultations include: full pipeline setup, statistical modelling, APA report writing, and thesis support.</p>
+  </div>
+</div>
+
+<nav class="nav">
+  <a class="nav-logo" href="https://eduxellence.org">Eduxellence<span>.</span></a>
+  <div class="nav-links">
+    <a href="https://eduxellence.org">Home</a>
+    <a href="https://clean.eduxellence.org">Data Cleaner</a>
+    <a href="https://eduxellence.org/services">Services</a>
+    <button class="nav-refer" onclick="openReferralModal()">🎁 Refer</button>
+    <a href="/pricing" style="color:rgba(255,255,255,.65);font-size:.85rem;font-weight:500;transition:color .15s">💰 Pricing</a>
+    <a href="https://eduxellence.org/#contact" class="nav-cta">Book Audit</a>
+  </div>
   <div class="nav-user" id="navUser">
     <span id="balance-pill" class="balance-pill" style="display:none" onclick="window.location.href='/pricing'"></span>
     <span class="nav-user-email" id="navUserEmail"></span>
     <button class="nav-login-btn" id="navLoginBtn" onclick="openLoginModal()">🔑 Sign In</button>
     <button class="nav-logout-btn" id="navLogoutBtn" onclick="logoutUser()" style="display:none;">Sign Out</button>
   </div>
-Add one line just before the closing </div>, so it becomes:
+</nav>
 
-html
-  <div class="nav-user" id="navUser">
-    <span id="balance-pill" class="balance-pill" style="display:none" onclick="window.location.href='/pricing'"></span>
-    <span class="nav-user-email" id="navUserEmail"></span>
-    <select id="lang-switcher" onchange="setSiteLanguage(this.value)" style="background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:4px 10px;font-size:.72rem;cursor:pointer;font-family:'DM Sans',sans-serif">
-      <option value="en" style="color:#000">English</option>
-      <option value="fr" style="color:#000">Français</option>
-      <option value="es" style="color:#000">Español</option>
-    </select>
-    <button class="nav-login-btn" id="navLoginBtn" onclick="openLoginModal()">🔑 Sign In</button>
-    <button class="nav-logout-btn" id="navLogoutBtn" onclick="logoutUser()" style="display:none;">Sign Out</button>
+<section class="hero">
+  <div class="h-badge">✦ Free Statistical Tool</div>
+  <h1>Professional Stats Analysis<br><span>In Your Browser.</span></h1>
+  <p class="hero-sub">Upload data · Auto assumption checking · Publication-ready charts · APA-formatted tables · Plain-English interpretation. Free.</p>
+  <div class="tp">
+    <span>📊 Descriptive</span><span>🔲 Chi-Square</span><span>⚖️ T-Test</span>
+    <span>📈 ANOVA</span><span>🔗 Correlation</span><span>📉 Regression</span>
+    <span>🥊 Mann-Whitney</span><span>🏆 Kruskal-Wallis</span>
+    <span>📋 Logistic</span><span>📊 PCA</span><span>🔬 Factor</span><span>📈 ARIMA</span>
   </div>
-The <select> is inline-styled to match the nav's dark theme, so we don't need to touch the CSS block. It sits in .nav-user, which is not hidden on mobile (unlike .nav-links), so the switcher survives phones.
+</section>
 
-Insertion 2: translations + helpers
-Find the main <script> tag in stats.html. It's the one right after:
+<div class="main">
+<div class="wizard">
 
-html
+<!-- STEP BAR -->
+<div class="sb">
+  <div class="si"><div class="sc active" id="sc1">1</div><span class="sl-label active" id="sl1">Upload</span></div>
+  <div class="ss" id="sep1"></div>
+  <div class="si"><div class="sc" id="sc2">2</div><span class="sl-label" id="sl2">Choose Test</span></div>
+  <div class="ss" id="sep2"></div>
+  <div class="si"><div class="sc" id="sc3">3</div><span class="sl-label" id="sl3">Variables</span></div>
+  <div class="ss" id="sep3"></div>
+  <div class="si"><div class="sc" id="sc4">4</div><span class="sl-label" id="sl4">Assumptions</span></div>
+  <div class="ss" id="sep4"></div>
+  <div class="si"><div class="sc" id="sc5">5</div><span class="sl-label" id="sl5">Results</span></div>
+</div>
+
+<!-- S1: UPLOAD -->
+<div id="p1" class="panel active">
+  <h2 style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.35rem;margin-bottom:.35rem">Upload Your Dataset</h2>
+  <p style="color:var(--sl);font-size:.9rem;margin-bottom:1.5rem">CSV or Excel. Column types detected automatically. Max 10 MB on free tier.</p>
+  <div class="dz" id="dz" onclick="document.getElementById('fi').click()">
+    <div class="dz-ico">📊</div>
+    <div class="dz-t">Drop your file here</div>
+    <div class="dz-s">or click to browse — CSV, XLSX, XLS</div>
+    <div class="dz-tags"><span>CSV</span><span>XLSX</span><span>XLS</span><span>Max 10 MB</span></div>
+    <button class="btn btn-p" style="width:auto;margin-top:1rem;padding:.7rem 1.5rem;font-size:.875rem" onclick="event.stopPropagation();document.getElementById('fi').click()">📂 Browse Files</button>
+  </div>
+  <input type="file" id="fi" accept=".csv,.xlsx,.xls">
+  <div style="text-align:center;margin-top:.75rem">
+    <a href="#" onclick="loadSample();return false" style="font-size:.82rem;color:var(--bl)">📥 Load sample dataset (student survey, 120 rows)</a>
+  </div>
+  <div class="alert alert-e" id="ue"><span class="alert-ico">⚠</span><div class="al-body"><p id="ue-t"></p></div></div>
+  <div id="finfo" style="display:none;margin-top:1.25rem">
+    <div style="display:flex;align-items:center;gap:.75rem;background:rgba(22,163,74,.06);border:1.5px solid rgba(22,163,74,.25);border-radius:var(--r8);padding:.9rem 1.1rem;margin-bottom:1rem">
+      <span style="font-size:1.5rem">📄</span>
+      <div style="flex:1"><div style="font-weight:600;font-size:.9rem" id="fn"></div><div style="font-size:.78rem;color:var(--sl)" id="fm"></div></div>
+      <button onclick="resetUp()" style="background:none;border:none;cursor:pointer;color:var(--sl);font-size:1.1rem">✕</button>
+    </div>
+    <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;margin-bottom:.5rem">Detected Columns</div>
+    <div class="cc-wrap" id="cchips"></div>
+    <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;margin:.75rem 0 .5rem">Data Preview</div>
+    <div class="pscroll"><table class="dtbl" id="ptbl"></table></div>
+  </div>
+  <div class="pw" id="upw"><div class="pl"><span id="up-lbl">Uploading…</span><span id="up-pct">0%</span></div><div class="pt"><div class="pf" id="up-fill"></div></div></div>
+  <div class="btn-row" style="margin-top:1.5rem">
+    <button class="btn btn-p" id="btn2" onclick="gs(2)" disabled>Continue → Choose Test</button>
+  </div>
+</div>
+
+<!-- S2: TEST SELECTOR -->
+<div id="p2" class="panel">
+  <h2 style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.35rem;margin-bottom:.35rem">Choose Your Statistical Test</h2>
+  <p style="color:var(--sl);font-size:.9rem;margin-bottom:1.25rem">Not sure? <a href="#" onclick="guide();return false">See the decision guide →</a></p>
+  <div class="recs" id="recs-box" style="display:none">
+    <div class="rec-title">✦ Recommended for your data:</div>
+    <div class="rec-list" id="rec-list"></div>
+  </div>
+  <div class="tg" id="tg"></div>
+  <div class="btn-row"><button class="btn btn-s" onclick="gs(1)">← Back</button><button class="btn btn-p" id="btn3" onclick="gs(3)" disabled style="flex:1">Continue → Select Variables</button></div>
+</div>
+
+<!-- S3: VARIABLES -->
+<div id="p3" class="panel">
+  <h2 style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.35rem;margin-bottom:.35rem">Select Variables</h2>
+  <p style="color:var(--sl);font-size:.9rem;margin-bottom:1.5rem" id="ctx-hint"></p>
+  <div id="vb"></div>
+  <div class="alert alert-e" id="ve"><span class="alert-ico">⚠</span><div class="al-body"><p id="ve-t"></p></div></div>
+
+  <!-- AI INTERPRETATION MODE -->
+  <div style="margin-top:1.25rem;padding:1rem 1.25rem;background:linear-gradient(135deg,rgba(15,201,160,.07),rgba(30,107,255,.05));border:1.5px solid rgba(15,201,160,.25);border-radius:var(--r12)">
+    <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;color:var(--ny);margin-bottom:.5rem">✦ AI Interpretation Mode</div>
+    <div style="font-size:.78rem;color:var(--sl);margin-bottom:.75rem">Choose how results are explained after the analysis runs.</div>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+      <button class="ai-mode-btn active" onclick="setAIMode('simple',this)">🎓 Simple</button>
+      <button class="ai-mode-btn"        onclick="setAIMode('academic',this)">📄 Academic</button>
+      <button class="ai-mode-btn"        onclick="setAIMode('executive',this)">💼 Executive</button>
+    </div>
+  </div>
+
+  <div class="btn-row"><button class="btn btn-s" onclick="gs(2)">← Back</button><button class="btn btn-p" id="btn4" onclick="gs(4)" style="flex:1">Check Assumptions →</button></div>
+</div>
+
+<!-- S4: ASSUMPTIONS -->
+<div id="p4" class="panel">
+  <h2 style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.35rem;margin-bottom:.35rem">Assumption Checking</h2>
+  <p style="color:var(--sl);font-size:.9rem;margin-bottom:1.5rem">Your data is checked automatically against the requirements for this test.</p>
+  <div class="pw" id="apw"><div class="pl"><span>Checking assumptions…</span><span id="ap-pct">0%</span></div><div class="pt"><div class="pf" id="ap-fill"></div></div></div>
+  <div id="asum-results"></div>
+  <div class="alert alert-w" id="aw" style="margin-top:1rem"><span class="alert-ico">⚠</span><div class="al-body"><p id="aw-t"></p></div></div>
+  <div id="cost-preview" style="display:none;margin-top:1rem;padding:.85rem 1.1rem;border-radius:var(--r8);background:rgba(30,107,255,.05);border:1.5px solid rgba(30,107,255,.18)"></div>
+  <div class="pw" id="anpw"><div class="pl"><span id="an-lbl">Running analysis…</span><span id="an-pct">0%</span></div><div class="pt"><div class="pf" id="an-fill"></div></div><div style="font-size:.78rem;color:var(--sl);margin-top:.4rem;font-style:italic" id="an-sub"></div></div>
+  <div class="btn-row" id="run-row">
+    <button class="btn btn-s" onclick="gs(3)">← Back</button>
+    <button class="btn btn-p" id="btn-run" onclick="runAnalysis()" style="flex:1">⚡ Run Analysis</button>
+  </div>
+</div>
+
+<!-- S5: RESULTS -->
+<div id="p5" class="panel">
+  <div class="rh">
+    <div><div class="rt" id="res-title">Results</div><div class="rm" id="res-meta"></div></div>
+    <div class="rbtns">
+      <button class="btn btn-s btn-sm" onclick="gs(2)">← New Test</button>
+      <button class="btn btn-s btn-sm" onclick="gs(3)">Change Variables</button>
+      <div style="display:flex;gap:.4rem;flex-wrap:wrap">
+        <button class="btn btn-ok btn-sm" id="btn-xl"   onclick="exportFmt('xlsx')" title="Download Excel (.xlsx)">⬇ Excel</button>
+        <button class="btn btn-ok btn-sm" id="btn-docx" onclick="exportFmt('docx')" title="Download APA Word (.docx)" style="background:linear-gradient(135deg,#1E6BFF,#1452CC)">⬇ Word</button>
+        <button class="btn btn-ok btn-sm" id="btn-pdf"  onclick="exportFmt('pdf')"  title="Download PDF" style="background:linear-gradient(135deg,#DC2626,#991B1B)">⬇ PDF</button>
+        <button class="btn btn-share btn-sm" id="btn-share" onclick="openShareModal()" title="Create a shareable link">🔗 Share</button>
+        <button class="btn btn-ok btn-sm" id="btn-code" onclick="downloadCode()" title="Download Python code to reproduce this analysis" style="background:linear-gradient(135deg,#8B5CF6,#6D28D9)">🐍 Code</button>
+      </div>
+    </div>
+  </div>
+  <div id="res-body"></div>
+  <div style="text-align:center;margin-top:2rem;padding:1.5rem;background:rgba(15,201,160,.06);border:1.5px solid rgba(15,201,160,.2);border-radius:var(--r12)">
+    <p style="font-size:.875rem;color:var(--txM);margin-bottom:.75rem">🎓 Need help interpreting results for your thesis, journal paper, or board report?</p>
+    <a href="https://eduxellence.org/#contact" target="_blank" class="btn-tl2" style="display:inline-flex">Book a Free 15-Min Consultation →</a>
+  </div>
+</div>
+
+</div><!-- /wizard -->
+</div><!-- /main -->
+
+<section class="cta-s">
+  <h2>More than a tool — a research partner</h2>
+  <p>For large datasets, advanced modelling, custom pipelines, or full thesis statistical support, our expert team at Eduxellence is ready.</p>
+  <div class="cta-btns">
+    <a href="https://eduxellence.org/#contact" class="btn-tl2">Book Free Audit →</a>
+    <a href="https://github.com/eduxellence" target="_blank" class="btn-gh">⭐ Star on GitHub</a>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Eduxellence Statistical Analysis Platform</strong> — free tool by <a href="https://eduxellence.org">Eduxellence Analytics</a></p>
+  <p style="margin-top:.35rem"><a href="https://eduxellence.org">Home</a> · <a href="https://clean.eduxellence.org">Data Cleaner</a> · <a href="https://eduxellence.org/services">Services</a> · <a href="https://github.com/eduxellence">GitHub</a></p>
+  <p style="margin-top:.35rem;font-size:.75rem">🔒 Files are processed privately and deleted immediately · No data stored · No login required</p>
+</footer>
+
+<!-- SHARE MODAL -->
+<div id="share-modal">
+  <div class="share-modal-box">
+    <button class="close-btn" onclick="closeShareModal()">✕</button>
+    <div id="share-modal-body">
+      <!-- injected -->
+    </div>
+  </div>
+</div>
+
+<!-- REFERRAL MODAL -->
+<div id="referral-modal">
+  <div class="referral-modal-box">
+    <button class="close-btn" onclick="closeReferralModal()">✕</button>
+    <div id="referral-modal-body">
+      <!-- injected -->
+    </div>
+  </div>
+</div>
+
+<!-- SET NEW PASSWORD MODAL (shown only after clicking a password-reset email link) -->
+<div id="reset-password-modal" style="display:none;position:fixed;inset:0;background:rgba(11,24,41,.85);z-index:750;align-items:center;justify-content:center;padding:1rem">
+  <div style="background:var(--wh);border-radius:var(--r24);padding:2.5rem;max-width:420px;width:100%;box-shadow:var(--shL);position:relative">
+    <div style="text-align:center;margin-bottom:1.5rem">
+      <div style="font-size:2.5rem;margin-bottom:.5rem">🔒</div>
+      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;color:var(--tx)">Set a New Password</div>
+      <p style="color:var(--sl);font-size:.88rem;margin-top:.25rem">You clicked a password reset link. Choose a new password below.</p>
+    </div>
+
+    <div id="reset-error" style="color:var(--er);font-size:.82rem;padding:.6rem;background:rgba(220,38,38,.06);border-radius:8px;display:none;margin-bottom:.75rem"></div>
+    <div id="reset-success" style="color:var(--ok);font-size:.82rem;padding:.6rem;background:rgba(22,163,74,.06);border-radius:8px;display:none;margin-bottom:.75rem"></div>
+
+    <div style="text-align:left;margin-bottom:.5rem">
+      <label style="font-size:.8rem;font-weight:600;color:var(--tx);display:block;margin-bottom:.25rem">New Password</label>
+      <div class="pw-wrap" style="margin-bottom:.75rem">
+        <input id="reset-password-input" type="password" placeholder="Min 6 characters" style="width:100%;padding:.65rem .8rem;border:1.5px solid var(--bd);border-radius:8px;font-size:.9rem;font-family:'DM Sans',sans-serif;">
+        <button type="button" class="pw-toggle" onclick="togglePwVisibility('reset-password-input', this)" aria-label="Show password" title="Show password">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+
+      <label style="font-size:.8rem;font-weight:600;color:var(--tx);display:block;margin-bottom:.25rem">Confirm New Password</label>
+      <div class="pw-wrap" style="margin-bottom:.5rem">
+        <input id="reset-password-confirm" type="password" placeholder="Re-enter password" style="width:100%;padding:.65rem .8rem;border:1.5px solid var(--bd);border-radius:8px;font-size:.9rem;font-family:'DM Sans',sans-serif;">
+        <button type="button" class="pw-toggle" onclick="togglePwVisibility('reset-password-confirm', this)" aria-label="Show password" title="Show password">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <button class="btn btn-p" id="resetPasswordBtn" onclick="handleSetNewPassword()" style="width:100%">Set New Password</button>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div id="login-modal" style="display:none;position:fixed;inset:0;background:rgba(11,24,41,.8);z-index:700;align-items:center;justify-content:center;padding:1rem">
+  <div style="background:var(--wh);border-radius:var(--r24);padding:2.5rem;max-width:420px;width:100%;box-shadow:var(--shL);position:relative">
+    <button onclick="closeLoginModal()" style="position:absolute;top:1rem;right:1.25rem;background:none;border:none;font-size:1.25rem;color:var(--sl);cursor:pointer;font-family:'DM Sans',sans-serif">✕</button>
+    <div style="text-align:center;margin-bottom:1.5rem">
+      <div style="font-size:2.5rem;margin-bottom:.5rem">🔑</div>
+      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;color:var(--tx)">Sign In</div>
+      <p style="color:var(--sl);font-size:.88rem;margin-top:.25rem">Enter your credentials to access all features</p>
+    </div>
+    
+    <div id="login-error" style="color:var(--er);font-size:.82rem;padding:.6rem;background:rgba(220,38,38,.06);border-radius:8px;display:none;margin-bottom:.75rem"></div>
+    <div id="login-success" style="color:var(--ok);font-size:.82rem;padding:.6rem;background:rgba(22,163,74,.06);border-radius:8px;display:none;margin-bottom:.75rem"></div>
+    
+    <div style="text-align:left;margin-bottom:.5rem">
+      <label style="font-size:.8rem;font-weight:600;color:var(--tx);display:block;margin-bottom:.25rem">Email</label>
+      <input id="login-email" type="email" placeholder="you@example.com" style="width:100%;padding:.65rem .8rem;border:1.5px solid var(--bd);border-radius:8px;font-size:.9rem;font-family:'DM Sans',sans-serif;margin-bottom:.75rem;">
+      
+      <label style="font-size:.8rem;font-weight:600;color:var(--tx);display:block;margin-bottom:.25rem">Password</label>
+      <div class="pw-wrap">
+        <input id="login-password" type="password" placeholder="Your password (min 6 characters)" style="width:100%;padding:.65rem .8rem;border:1.5px solid var(--bd);border-radius:8px;font-size:.9rem;font-family:'DM Sans',sans-serif;margin-bottom:.5rem;">
+        <button type="button" class="pw-toggle" id="login-password-toggle" onclick="togglePwVisibility('login-password', this)" aria-label="Show password" title="Show password">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <div style="text-align:right;margin-bottom:.75rem">
+        <a href="#" onclick="handleForgotPassword();return false;" style="font-size:.78rem;color:var(--bl);font-weight:500;">Forgot password?</a>
+      </div>
+    </div>
+    
+    <button class="btn btn-p" id="loginSubmitBtn" onclick="handleLoginSubmit()" style="width:100%;margin-bottom:.5rem">Sign In / Create Account</button>
+    
+    <div style="display:flex;justify-content:space-between;font-size:.75rem;color:var(--sl)">
+      <span>No account? Will be created automatically.</span>
+      <span style="color:var(--bl);cursor:pointer" onclick="showDevMode()">Dev Mode</span>
+    </div>
+  </div>
+</div>
+
 <!-- ===== SUPABASE JS SDK ===== -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 /* ═══════════ THESIS PACKAGE DETECTION ═══════════ */
-Insert this block immediately after <script> and before /* ═══════════ THESIS PACKAGE DETECTION ═══════════ */:
-
-javascript
-/* ═══════════ i18n: TRANSLATIONS ═══════════ */
-// French (fr) and Spanish (es) are machine-drafted. Review before
-// launching to international users.
-const translations = {
-  en: {
-    page_title: "Statistical Analysis Tool — Eduxellence Analytics"
-  },
-  fr: {
-    page_title: "Outil d'Analyse Statistique — Eduxellence Analytics"
-  },
-  es: {
-    page_title: "Herramienta de Análisis Estadístico — Eduxellence Analytics"
+// Check if URL has ?package=thesis parameter
+(function() {
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get('package') === 'thesis') {
+    // Show user-friendly modal
+    showThesisPrompt();
   }
-};
+})();
 
-let activeLang = 'en';
-
-function t(key) {
-  return translations[activeLang]?.[key] || translations.en[key] || key;
+function showThesisPrompt() {
+  // Create a modal asking if they want to use the Thesis Package
+  const modal = document.createElement('div');
+  modal.style.cssText = `
+    position: fixed; inset: 0; background: rgba(11,24,41,.85); z-index: 1000;
+    display: flex; align-items: center; justify-content: center; padding: 1rem;
+  `;
+  modal.innerHTML = `
+    <div style="background: #fff; border-radius: 24px; padding: 2.5rem; max-width: 480px; width: 100%; text-align: center; box-shadow: 0 12px 40px rgba(0,0,0,.14); position: relative;">
+      <button onclick="this.closest('div[style]').remove()" style="position:absolute;top:1rem;right:1.25rem;background:none;border:none;font-size:1.25rem;color:#64748B;cursor:pointer;font-family:'DM Sans',sans-serif;">✕</button>
+      <div style="font-size: 3rem; margin-bottom: 1rem;">🎓</div>
+      <h2 style="font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800; color: #0F172A; margin-bottom: .5rem;">Thesis Package Detected</h2>
+      <p style="color: #64748B; font-size: .95rem; line-height: 1.6; margin-bottom: 1.5rem;">
+        You're being redirected to the complete <strong>Thesis Package</strong> workflow — run all your analyses in one go.
+      </p>
+      <div style="display: flex; gap: .75rem; flex-wrap: wrap; justify-content: center;">
+        <a href="/thesis" style="background: #0FC9A0; color: #0B1829; font-family: 'Syne', sans-serif; font-weight: 700; padding: .7rem 2rem; border-radius: 10px; text-decoration: none; transition: all .15s;" onmouseover="this.style.opacity='.88'" onmouseout="this.style.opacity='1'">Continue to Thesis Package →</a>
+      </div>
+      <p style="font-size:.75rem;color:#94A3B8;margin-top:1.25rem;">🎯 The Thesis Package runs all 12 tests on your dataset in one batch.</p>
+    </div>
+  `;
+  document.body.appendChild(modal);
 }
 
-function applyTranslations(lang) {
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    const text = translations[lang]?.[key];
-    if (text) el.textContent = text;
+/* ═══════════ STATE ═══════════ */
+const S={metaPath:null,filename:null,cols:[],test:null,params:null,results:null,assumptions:[],aiMode:'simple',fileData:null,creditBalance:null,creditCosts:null};
+
+// ===== API BASE URL - UPDATED TO HUGGING FACE =====
+const API_BASE = 'https://Eduxellence-eduxellence-api.hf.space';
+
+// ===== SUPABASE CONFIGURATION (ANON KEY - SAFE FOR FRONTEND) =====
+const SUPABASE_URL = 'https://uvmmottlccuxvfmwckuf.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV2bW1vdHRsY2N1eHZmbXdja3VmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3ODQxMzIsImV4cCI6MjA5NzM2MDEzMn0.e4789311KYwC-YXOuPheW9AXIIYRzT-te6YfNnnNdnk';
+
+// Initialize Supabase client
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+// Mirrors ADMIN_ONLY_EMAILS in app.py — keep these in sync.
+const ADMIN_ONLY_EMAILS = ['j.sylvester@eduxellence.org'];
+function isAdminOnly(email) {
+  return !!email && ADMIN_ONLY_EMAILS.includes(email.toLowerCase());
+}
+
+// ===== Helper: Convert file to base64 =====
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = () => resolve(reader.result.split(',')[1]);
+    reader.onerror = error => reject(error);
   });
-  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-    const key = el.getAttribute('data-i18n-placeholder');
-    const text = translations[lang]?.[key];
-    if (text) el.placeholder = text;
+}
+
+// ===== Helper: Get auth token =====
+// FIX (root cause of "signed in but says sign in"): this used to read a
+// static localStorage copy written ONCE at login time. Supabase's JS SDK
+// auto-refreshes the session internally by default (autoRefreshToken:true)
+// and stores the refreshed token in its OWN internal storage key — but
+// that refresh was never synced back into 'edux_auth_token'. So after the
+// token's ~1hr lifetime, the nav bar kept showing "signed in" (it just
+// reads a separate localStorage flag) while every actual API call sent a
+// stale, now-invalid token and got 401'd. Fix: always pull the CURRENT
+// session directly from the SDK, which returns an auto-refreshed token
+// transparently. This is now async — every caller must await it.
+async function getAuthToken() {
+  try {
+    const { data, error } = await supabaseClient.auth.getSession();
+    if (error || !data?.session) return null;
+    return data.session.access_token;
+  } catch (e) {
+    console.error('getAuthToken error:', e);
+    return null;
+  }
+}
+
+// ===== Helper: Get user email =====
+function getUserEmail() {
+  try {
+    const userStr = localStorage.getItem('edux_user');
+    if (userStr) {
+      const user = JSON.parse(userStr);
+      return user.email || null;
+    }
+  } catch(e) {
+    console.error('Error parsing user data:', e);
+  }
+  return null;
+}
+
+/* ═══════════ PHASE 9: CREDIT BALANCE PILL ═══════════ */
+async function loadBalance(){
+  const token = await getAuthToken();
+  const pill = document.getElementById('balance-pill');
+  if(!token){ pill.style.display='none'; return; }
+
+  try{
+    const r = await fetch(`${API_BASE}/api/credits/balance`, {headers:{'Authorization':'Bearer '+token}});
+    const d = await r.json();
+    if(!r.ok){ pill.style.display='none'; return; }
+    S.creditBalance = d.balance;
+    pill.style.display = 'inline-flex';
+    pill.classList.toggle('low', d.balance <= 2);
+    pill.textContent = `💎 ${d.balance} credit${d.balance===1?'':'s'}`;
+  }catch(e){ pill.style.display='none'; }
+}
+
+async function loadCreditCosts(){
+  try{
+    const r = await fetch(`${API_BASE}/api/pricing`);
+    const d = await r.json();
+    S.creditCosts = {};
+    (d.tests||[]).forEach(t => S.creditCosts[t.key] = t.credits);
+  }catch(e){ /* non-fatal — cost preview just won't show */ }
+}
+
+loadBalance();
+loadCreditCosts();
+
+// Also handle admin auto-redirect if already signed in
+supabaseClient.auth.getSession().then(({ data }) => {
+  const email = data?.session?.user?.email || '';
+  if (isAdminOnly(email)) window.location.href = '/admin';
+});
+
+/* ═══════════ TEST DEFS — UPDATED WITH 4 NEW TESTS ═══════════ */
+const TESTS=[
+  {id:"descriptive",ico:"📊",name:"Descriptive Statistics",bdg:"dsc",bl:"Descriptive",
+   desc:"Mean, median, SD, skewness, kurtosis. Histograms, boxplots, Q-Q plots, pie charts.",
+   hint:"Select any columns — numeric or categorical."},
+  {id:"chi_square",ico:"🔲",name:"Chi-Square Test",bdg:"par",bl:"Parametric",
+   desc:"Test independence between two categorical variables. Cramér's V, residuals heatmap.",
+   hint:"Need: 2 categorical columns (e.g. Gender × Satisfied)."},
+  {id:"t_test",ico:"⚖️",name:"Independent T-Test",bdg:"par",bl:"Parametric",
+   desc:"Compare means between 2 groups. Cohen's d, 95% CI, violin + box plots.",
+   hint:"Need: 1 numeric column + 1 column with exactly 2 groups."},
+  {id:"anova",ico:"📈",name:"One-Way ANOVA",bdg:"par",bl:"Parametric",
+   desc:"Compare means across 3+ groups. η², Bonferroni post-hoc tests.",
+   hint:"Need: 1 numeric column + 1 column with 3+ groups."},
+  {id:"correlation",ico:"🔗",name:"Correlation Analysis",bdg:"par",bl:"Parametric",
+   desc:"Pearson or Spearman. Heatmap, scatter matrix, bubble chart.",
+   hint:"Need: 2+ numeric columns."},
+  {id:"regression",ico:"📉",name:"Linear Regression",bdg:"par",bl:"Parametric",
+   desc:"Simple or multiple. R², coefficients, CI bands, residuals, Q-Q plot.",
+   hint:"Need: 1 dependent numeric column + 1+ predictor columns."},
+  {id:"mann_whitney",ico:"🥊",name:"Mann-Whitney U",bdg:"np",bl:"Non-Parametric",
+   desc:"Non-parametric alternative to T-Test. Use when normality is violated.",
+   hint:"Need: 1 numeric + 1 grouping column (2 groups)."},
+  {id:"kruskal_wallis",ico:"🏆",name:"Kruskal-Wallis",bdg:"np",bl:"Non-Parametric",
+   desc:"Non-parametric ANOVA. Use for skewed data or ordinal outcomes.",
+   hint:"Need: 1 numeric + 1 grouping column (3+ groups)."},
+  {id:"logistic_regression",ico:"📋",name:"Logistic Regression",bdg:"adv",bl:"Advanced",
+   desc:"Predict binary outcomes. Odds ratios, confusion matrix, ROC AUC, VIF.",
+   hint:"Need: 1 binary categorical dependent + 1+ numeric predictors."},
+  {id:"pca",ico:"📊",name:"Principal Component Analysis",bdg:"adv",bl:"Dimension Reduction",
+   desc:"Reduce dimensionality. Eigenvalues, variance explained, scree plot, loadings.",
+   hint:"Need: 2+ numeric columns."},
+  {id:"factor_analysis",ico:"🔬",name:"Factor Analysis",bdg:"adv",bl:"Dimension Reduction",
+   desc:"ML extraction, KMO, Varimax rotation, factor loadings, communalities.",
+   hint:"Need: 3+ numeric columns."},
+  {id:"arima",ico:"📈",name:"ARIMA Forecast",bdg:"adv",bl:"Time Series",
+   desc:"Auto-regressive forecasting. ADF stationarity test, AIC order selection, forecast plot.",
+   hint:"Need: 1 date/time column + 1 numeric column to forecast."},
+];
+const BDG={par:"b-par",np:"b-np",dsc:"b-dsc",adv:"b-adv"};
+
+/* ═══════════ STEP NAV ═══════════ */
+function gs(n){
+  [1,2,3,4,5].forEach(i=>{
+    document.getElementById(`p${i}`).classList.toggle("active",i===n);
+    const c=document.getElementById(`sc${i}`),l=document.getElementById(`sl${i}`);
+    c.classList.remove("active","done"); l.classList.remove("active","done");
+    if(i<n){c.classList.add("done");l.classList.add("done");}
+    if(i===n){c.classList.add("active");l.classList.add("active");}
+    const sep=document.getElementById(`sep${i}`); if(sep) sep.classList.toggle("done",i<n);
   });
-  if (translations[lang]?.page_title) document.title = translations[lang].page_title;
+  if(n===2) renderTests();
+  if(n===3) renderVars();
+  if(n===4){ checkAssumptions(); renderCostPreview(); }
 }
 
-function setSiteLanguage(lang) {
-  if (!translations[lang]) lang = 'en';
-  activeLang = lang;
-  localStorage.setItem('edux_lang', lang);
-  document.documentElement.lang = lang;
-  applyTranslations(lang);
-  const switcher = document.getElementById('lang-switcher');
-  if (switcher) switcher.value = lang;
+async function renderCostPreview(){
+  const box = document.getElementById('cost-preview');
+  if(!box || !S.test) return;
+  const cost = (S.creditCosts && S.creditCosts[S.test] !== undefined) ? S.creditCosts[S.test] : null;
+
+  if(cost === null || cost === 0){
+    box.style.display = 'block';
+    box.innerHTML = `<span style="font-weight:600;color:var(--ok)">✓ Free</span> <span style="color:var(--sl);font-size:.85rem">— this test is part of the free tier.</span>`;
+    return;
+  }
+
+  const token = await getAuthToken();
+  box.style.display = 'block';
+
+  if(!token){
+    box.innerHTML = `<span style="font-weight:600">💎 ${cost} credit${cost===1?'':'s'}</span> <span style="color:var(--sl);font-size:.85rem">— sign in to run this analysis.</span>`;
+    return;
+  }
+
+  const bal = S.creditBalance;
+  if(bal === null){
+    box.innerHTML = `<span style="font-weight:600">💎 ${cost} credit${cost===1?'':'s'}</span> <span style="color:var(--sl);font-size:.85rem">required for this test.</span>`;
+    return;
+  }
+
+  if(bal >= cost){
+    box.innerHTML = `<span style="font-weight:600">💎 ${cost} credit${cost===1?'':'s'}</span> <span style="color:var(--sl);font-size:.85rem">will be charged. You have ${bal} — balance after: ${bal-cost}.</span>`;
+  }else{
+    box.style.background = 'rgba(220,38,38,.05)';
+    box.style.borderColor = 'rgba(220,38,38,.25)';
+    box.innerHTML = `<span style="font-weight:600;color:var(--er)">⚠ Insufficient credits</span> <span style="color:var(--sl);font-size:.85rem">— this costs ${cost}, you have ${bal}. <a href="/pricing" style="color:var(--bl);font-weight:600">Top up →</a></span>`;
+  }
 }
 
-function initLanguage() {
-  const saved = localStorage.getItem('edux_lang');
-  if (saved && translations[saved]) {
-    activeLang = saved;
+/* ═══════════ S1: UPLOAD ═══════════ */
+const dz=document.getElementById("dz"),fi=document.getElementById("fi");
+dz.addEventListener("dragover",e=>{e.preventDefault();dz.classList.add("drag")});
+dz.addEventListener("dragleave",()=>dz.classList.remove("drag"));
+dz.addEventListener("drop",e=>{e.preventDefault();dz.classList.remove("drag");if(e.dataTransfer.files[0])handleFile(e.dataTransfer.files[0])});
+fi.addEventListener("change",e=>{if(e.target.files[0])handleFile(e.target.files[0])});
+
+async function handleFile(file){
+  const ext=file.name.split(".").pop().toLowerCase();
+  if(!["csv","xlsx","xls"].includes(ext)){showA("ue","ue-t","Unsupported type. Use .csv, .xlsx or .xls.");return;}
+  hideA("ue"); document.getElementById("finfo").style.display="none"; document.getElementById("btn2").disabled=true;
+  showP("upw"); animP("up-fill","up-pct",3500,"up-lbl","Uploading…");
+  
+  S.fileData = await fileToBase64(file);
+  
+  const fd=new FormData(); fd.append("file",file);
+  try{
+    const r=await fetch(`${API_BASE}/api/upload`,{method:"POST",body:fd}); const d=await r.json();
+    hideP("upw");
+    if(d.error==="large_file"){document.getElementById("large-modal").classList.add("show");return;}
+    if(!r.ok||d.error){showA("ue","ue-t",d.error||"Upload failed.");return;}
+    S.metaPath=d.meta_path; S.filename=d.filename; S.cols=d.columns;
+    renderFileInfo(file,d); document.getElementById("btn2").disabled=false;
+    if(d.recommendations?.length){renderRecs(d.recommendations);}
+  }catch(e){hideP("upw");showA("ue","ue-t","Network error: "+e.message);}
+}
+
+async function loadSample(){
+  showA("ue","ue-t",""); hideA("ue");
+  const r=await fetch("/data/samples/student_survey.csv"); if(!r.ok){showA("ue","ue-t","Sample not found.");return;}
+  const blob=await r.blob(); const f=new File([blob],"student_survey.csv",{type:"text/csv"});
+  handleFile(f);
+}
+
+function renderFileInfo(file,d){
+  document.getElementById("fn").textContent=file.name;
+  document.getElementById("fm").textContent=`${d.rows} rows · ${d.cols} columns · ${(file.size/1024).toFixed(1)} KB`;
+  document.getElementById("cchips").innerHTML=d.columns.map(c=>`<div class="cc"><span>${c.name}</span><span class="${c.dtype.startsWith("num")?"ct-n":"ct-c"}">${c.dtype.startsWith("num")?"NUM":"CAT"}</span>${c.missing>0?`<span style="font-size:.7rem;color:var(--wn)">${c.missing_pct}% null</span>`:""}</div>`).join("");
+  if(d.preview?.length){
+    const cols=Object.keys(d.preview[0]).slice(0,8); const more=Object.keys(d.preview[0]).length>8;
+    const th=cols.map(c=>`<th>${c}</th>`).join("")+(more?"<th>…</th>":"");
+    const trs=d.preview.map(row=>{const tds=cols.map(c=>{const v=row[c];return v==null||v===""?`<td class="nv">null</td>`:`<td>${String(v).slice(0,40)}</td>`;}).join("")+(more?"<td>…</td>":"");return`<tr>${tds}</tr>`;}).join("");
+    document.getElementById("ptbl").innerHTML=`<thead><tr>${th}</tr></thead><tbody>${trs}</tbody>`;
+  }
+  document.getElementById("finfo").style.display="block";
+}
+
+function renderRecs(recs){
+  const rb=document.getElementById("recs-box"),rl=document.getElementById("rec-list");
+  rl.innerHTML=recs.slice(0,4).map(r=>`<div class="rec-item" onclick="selectTest('${r.test}');gs(2)"><span class="rec-badge">Recommended</span><span>${r.reason}</span></div>`).join("");
+  rb.style.display="block";
+}
+
+function resetUp(){
+  S.metaPath=null;
+  S.filename=null;
+  S.cols=[];
+  S.fileData=null;
+  fi.value="";
+  document.getElementById("finfo").style.display="none";
+  document.getElementById("btn2").disabled=true;
+  hideA("ue");
+}
+
+/* ═══════════ S2: TESTS ═══════════ */
+function renderTests(){
+  document.getElementById("tg").innerHTML=TESTS.map(t=>`<div class="tc${S.test===t.id?" sel":""}" id="tc-${t.id}" onclick="selectTest('${t.id}')"><div class="t-ico">${t.ico}</div><div class="t-name">${t.name}</div><div class="t-desc">${t.desc}</div><span class="t-bdg ${BDG[t.bdg]}">${t.bl}</span></div>`).join("");
+  if(S.test) document.getElementById("btn3").disabled=false;
+}
+function selectTest(id){S.test=id;document.querySelectorAll(".tc").forEach(c=>c.classList.remove("sel"));const el=document.getElementById(`tc-${id}`);if(el)el.classList.add("sel");document.getElementById("btn3").disabled=false;}
+
+/* ═══════════ S3: VARIABLES — UPDATED FOR NEW TESTS ═══════════ */
+const numC=()=>S.cols.filter(c=>c.dtype.startsWith("num"));
+const catC=()=>S.cols.filter(c=>!c.dtype.startsWith("num"));
+const allC=()=>S.cols;
+function opts(cols,sel=""){return`<option value="">— select —</option>`+cols.map(c=>`<option value="${c.name}"${c.name===sel?" selected":""}>${c.name} (${c.dtype.startsWith("num")?"numeric":"categorical"}, ${c.n_unique} unique)</option>`).join("");}
+function mchk(cols,name){return`<div class="mc">${cols.map(c=>`<label><input type="checkbox" name="${name}" value="${c.name}"><span>${c.name}</span></label>`).join("")}</div>`;}
+
+function renderVars(){
+  const t=TESTS.find(x=>x.id===S.test);
+  document.getElementById("ctx-hint").textContent=t?t.hint:"";
+  const id=S.test; let h="";
+  if(id==="descriptive") h=`<div class="vs"><div class="vs-lbl">Select columns to analyse</div><div class="vs-hint">Choose any mix of numeric and categorical (minimum 1).</div>${mchk(allC(),"dc")}</div>`;
+  else if(id==="chi_square") h=`<div class="vs"><div class="vs-lbl">Variable 1 (rows)</div><div class="vs-hint">e.g. Gender, Region, Faculty</div><select class="vs-sel" id="v1">${opts(allC())}</select></div><div class="vs"><div class="vs-lbl">Variable 2 (columns)</div><div class="vs-hint">e.g. Satisfied, Pass/Fail, Scholarship</div><select class="vs-sel" id="v2">${opts(allC())}</select></div>`;
+  else if(["t_test","mann_whitney"].includes(id)) h=`<div class="vs"><div class="vs-lbl">Numeric (dependent) variable</div><div class="vs-hint">The measurement to compare (e.g. Score, Income)</div><select class="vs-sel" id="nv">${opts(numC())}</select></div><div class="vs"><div class="vs-lbl">Grouping variable</div><div class="vs-hint">Must have exactly 2 categories</div><select class="vs-sel" id="gv">${opts(catC())}</select></div>`;
+  else if(["anova","kruskal_wallis"].includes(id)) h=`<div class="vs"><div class="vs-lbl">Numeric (dependent) variable</div><div class="vs-hint">The measurement to compare</div><select class="vs-sel" id="nv">${opts(numC())}</select></div><div class="vs"><div class="vs-lbl">Grouping variable</div><div class="vs-hint">Must have 3+ categories</div><select class="vs-sel" id="gv">${opts(catC())}</select></div>`;
+  else if(id==="correlation") h=`<div class="vs"><div class="vs-lbl">Select numeric columns (minimum 2)</div>${mchk(numC(),"cc")}</div><div class="vs"><div class="vs-lbl">Method</div><div class="mr"><label><input type="radio" name="cm" value="pearson" checked> Pearson (parametric)</label><label><input type="radio" name="cm" value="spearman"> Spearman (non-parametric)</label></div></div>`;
+  else if(id==="regression") h=`<div class="vs"><div class="vs-lbl">Dependent (outcome) variable</div><div class="vs-hint">The variable to predict</div><select class="vs-sel" id="dv">${opts(numC())}</select></div><div class="vs"><div class="vs-lbl">Predictor(s)</div><div class="vs-hint">Select one or more numeric predictors</div>${mchk(numC(),"pc")}</div>`;
+  else if(id==="logistic_regression") h=`<div class="vs"><div class="vs-lbl">Dependent (binary outcome) variable</div><div class="vs-hint">Must have exactly 2 categories (e.g. Pass/Fail, Yes/No)</div><select class="vs-sel" id="dv">${opts(catC())}</select></div><div class="vs"><div class="vs-lbl">Predictor(s)</div><div class="vs-hint">Select one or more numeric predictors</div>${mchk(numC(),"pc")}</div>`;
+  else if(id==="pca") h=`<div class="vs"><div class="vs-lbl">Select numeric columns for PCA (minimum 2)</div><div class="vs-hint">Variables should be measured on comparable scales</div>${mchk(numC(),"cc")}</div><div class="vs"><div class="vs-lbl">Number of components (optional)</div><div class="vs-hint">Leave blank for auto-selection based on Kaiser criterion</div><input type="number" id="n_components" min="2" max="10" placeholder="e.g. 3" style="width:100%;padding:.65rem .9rem;border:1.5px solid var(--bd);border-radius:var(--r8);font-size:.9rem;font-family:'DM Sans',sans-serif;"></div>`;
+  else if(id==="factor_analysis") h=`<div class="vs"><div class="vs-lbl">Select numeric columns for Factor Analysis (minimum 3)</div><div class="vs-hint">Variables should be correlated and conceptually related</div>${mchk(numC(),"cc")}</div><div class="vs"><div class="vs-lbl">Number of factors (optional)</div><div class="vs-hint">Leave blank for auto-selection (max 3 factors)</div><input type="number" id="n_factors" min="2" max="5" placeholder="e.g. 2" style="width:100%;padding:.65rem .9rem;border:1.5px solid var(--bd);border-radius:var(--r8);font-size:.9rem;font-family:'DM Sans',sans-serif;"></div>`;
+  else if(id==="arima") h=`<div class="vs"><div class="vs-lbl">Date/Time column</div><div class="vs-hint">The column containing dates or timestamps</div><select class="vs-sel" id="tv">${opts(allC())}</select></div><div class="vs"><div class="vs-lbl">Value to forecast</div><div class="vs-hint">The numeric time series to forecast</div><select class="vs-sel" id="vv">${opts(numC())}</select></div><div class="vs"><div class="vs-lbl">Forecast periods</div><div class="vs-hint">Number of future periods to forecast (default: 12)</div><input type="number" id="fp" min="1" max="24" value="12" style="width:100%;padding:.65rem .9rem;border:1.5px solid var(--bd);border-radius:var(--r8);font-size:.9rem;font-family:'DM Sans',sans-serif;"></div>`;
+  document.getElementById("vb").innerHTML=h;
+}
+
+function buildParams(){
+  const id=S.test;
+  if(id==="descriptive"){const c=[...document.querySelectorAll('[name="dc"]:checked')].map(e=>e.value);if(!c.length)return{err:"Select at least 1 column."};return{ok:1,p:{columns:c}};}
+  if(id==="chi_square"){const v1=document.getElementById("v1")?.value,v2=document.getElementById("v2")?.value;if(!v1||!v2)return{err:"Select both variables."};if(v1===v2)return{err:"Variables must be different."};return{ok:1,p:{var1:v1,var2:v2}};}
+  if(["t_test","anova","mann_whitney","kruskal_wallis"].includes(id)){const n=document.getElementById("nv")?.value,g=document.getElementById("gv")?.value;if(!n||!g)return{err:"Select both variables."};if(n===g)return{err:"Variables must be different."};return{ok:1,p:{numeric_var:n,group_var:g}};}
+  if(id==="correlation"){const c=[...document.querySelectorAll('[name="cc"]:checked')].map(e=>e.value);if(c.length<2)return{err:"Select at least 2 columns."};const m=document.querySelector('[name="cm"]:checked')?.value||"pearson";return{ok:1,p:{columns:c,method:m}};}
+  if(id==="regression"){const d=document.getElementById("dv")?.value,pr=[...document.querySelectorAll('[name="pc"]:checked')].map(e=>e.value);if(!d)return{err:"Select dependent variable."};if(!pr.length)return{err:"Select at least 1 predictor."};if(pr.includes(d))return{err:"Dependent cannot also be a predictor."};return{ok:1,p:{dependent:d,predictors:pr}};}
+  if(id==="logistic_regression"){const d=document.getElementById("dv")?.value,pr=[...document.querySelectorAll('[name="pc"]:checked')].map(e=>e.value);if(!d)return{err:"Select dependent variable."};if(!pr.length)return{err:"Select at least 1 predictor."};return{ok:1,p:{dependent:d,predictors:pr}};}
+  if(id==="pca"){const c=[...document.querySelectorAll('[name="cc"]:checked')].map(e=>e.value);if(c.length<2)return{err:"Select at least 2 columns."};const nc=document.getElementById("n_components")?.value;return{ok:1,p:{columns:c,n_components:nc?parseInt(nc):null}};}
+  if(id==="factor_analysis"){const c=[...document.querySelectorAll('[name="cc"]:checked')].map(e=>e.value);if(c.length<3)return{err:"Select at least 3 columns."};const nf=document.getElementById("n_factors")?.value;return{ok:1,p:{columns:c,n_factors:nf?parseInt(nf):null}};}
+  if(id==="arima"){const tv=document.getElementById("tv")?.value,vv=document.getElementById("vv")?.value,fp=document.getElementById("fp")?.value;if(!tv||!vv)return{err:"Select both date and value columns."};return{ok:1,p:{time_var:tv,value_var:vv,forecast_periods:fp?parseInt(fp):12}};}
+  return{err:"Unknown."};
+}
+
+/* ═══════════ S4: ASSUMPTIONS ═══════════ */
+async function checkAssumptions(){
+  hideA("aw"); document.getElementById("asum-results").innerHTML="";
+  const vp=buildParams(); if(!vp.ok){showA("ve","ve-t",vp.err); gs(3); return;}
+  hideA("ve"); S.params=vp.p;
+  showP("apw"); animP("ap-fill","ap-pct",2000);
+  try{
+    const r=await fetch(`${API_BASE}/api/assumptions`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({meta_path:S.metaPath,analysis_type:S.test,params:S.params})});
+    const d=await r.json(); hideP("apw");
+    if(d.checks?.length) renderAssumptions(d.checks,d.all_passed);
+    else document.getElementById("asum-results").innerHTML=`<div class="alert alert-i show" style="margin:0"><span class="alert-ico">ℹ</span><div class="al-body"><p>No specific assumption checks for this test type. You may proceed.</p></div></div>`;
+  }catch(e){hideP("apw");document.getElementById("asum-results").innerHTML=`<div class="alert alert-i show" style="margin:0"><span class="alert-ico">ℹ</span><div class="al-body"><p>Could not run assumption checks — you may still run the analysis.</p></div></div>`;}
+}
+
+function renderAssumptions(checks,allPass){
+  let failCount=checks.filter(c=>!c.passed).length;
+  const summary=allPass?`<div class="alert alert-i show" style="margin-bottom:1rem"><span class="alert-ico">✅</span><div class="al-body"><p><strong>All assumptions met.</strong> You can confidently run this test.</p></div></div>`:
+    `<div class="alert alert-w show" style="margin-bottom:1rem"><span class="alert-ico">⚠</span><div class="al-body"><p><strong>${failCount} assumption(s) failed.</strong> Review the checks below. You may still run the test, but interpret results with caution.</p></div></div>`;
+  const cards=checks.map(c=>`<div class="asum ${c.passed?"pass":"fail"}"><span class="asum-ico">${c.passed?"✅":"❌"}</span><div><div class="asum-name">${c.name}</div><div class="asum-note">${c.note}</div>${c.suggestion?`<div class="asum-note" style="color:var(--wn);margin-top:3px">💡 ${c.suggestion}</div>`:""}</div></div>`).join("");
+  document.getElementById("asum-results").innerHTML=summary+`<div class="asum-grid">${cards}</div>`;
+}
+
+/* ═══════════ RUN ANALYSIS ═══════════ */
+async function runAnalysis(){
+  hideA("aw"); document.getElementById("btn-run").disabled=true;
+  showP("anpw"); const stages=["Loading data…","Parsing columns…","Running test…","Computing effect sizes…","Generating charts…","Building interpretation…","Finalising…"];
+  let t=0; const tm=setInterval(()=>{t+=100;const pct=Math.min(92,Math.round(92*(1-Math.pow(1-t/9000,2))));document.getElementById("an-fill").style.width=pct+"%";document.getElementById("an-pct").textContent=pct+"%";document.getElementById("an-sub").textContent=stages[Math.min(Math.floor(pct/(92/stages.length)),stages.length-1)];if(t>=9000)clearInterval(tm);},100);
+  try{
+    const token = await getAuthToken();
+    const headers = {"Content-Type":"application/json"};
+    if(token) {headers["Authorization"]=`Bearer ${token}`; console.log("🔑 Auth token included in request");}
+    else {console.log("ℹ️ No auth token found - request will be anonymous");}
+    
+    const r = await fetch(`${API_BASE}/api/analyze`,{
+      method:"POST",
+      headers: headers,
+      body:JSON.stringify({
+        meta_path:S.metaPath,
+        analysis_type:S.test,
+        params:S.params,
+        ai_mode:S.aiMode,
+        file_data:S.fileData
+      })
+    });
+    const d=await r.json(); clearInterval(tm); hideP("anpw"); document.getElementById("btn-run").disabled=false;
+    
+    if (r.status === 401) {
+      showA("aw","aw-t","Please sign in to run this analysis. 🔑");
+      openLoginModal();
+      return;
+    }
+    
+    if (r.status === 402) {
+      showA("aw","aw-t", d.error || "Insufficient credits. Please top up to continue.");
+      return;
+    }
+    
+    if(!r.ok||d.error){
+      if(d.error === "analysis_too_large"){
+        showConsultationPrompt(d.message, d.cta_text, d.cta_url);
+        return;
+      }
+      showA("aw","aw-t",d.error||"Analysis failed.");
+      return;
+    }
+    S.results=d; renderResults(d); gs(5);
+    
+    if(typeof d.credits_charged === 'number' && d.credits_charged > 0){
+      loadBalance();
+    }
+  }catch(e){clearInterval(tm);hideP("anpw");document.getElementById("btn-run").disabled=false;showA("aw","aw-t","Network error: "+e.message);}
+}
+
+function showConsultationPrompt(message, ctaText, ctaUrl){
+  const container = document.getElementById("res-body");
+  container.innerHTML = `
+    <div style="text-align:center;padding:2rem 1.5rem;background:linear-gradient(135deg,rgba(217,119,6,.08),rgba(217,119,6,.04));border:1.5px solid rgba(217,119,6,.25);border-radius:16px;margin:1rem 0;">
+      <div style="font-size:3rem;margin-bottom:1rem;">📦</div>
+      <h3 style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;color:var(--tx);margin-bottom:.75rem;">This Analysis Requires Expert Support</h3>
+      <p style="color:var(--sl);font-size:.95rem;line-height:1.7;max-width:540px;margin:0 auto 1.5rem;">${message}</p>
+      <a href="${ctaUrl}" target="_blank" class="btn-tl2" style="display:inline-flex;background:var(--wn);color:#fff;">${ctaText}</a>
+      <p style="margin-top:1.25rem;font-size:.8rem;color:var(--sl);">Our expert team handles large datasets, complex models, and full thesis support.</p>
+    </div>
+  `;
+  document.getElementById("p5").scrollIntoView({behavior:"smooth"});
+  gs(5);
+}
+
+/* ═══════════ RENDER RESULTS ═══════════ */
+function renderResults(d){
+  document.getElementById("res-title").textContent=d.analysis_label||d.test||"Results";
+  document.getElementById("res-meta").textContent=`Generated ${d.generated_at} · Powered by Eduxellence Analytics`;
+  let h="";
+
+  const chips=buildChips(d);
+  if(chips.length) h+=`<div class="chips">${chips.map(c=>`<div class="chip"><div class="cv ${c.cls}">${c.val}</div><div class="cl">${c.lbl}</div></div>`).join("")}</div>`;
+
+  if(d.ai_interpretation){
+    const src = d.ai_source||'template';
+    const badge = src==='gemini'
+      ? '<span class="ai-badge ai-badge-gemini">✦ Gemini AI</span>'
+      : '<span class="ai-badge ai-badge-template">⚡ Smart Template</span>';
+    const modeLabels = {simple:'🎓 Student Mode',academic:'📄 Academic Mode',executive:'💼 Executive Mode'};
+    const modeLabel  = modeLabels[d.ai_mode||'simple']||'';
+    const isSimple   = (d.ai_mode||'simple')==='simple';
+    const isAcademic = (d.ai_mode||'simple')==='academic';
+    const isExec     = (d.ai_mode||'simple')==='executive';
+    h+=`<div class="ai-box">
+      <div class="ai-box-header">
+        <div class="ai-box-title">✦ AI Interpretation ${badge}</div>
+        <div style="font-size:.72rem;color:var(--sl)">${modeLabel}</div>
+      </div>
+      <div class="ai-text" id="ai-text-main">${d.ai_interpretation}</div>
+      <div class="ai-mode-row">
+        <span style="font-size:.72rem;color:var(--sl);margin-right:4px">Switch:</span>
+        <button class="ai-switch-btn ${isSimple?'active':''}"    onclick="switchAIMode('simple')">🎓 Simple</button>
+        <button class="ai-switch-btn ${isAcademic?'active':''}"  onclick="switchAIMode('academic')">📄 Academic</button>
+        <button class="ai-switch-btn ${isExec?'active':''}"      onclick="switchAIMode('executive')">💼 Executive</button>
+      </div>
+    </div>`;
+  }
+
+  if(d.apa_citation) h+=`<div class="rs"><div class="rs-title">📌 APA Citation <button onclick="copyAPA()" style="font-size:.72rem;padding:2px 8px;border:1px solid var(--bl);border-radius:6px;background:rgba(30,107,255,.08);color:var(--bl);cursor:pointer;font-family:'DM Sans',sans-serif">Copy</button></div><div class="apa"><div class="apa-l">Copy-paste into your Results section</div><div class="apa-t" id="apa-txt">${d.apa_citation}</div></div></div>`;
+
+  if(d.interpretation) h+=`<div class="rs"><div class="rs-title">💬 Plain-English Interpretation</div><div class="itb"><p>${bold(d.interpretation)}</p></div></div>`;
+
+  if(d.charts?.length) h+=`<div class="rs"><div class="rs-title">📊 Charts & Visualisations</div><div class="cg">${d.charts.map((c,i)=>`<div class="cc-card"><div class="cc-title"><span>${c.title}</span><span class="dl-img" onclick="dlImg(${i},'${c.title}')">⬇ PNG</span></div><img class="cc-img" id="chart-${i}" src="${c.img}" alt="${c.title}" loading="lazy"></div>`).join("")}</div></div>`;
+
+  const tableKeys = [
+    ["numeric_summary","Descriptive Statistics"],
+    ["summary_table","Group Summary"],
+    ["coef_table","Regression Coefficients"],
+    ["pairs_table","Correlation Pairs"],
+    ["posthoc_table","Post-Hoc (Bonferroni)"],
+    ["loadings_table","Factor/PCA Loadings"],
+    ["variance_table","Variance Explained"],
+    ["forecast_table","Forecast"]
+  ];
+  for(const[k,lbl] of tableKeys) if(d[k]?.length) h+=`<div class="rs"><div class="rs-title">📋 ${lbl}</div><div class="rt-w">${mkTable(d[k])}</div></div>`;
+  
+  if(d.categorical_summary) for(const cs of d.categorical_summary) h+=`<div class="rs"><div class="rs-title">📋 Frequency Table: ${cs.variable}</div><div class="rt-w">${mkTable(cs.table)}</div></div>`;
+  if(d.contingency_table) h+=`<div class="rs"><div class="rs-title">📋 Contingency Table (Observed)</div><div class="rt-w">${mkCT(d.contingency_table)}</div></div>`;
+
+  document.getElementById("res-body").innerHTML=h;
+}
+
+function buildChips(d){
+  const sig=d.p_value!=null&&d.p_value<.05; const c=[];
+  if(d.p_display&&d.p_display!=="—") c.push({val:d.p_display,lbl:"p-value",cls:sig?"sig":"ns"});
+  if(d.significance&&d.significance!=="—") c.push({val:d.significance,lbl:"Significance",cls:sig?"sig":"ns"});
+  if(d.t_statistic!=null) c.push({val:d.t_statistic,lbl:"t-statistic",cls:""});
+  if(d.f_statistic!=null) c.push({val:d.f_statistic,lbl:"F-statistic",cls:""});
+  if(d.chi2!=null) c.push({val:d.chi2,lbl:"χ² value",cls:""});
+  if(d.h_statistic!=null) c.push({val:d.h_statistic,lbl:"H-statistic",cls:""});
+  if(d.u_statistic!=null) c.push({val:d.u_statistic,lbl:"U-statistic",cls:""});
+  if(d.r_squared!=null) c.push({val:d.r_squared,lbl:"R²",cls:d.r_squared>.3?"sig":""});
+  if(d.cohens_d!=null) c.push({val:d.cohens_d,lbl:"Cohen's d",cls:""});
+  if(d.cramers_v!=null) c.push({val:d.cramers_v,lbl:"Cramér's V",cls:""});
+  if(d.eta_squared!=null) c.push({val:d.eta_squared,lbl:"η²",cls:""});
+  if(d.effect_size&&d.effect_size!=="—") c.push({val:d.effect_size,lbl:"Effect Size",cls:""});
+  if(d.n!=null) c.push({val:d.n,lbl:"Sample (N)",cls:""});
+  if(d.auc!=null) c.push({val:d.auc,lbl:"ROC AUC",cls:d.auc>.7?"sig":""});
+  if(d.accuracy!=null) c.push({val:d.accuracy,lbl:"Accuracy",cls:d.accuracy>.7?"sig":""});
+  if(d.kmo_overall!=null) c.push({val:d.kmo_overall,lbl:"KMO",cls:d.kmo_overall>.7?"sig":""});
+  if(d.kaiser_retained!=null) c.push({val:d.kaiser_retained,lbl:"Kaiser Retained",cls:""});
+  if(d.aic!=null) c.push({val:d.aic,lbl:"AIC",cls:""});
+  return c.slice(0,9);
+}
+
+function mkTable(rows){
+  if(!rows.length) return"<p>No data.</p>"; const cols=Object.keys(rows[0]);
+  const th=cols.map(c=>`<th>${c}</th>`).join("");
+  const tr=rows.map(r=>`<tr>${cols.map(c=>{const v=String(r[c]??"");let cl="";if(["Significance","Significant"].includes(c)) cl=["Yes","***","**","*"].includes(v)?"sig-s":"sig-n";return`<td class="${cl}">${v}</td>`;}).join("")}</tr>`).join("");
+  return`<table class="rtbl"><thead><tr>${th}</tr></thead><tbody>${tr}</tbody></table>`;
+}
+
+function mkCT(ct){
+  const fk=Object.keys(ct)[0]; const rk=Object.keys(ct[fk]); const ck=Object.keys(ct);
+  const th=`<th></th>`+ck.map(c=>`<th>${c}</th>`).join("");
+  const tr=rk.map(r=>`<tr><th style="background:var(--of);font-weight:600">${r}</th>${ck.map(c=>`<td>${ct[c][r]??""}</td>`).join("")}</tr>`).join("");
+  return`<table class="rtbl"><thead><tr>${th}</tr></thead><tbody>${tr}</tbody></table>`;
+}
+
+function bold(t){return t.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\n/g,"<br>");}
+function copyAPA(){const t=document.getElementById("apa-txt")?.textContent;if(t){navigator.clipboard?.writeText(t).then(()=>{const b=event.target;b.textContent="Copied!";setTimeout(()=>b.textContent="Copy",2000);});}}
+
+function dlImg(i, title){
+    const img = document.getElementById(`chart-${i}`);
+    if(!img) {alert('Image not found.');return;}
+    const imageUrl = img.src;
+    const filename = `eduxellence_${title.replace(/\s+/g,"_")}.png`;
+    if (imageUrl.startsWith('data:image')) {
+        const a = document.createElement('a');
+        a.href = imageUrl; a.download = filename;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        return;
+    }
+    fetch(imageUrl)
+        .then(response => {
+            if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+            const contentType = response.headers.get('content-type');
+            if (!contentType || !contentType.startsWith('image/')) throw new Error('Response is not an image.');
+            return response.blob();
+        })
+        .then(blob => {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = filename;
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 5000);
+        })
+        .catch(err => {
+            console.error('Download failed:', err);
+            if (confirm(`Download failed: ${err.message}. Open image in new tab to save?`)) {
+                window.open(imageUrl, '_blank');
+            }
+        });
+}
+
+/* ═══════════ EXPORT ═══════════ */
+const FMT_LABELS = {xlsx:"⬇ Excel", docx:"⬇ Word", pdf:"⬇ PDF"};
+const FMT_IDS    = {xlsx:"btn-xl", docx:"btn-docx", pdf:"btn-pdf"};
+const FMT_EXT    = {xlsx:"xlsx", docx:"docx", pdf:"pdf"};
+
+async function exportFmt(fmt){
+  const btnId = FMT_IDS[fmt];
+  const btn   = document.getElementById(btnId);
+  if(!btn) return;
+  const orig = btn.textContent;
+  btn.disabled = true; btn.textContent = "Generating…";
+  try{
+    const r = await fetch(`${API_BASE}/api/export`,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({meta_path:S.metaPath, analysis_type:S.test, params:S.params, format:fmt})
+    });
+    if(!r.ok){
+      const d = await r.json().catch(()=>({}));
+      alert("Export failed: " + (d.error||r.statusText));
+      return;
+    }
+    const blob = await r.blob();
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement("a");
+    a.href     = url;
+    a.download = `eduxellence_${S.test}_results.${FMT_EXT[fmt]}`;
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(url), 5000);
+  }catch(e){
+    alert("Export error: " + e.message);
+  }finally{
+    btn.disabled = false;
+    btn.textContent = orig;
+  }
+}
+
+async function downloadCode(){
+  const btn = document.getElementById('btn-code');
+  const orig = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Generating…';
+  try{
+    const r = await fetch(`${API_BASE}/api/code-snippet`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({analysis_type: S.test, params: S.params})
+    });
+    if(!r.ok){
+      const d = await r.json().catch(()=>({}));
+      alert(d.error || 'Could not generate code for this analysis type yet.');
+      return;
+    }
+    const blob = await r.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `eduxellence_${S.test}_code.py`;
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(url), 5000);
+  }catch(e){
+    alert('Error: ' + e.message);
+  }finally{
+    btn.disabled = false; btn.textContent = orig;
+  }
+}
+
+/* ═══════════ AI FUNCTIONS ═══════════ */
+function setAIMode(mode, el){
+  S.aiMode = mode;
+  document.querySelectorAll('.ai-mode-btn').forEach(b=>b.classList.remove('active'));
+  if(el) el.classList.add('active');
+}
+
+async function switchAIMode(mode){
+  if(!S.results||!S.metaPath) return;
+  S.aiMode = mode;
+  document.querySelectorAll('.ai-switch-btn').forEach(b=>{
+    const label = b.textContent.toLowerCase();
+    b.classList.toggle('active',
+      (mode==='simple' && label.includes('simple')) ||
+      (mode==='academic' && label.includes('academic')) ||
+      (mode==='executive' && label.includes('executive'))
+    );
+  });
+  const el = document.getElementById('ai-text-main');
+  if(el) el.textContent = 'Generating…';
+  try{
+    const r = await fetch(`${API_BASE}/api/ai-interpret`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        meta_path:S.metaPath, analysis_type:S.test,
+        params:S.params, mode
+      })
+    });
+    const d = await r.json();
+    if(el && d.ai_interpretation) el.textContent = d.ai_interpretation;
+    else if(el) el.textContent = d.error||'Could not generate interpretation.';
+  }catch(e){
+    if(el) el.textContent = 'Network error: '+e.message;
+  }
+}
+
+/* ═══════════ UTILS ═══════════ */
+function showA(b,t,m){document.getElementById(t).textContent=m;document.getElementById(b).classList.add("show");}
+function hideA(id){document.getElementById(id).classList.remove("show");}
+function showP(id){document.getElementById(id).classList.add("show");}
+function hideP(id){document.getElementById(id).classList.remove("show");}
+let _pt=null;
+function animP(fill,pct,dur,lbl,txt){let t=0;clearInterval(_pt);_pt=setInterval(()=>{t+=80;const p=Math.min(95,Math.round(95*(1-Math.pow(1-t/dur,2.5))));document.getElementById(fill).style.width=p+"%";document.getElementById(pct).textContent=p+"%";if(lbl)document.getElementById(lbl).textContent=txt||"";if(t>=dur)clearInterval(_pt);},80);}
+
+function guide(){
+  alert("STATISTICAL TEST DECISION GUIDE\n\n" +
+    "Summarise your data?\n→ Descriptive Statistics\n\n" +
+    "Two categorical variables?\n→ Chi-Square Test\n\n" +
+    "Compare two groups (numeric outcome)?\n→ T-Test (parametric) or Mann-Whitney U (non-parametric)\n\n" +
+    "Compare 3+ groups (numeric outcome)?\n→ One-Way ANOVA (parametric) or Kruskal-Wallis (non-parametric)\n\n" +
+    "Relationship between numeric variables?\n→ Correlation Analysis (Pearson or Spearman)\n\n" +
+    "Predict one variable from another?\n→ Linear Regression\n\n" +
+    "Predict binary outcomes?\n→ Logistic Regression\n\n" +
+    "Reduce many variables to components?\n→ Principal Component Analysis\n\n" +
+    "Identify latent factors in your data?\n→ Factor Analysis\n\n" +
+    "Forecast time series data?\n→ ARIMA Forecast\n\n" +
+    "PARAMETRIC vs NON-PARAMETRIC:\n" +
+    "Use parametric tests when data is normally distributed.\n" +
+    "Use non-parametric when skewed, ordinal, or small sample.");
+}
+
+/* ═══════════ LOGIN FUNCTIONS ═══════════ */
+function openLoginModal(){
+  document.getElementById('login-modal').style.display = 'flex';
+  document.getElementById('login-error').style.display = 'none';
+  document.getElementById('login-success').style.display = 'none';
+}
+
+function closeLoginModal(){
+  document.getElementById('login-modal').style.display = 'none';
+}
+
+async function handleLoginSubmit(){
+  const email = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value.trim();
+  const errorEl = document.getElementById('login-error');
+  const successEl = document.getElementById('login-success');
+  
+  errorEl.style.display = 'none';
+  successEl.style.display = 'none';
+  
+  if(!email || !password){
+    errorEl.textContent = 'Please enter both email and password.';
+    errorEl.style.display = 'block';
+    return;
+  }
+  
+  if(password.length < 6){
+    errorEl.textContent = 'Password must be at least 6 characters.';
+    errorEl.style.display = 'block';
+    return;
+  }
+  
+  const btn = document.getElementById('loginSubmitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Processing…';
+  
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+    
+    if (error) {
+      if (error.message.includes('Invalid login credentials')) {
+        const { data: signupData, error: signupError } = await supabaseClient.auth.signUp({
+          email: email,
+          password: password
+        });
+        
+        if (signupError) {
+          errorEl.textContent = signupError.message || 'Could not create account.';
+          errorEl.style.display = 'block';
+          btn.disabled = false;
+          btn.textContent = 'Sign In / Create Account';
+          return;
+        }
+        
+        if (signupData.user && !signupData.session) {
+          successEl.textContent = '✅ Account created! Please check your email to confirm.';
+          successEl.style.display = 'block';
+          btn.disabled = false;
+          btn.textContent = 'Sign In / Create Account';
+          return;
+        }
+        
+        if (signupData.session) {
+          successEl.textContent = '✅ Account created and signed in!';
+          successEl.style.display = 'block';
+          btn.disabled = false;
+          btn.textContent = 'Sign In / Create Account';
+          const newEmail = signupData.session.user?.email || '';
+          setTimeout(() => {
+            closeLoginModal();
+            if (isAdminOnly(newEmail)) window.location.href = '/admin';
+          }, 1500);
+          return;
+        }
+      }
+      
+      errorEl.textContent = error.message || 'Login failed. Please try again.';
+      errorEl.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'Sign In / Create Account';
+      return;
+    }
+    
+    if (data.session) {
+      successEl.textContent = '✅ Signed in successfully!';
+      successEl.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'Sign In / Create Account';
+      const signedInEmail = data.session.user?.email || '';
+      setTimeout(() => {
+        closeLoginModal();
+        if (isAdminOnly(signedInEmail)) window.location.href = '/admin';
+      }, 1500);
+    } else {
+      errorEl.textContent = 'Login failed. No session returned.';
+      errorEl.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'Sign In / Create Account';
+    }
+    
+  } catch(e) {
+    errorEl.textContent = 'Network error: ' + e.message;
+    errorEl.style.display = 'block';
+    btn.disabled = false;
+    btn.textContent = 'Sign In / Create Account';
+  }
+}
+
+function updateNavUI(user){
+  const emailEl = document.getElementById('navUserEmail');
+  const loginBtn = document.getElementById('navLoginBtn');
+  const logoutBtn = document.getElementById('navLogoutBtn');
+  
+  if(user){
+    emailEl.textContent = user.email || 'User';
+    loginBtn.style.display = 'none';
+    logoutBtn.style.display = 'inline-block';
   } else {
-    const nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
-    activeLang = translations[nav] ? nav : 'en';
+    emailEl.textContent = '';
+    loginBtn.style.display = 'inline-block';
+    logoutBtn.style.display = 'none';
   }
-  document.documentElement.lang = activeLang;
-  applyTranslations(activeLang);
-  const switcher = document.getElementById('lang-switcher');
-  if (switcher) switcher.value = activeLang;
 }
-At this point the translations object has only one key per language (page_title). That's intentional — Step 1a proves the plumbing works without any risk to the markup. In Step 1b we'll grow the object with the ~60 static-shell keys and add the matching data-i18n attributes.
 
-Insertion 3: call initLanguage() on load
-Find the very end of the main <script> block, just before:
+async function logoutUser(){
+  // FIX: previously only cleared our own localStorage copy — the Supabase
+  // SDK's internal session (separate storage key) was never invalidated,
+  // so getSession() could still return a "valid" session after "logout".
+  try { await supabaseClient.auth.signOut(); } catch(e) { console.error('signOut error:', e); }
+  localStorage.removeItem('edux_auth_token');
+  localStorage.removeItem('edux_user');
+  updateNavUI(null);
+  alert('You have been signed out.');
+}
 
-javascript
+function showDevMode(){
+  const errorEl = document.getElementById('login-error');
+  errorEl.textContent = '🔧 DEV MODE: Use any email and password (min 6 chars). Sign up will work automatically.';
+  errorEl.style.color = 'var(--wn)';
+  errorEl.style.display = 'block';
+}
+
+// NEW: password show/hide toggle — lets someone catch a typo before
+// submitting, rather than finding out from a failed login or a mismatched
+// "confirm password" error after the fact.
+const EYE_OPEN  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_CLOSED = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.94 10.94 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
+function togglePwVisibility(inputId, btnEl){
+  const input = document.getElementById(inputId);
+  if(!input) return;
+  const nowVisible = input.type === 'password';
+  input.type = nowVisible ? 'text' : 'password';
+  btnEl.innerHTML = nowVisible ? EYE_CLOSED : EYE_OPEN;
+  btnEl.setAttribute('aria-label', nowVisible ? 'Hide password' : 'Show password');
+  btnEl.setAttribute('title', nowVisible ? 'Hide password' : 'Show password');
+}
+
+// NEW: Forgot password — was completely absent from the UI even though
+// the backend already has a working /api/auth/forgot-password route.
+// Uses the Supabase SDK directly (same pattern as sign-in/sign-up above)
+// rather than the backend route, since Supabase needs to own the reset
+// token + redirect flow end-to-end for its email link to work correctly.
+//
+// IMPORTANT: the redirect URL below must be added to your Supabase
+// project's Authentication > URL Configuration > Redirect URLs allowlist,
+// or the reset link in the email will fail to complete.
+async function handleForgotPassword(){
+  const email = document.getElementById('login-email').value.trim();
+  const errorEl = document.getElementById('login-error');
+  const successEl = document.getElementById('login-success');
+  errorEl.style.display = 'none';
+  successEl.style.display = 'none';
+
+  if(!email){
+    errorEl.textContent = 'Enter your email above first, then click "Forgot password?".';
+    errorEl.style.display = 'block';
+    return;
+  }
+
+  try {
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin + window.location.pathname
+    });
+    if (error) {
+      errorEl.textContent = error.message || 'Could not send reset email.';
+      errorEl.style.display = 'block';
+      return;
+    }
+    successEl.textContent = '✅ If an account exists for that email, a password reset link has been sent.';
+    successEl.style.display = 'block';
+  } catch(e) {
+    errorEl.textContent = 'Network error: ' + e.message;
+    errorEl.style.display = 'block';
+  }
+}
+
+// FIX: replaced a one-time DOMContentLoaded localStorage read with a live
+// listener on the SDK's own auth state. This is what keeps 'edux_auth_token'
+// / 'edux_user' / the nav bar honest going forward — every time the SDK
+// silently refreshes the token, signs in, or signs out, this fires and
+// re-syncs our copies and the UI automatically. Also does the initial
+// paint on page load via getSession() instead of trusting old localStorage.
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  // FIX: PASSWORD_RECOVERY is a DISTINCT event from a normal sign-in.
+  // Clicking a password-reset email link makes the SDK auto-detect the
+  // recovery token in the URL and create a session from it — but that
+  // session exists only so the user can set a new password, not to drop
+  // them straight into the app. Previously this branch treated it exactly
+  // like SIGNED_IN (sync storage, flip nav to "signed in", done) — so the
+  // user just silently landed on the normal front page with no prompt to
+  // actually reset anything. Now it shows a dedicated form instead.
+  if (event === 'PASSWORD_RECOVERY') {
+    document.getElementById('reset-password-modal').style.display = 'flex';
+    return;
+  }
+
+  if (session) {
+    localStorage.setItem('edux_auth_token', session.access_token);
+    if (session.user) localStorage.setItem('edux_user', JSON.stringify(session.user));
+    updateNavUI(session.user);
+  } else {
+    localStorage.removeItem('edux_auth_token');
+    localStorage.removeItem('edux_user');
+    updateNavUI(null);
+  }
+});
+
+async function handleSetNewPassword(){
+  const pw = document.getElementById('reset-password-input').value;
+  const pwConfirm = document.getElementById('reset-password-confirm').value;
+  const errorEl = document.getElementById('reset-error');
+  const successEl = document.getElementById('reset-success');
+  errorEl.style.display = 'none';
+  successEl.style.display = 'none';
+
+  if(!pw || pw.length < 6){
+    errorEl.textContent = 'Password must be at least 6 characters.';
+    errorEl.style.display = 'block';
+    return;
+  }
+  if(pw !== pwConfirm){
+    errorEl.textContent = 'Passwords do not match.';
+    errorEl.style.display = 'block';
+    return;
+  }
+
+  const btn = document.getElementById('resetPasswordBtn');
+  btn.disabled = true; btn.textContent = 'Updating…';
+
+  try {
+    // This works because the recovery-flow session (from the emailed link)
+    // is already active in the SDK at this point — updateUser() applies to
+    // whichever session is currently live.
+    const { error } = await supabaseClient.auth.updateUser({ password: pw });
+    if (error) {
+      errorEl.textContent = error.message || 'Could not update password.';
+      errorEl.style.display = 'block';
+      btn.disabled = false; btn.textContent = 'Set New Password';
+      return;
+    }
+    successEl.textContent = '✅ Password updated! You are now signed in.';
+    successEl.style.display = 'block';
+    setTimeout(() => {
+      document.getElementById('reset-password-modal').style.display = 'none';
+      // Clean the recovery token out of the URL so a page refresh doesn't
+      // re-trigger this flow.
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }, 1800);
+  } catch(e) {
+    errorEl.textContent = 'Network error: ' + e.message;
+    errorEl.style.display = 'block';
+    btn.disabled = false; btn.textContent = 'Set New Password';
+  }
+}
+
+/* ═══════════ SHARE FUNCTIONS ═══════════ */
+function openShareModal(){
+  document.getElementById('share-modal').classList.add('show');
+  renderShareModal();
+}
+
+function closeShareModal(){
+  document.getElementById('share-modal').classList.remove('show');
+}
+
+async function renderShareModal(){
+  const token = await getAuthToken();
+  const body = document.getElementById('share-modal-body');
+
+  if(!token){
+    body.innerHTML = `
+      <div style="text-align:center;padding:.5rem 0;">
+        <div style="font-size:2.5rem;margin-bottom:.75rem;">🔑</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;color:var(--tx);margin-bottom:.5rem;">Sign In to Share Results</div>
+        <p style="color:var(--sl);font-size:.88rem;line-height:1.6;margin-bottom:1rem;">Please <a href="#" onclick="closeShareModal();openLoginModal();return false;" style="color:var(--bl);font-weight:600;">sign in</a> to create shareable links.</p>
+        <button class="btn btn-s" style="width:100%;" onclick="closeShareModal()">Cancel</button>
+      </div>`;
+    return;
+  }
+
+  body.innerHTML = `<div style="text-align:center;padding:1rem 0;">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:.5rem;">
+      <button onclick="logoutUser()" style="background:none;border:none;color:var(--sl);font-size:.75rem;cursor:pointer;font-family:'DM Sans',sans-serif;text-decoration:underline;">Sign Out</button>
+    </div>
+    <div class="spinner"></div>
+    <p style="color:var(--sl);font-size:.85rem;margin-top:.75rem;">Creating your shareable link…</p>
+  </div>`;
+
+  try{
+    const saveR = await fetch(`${API_BASE}/api/save-analysis`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
+      body: JSON.stringify({meta_path:S.metaPath, analysis_type:S.test, params:S.params, dataset_name:S.filename||'Untitled'})
+    });
+    const saveD = await saveR.json();
+    if(!saveR.ok || !saveD.ok){ throw new Error(saveD.error || 'Could not save analysis.'); }
+
+    const shareR = await fetch(`${API_BASE}/api/share/create`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
+      body: JSON.stringify({analysis_id: saveD.analysis_id})
+    });
+    const shareD = await shareR.json();
+    if(!shareR.ok || !shareD.ok){ throw new Error(shareD.error || 'Could not create share link.'); }
+
+    body.innerHTML = `
+      <div style="text-align:center;padding:.5rem 0;">
+        <div style="font-size:2.5rem;margin-bottom:.75rem;">🔗</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;color:var(--tx);margin-bottom:.5rem;">Your Link Is Ready</div>
+        <p style="color:var(--sl);font-size:.85rem;margin-bottom:1rem;">Anyone with this link can view your results. It expires ${new Date(shareD.expires_at).toLocaleDateString()}.</p>
+        <div class="share-url-box">
+          <input id="share-url-input" type="text" readonly value="${shareD.share_url}">
+          <button class="copy-btn" onclick="copyShareUrl()">Copy</button>
+        </div>
+        <button class="btn btn-s" style="width:100%;" onclick="closeShareModal()">Done</button>
+      </div>`;
+  }catch(e){
+    body.innerHTML = `
+      <div style="text-align:center;padding:.5rem 0;">
+        <div style="font-size:2.5rem;margin-bottom:.75rem;">⚠</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--er);margin-bottom:.5rem;">Could Not Create Link</div>
+        <p style="color:var(--sl);font-size:.85rem;margin-bottom:1.25rem;">${e.message}</p>
+        <button class="btn btn-s" style="width:100%;" onclick="closeShareModal()">Close</button>
+      </div>`;
+  }
+}
+
+function copyShareUrl(){
+  const input = document.getElementById('share-url-input');
+  if(!input) return;
+  input.select();
+  navigator.clipboard?.writeText(input.value).then(()=>{
+    const btn = document.querySelector('.copy-btn');
+    if(btn){
+      const orig = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(()=>btn.textContent=orig, 2000);
+    }
+  });
+}
+
+/* ═══════════ REFERRAL FUNCTIONS ═══════════ */
+async function openReferralModal() {
+  const token = await getAuthToken();
+  if (!token) {
+    alert('Please sign in to access referrals.');
+    openLoginModal();
+    return;
+  }
+  document.getElementById('referral-modal').classList.add('show');
+  renderReferralModal();
+}
+
+function closeReferralModal() {
+  document.getElementById('referral-modal').classList.remove('show');
+}
+
+async function renderReferralModal() {
+  const token = await getAuthToken();
+  const body = document.getElementById('referral-modal-body');
+  
+  if (!token) {
+    body.innerHTML = `
+      <div style="text-align:center;padding:1rem 0;">
+        <div style="font-size:3rem;margin-bottom:1rem;">🔑</div>
+        <h3 style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;color:var(--tx);margin-bottom:.5rem;">Sign In to Access Referrals</h3>
+        <p style="color:var(--sl);font-size:.9rem;margin-bottom:1.5rem;">Earn free credits by referring friends!</p>
+        <button class="btn btn-p" style="width:100%;" onclick="closeReferralModal();openLoginModal();">Sign In</button>
+        <button class="btn btn-s" style="width:100%;margin-top:.5rem;" onclick="closeReferralModal()">Cancel</button>
+      </div>
+    `;
+    return;
+  }
+  
+  body.innerHTML = `
+    <div style="text-align:center;padding:1rem 0;">
+      <div class="spinner"></div>
+      <p style="color:var(--sl);font-size:.85rem;margin-top:.75rem;">Loading referral info…</p>
+    </div>
+  `;
+  
+  try {
+    const [codeRes, statsRes] = await Promise.all([
+      fetch(`${API_BASE}/api/referrals/code`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      }),
+      fetch(`${API_BASE}/api/referrals/stats`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      })
+    ]);
+    
+    const codeData = await codeRes.json();
+    const statsData = await statsRes.json();
+    
+    if (!codeRes.ok || !statsRes.ok) {
+      throw new Error(codeData.error || statsData.error || 'Failed to load referral data');
+    }
+    
+    const referralLink = codeData.referral_link || `${window.location.origin}/signup?ref=${codeData.code}`;
+    const totalReferred = statsData.total_referred || 0;
+    const qualifiedCount = statsData.qualified_count || 0;
+    const milestones = statsData.milestones || [];
+    const nextMilestone = statsData.next_milestone || null;
+    
+    let milestonesHtml = '';
+    if (milestones.length > 0) {
+      milestonesHtml = `
+        <div style="margin-top:1rem;text-align:left;">
+          <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:.85rem;color:var(--tx);margin-bottom:.5rem;">🏆 Milestones Reached</div>
+          ${milestones.map(m => `
+            <div style="display:flex;align-items:center;gap:.5rem;padding:.4rem .6rem;background:rgba(22,163,74,.06);border-radius:6px;margin-bottom:.3rem;">
+              <span style="font-size:1.1rem;">✅</span>
+              <span style="font-size:.82rem;color:var(--txM);">${m.credits} credits — ${m.description || 'Referral milestone'}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+    
+    let nextMilestoneHtml = '';
+    if (nextMilestone) {
+      const progress = Math.min(100, (totalReferred / nextMilestone.threshold) * 100);
+      nextMilestoneHtml = `
+        <div style="margin-top:1rem;text-align:left;">
+          <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:.85rem;color:var(--tx);margin-bottom:.3rem;">🎯 Next Milestone</div>
+          <div style="font-size:.8rem;color:var(--sl);margin-bottom:.4rem;">${nextMilestone.credits} credits when you reach ${nextMilestone.threshold} referrals (${totalReferred}/${nextMilestone.threshold})</div>
+          <div style="height:6px;background:var(--bd);border-radius:3px;overflow:hidden;">
+            <div style="height:100%;background:linear-gradient(90deg,var(--bl),var(--tl));border-radius:3px;width:${progress}%;transition:width .3s;"></div>
+          </div>
+        </div>
+      `;
+    }
+    
+    body.innerHTML = `
+      <div style="text-align:center;padding:.5rem 0;">
+        <div style="font-size:2.5rem;margin-bottom:.5rem;">🎁</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;color:var(--tx);margin-bottom:.25rem;">Refer & Earn Credits</div>
+        <p style="color:var(--sl);font-size:.85rem;line-height:1.6;margin-bottom:1rem;">Share your referral link. When your friends sign up and run their first analysis, you both earn free credits!</p>
+        
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;margin-bottom:1rem;">
+          <div style="background:var(--of);border-radius:8px;padding:.6rem;">
+            <div style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;color:var(--tx);">${totalReferred}</div>
+            <div style="font-size:.65rem;color:var(--sl);text-transform:uppercase;letter-spacing:.04em;">Referred</div>
+          </div>
+          <div style="background:var(--of);border-radius:8px;padding:.6rem;">
+            <div style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;color:var(--ok);">${qualifiedCount}</div>
+            <div style="font-size:.65rem;color:var(--sl);text-transform:uppercase;letter-spacing:.04em;">Qualified</div>
+          </div>
+          <div style="background:var(--of);border-radius:8px;padding:.6rem;">
+            <div style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;color:var(--bl);">${codeData.code || '—'}</div>
+            <div style="font-size:.65rem;color:var(--sl);text-transform:uppercase;letter-spacing:.04em;">Your Code</div>
+          </div>
+        </div>
+        
+        ${milestonesHtml}
+        ${nextMilestoneHtml}
+        
+        <div style="display:flex;gap:.5rem;align-items:center;background:var(--of);border:1px solid var(--bd);border-radius:10px;padding:.6rem .8rem;margin:1rem 0;">
+          <input id="referral-url-input" type="text" readonly value="${referralLink}" style="flex:1;border:none;background:none;font-size:.82rem;color:var(--tx);font-family:'JetBrains Mono',monospace;outline:none;">
+          <button onclick="copyReferralUrl()" style="background:var(--bl);color:#fff;border:none;padding:.4rem .9rem;border-radius:6px;font-size:.78rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;">Copy</button>
+        </div>
+        
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:.5rem;">
+          <button onclick="shareReferral('twitter')" style="background:#000;color:#fff;border:none;padding:.4rem .9rem;border-radius:20px;font-size:.75rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;">🐦 Twitter</button>
+          <button onclick="shareReferral('linkedin')" style="background:#0A66C2;color:#fff;border:none;padding:.4rem .9rem;border-radius:20px;font-size:.75rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;">💼 LinkedIn</button>
+          <button onclick="shareReferral('whatsapp')" style="background:#25D366;color:#fff;border:none;padding:.4rem .9rem;border-radius:20px;font-size:.75rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;">📱 WhatsApp</button>
+          <button onclick="shareReferral('email')" style="background:var(--sl);color:#fff;border:none;padding:.4rem .9rem;border-radius:20px;font-size:.75rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;">✉️ Email</button>
+        </div>
+        
+        <button class="btn btn-s" style="width:100%;margin-top:1rem;" onclick="closeReferralModal()">Close</button>
+      </div>
+    `;
+  } catch(e) {
+    body.innerHTML = `
+      <div style="text-align:center;padding:1rem 0;">
+        <div style="font-size:2.5rem;margin-bottom:.75rem;">⚠️</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--er);margin-bottom:.5rem;">Could Not Load Referral Data</div>
+        <p style="color:var(--sl);font-size:.85rem;margin-bottom:1.25rem;">${e.message}</p>
+        <button class="btn btn-s" style="width:100%;" onclick="closeReferralModal()">Close</button>
+      </div>
+    `;
+  }
+}
+
+function copyReferralUrl() {
+  const input = document.getElementById('referral-url-input');
+  if(!input) return;
+  input.select();
+  navigator.clipboard?.writeText(input.value).then(() => {
+    const btn = document.querySelector('.copy-btn');
+    if(btn) {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = orig, 2000);
+    }
+  });
+}
+
+function shareReferral(platform) {
+  const input = document.getElementById('referral-url-input');
+  if(!input) return;
+  const url = encodeURIComponent(input.value);
+  const text = encodeURIComponent('🎓 Get free statistical analysis at Eduxellence! Use my referral link to earn free credits:');
+  
+  let shareUrl = '';
+  switch(platform) {
+    case 'twitter':
+      shareUrl = `https://twitter.com/intent/tweet?text=${text}&url=${url}`;
+      break;
+    case 'linkedin':
+      shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${url}`;
+      break;
+    case 'whatsapp':
+      shareUrl = `https://api.whatsapp.com/send?text=${text}%20${url}`;
+      break;
+    case 'email':
+      shareUrl = `mailto:?subject=Free Statistical Analysis Tool&body=${text}%0A%0A${url}`;
+      break;
+  }
+  
+  if(shareUrl) {
+    window.open(shareUrl, '_blank', 'width=600,height=500');
+  }
+}
+
+document.addEventListener('keydown', function(e) {
+  if(e.key === 'Escape') {
+    closeLoginModal();
+    closeReferralModal();
+  }
+});
+
+document.getElementById('login-modal').addEventListener('click', function(e) {
+  if(e.target === this) {
+    closeLoginModal();
+  }
+});
+
 document.getElementById('referral-modal').addEventListener('click', function(e) {
   if(e.target === this) {
     closeReferralModal();
   }
 });
 </script>
-Add one line after that closing }); and before </script>:
-
-javascript
-initLanguage();
-So the tail becomes:
-
-javascript
-document.getElementById('referral-modal').addEventListener('click', function(e) {
-  if(e.target === this) {
-    closeReferralModal();
-  }
-});
-
-initLanguage();
-</script>
+</body>
+</html>
