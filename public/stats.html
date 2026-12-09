@@ -1704,7 +1704,7 @@ function renderResults(d){
     </div>`;
   }
 
-  if(d.apa_citation) h+=`<div class="rs"><div class="rs-title">${t('res_apa_title')} <button onclick="copyAPA()" style="font-size:.72rem;padding:2px 8px;border:1px solid var(--bl);border-radius:6px;background:rgba(30,107,255,.08);color:var(--bl);cursor:pointer;font-family:'DM Sans',sans-serif" data-i18n="res_copy">${t('res_copy')}</button></div><div class="apa"><div class="apa-l">${t('res_apa_sub')}</div><div class="apa-t" id="apa-txt">${d.apa_citation}</div></div></div>`;
+  if(d.apa_citation) h+=`<div class="rs"><div class="rs-title">${t('res_apa_title')} <button onclick="copyAPA()" style="font-size:.72rem;padding:2px 8px;border:1px solid var(--bl);border-radius:6px;background:rgba(30,107,255,.08);color:var(--bl);cursor:pointer;font-family:'DM Sans',sans-serif" data-i18n="res_copy">${t('res_copy')}</button></div><div class="apa"><div class="apa-l">${t('res_apa_sub')}</div><div class="apa-t" id="apa-txt">${localApa(d.apa_citation)}</div></div></div>`;
 
   if(d.interpretation) h+=`<div class="rs"><div class="rs-title">${t('res_interp_title')}</div><div class="itb"><p>${bold(d.interpretation)}</p></div></div>`;
 
@@ -1871,6 +1871,17 @@ function setAIMode(mode, el){
   S.aiMode = mode;
   document.querySelectorAll('.ai-mode-btn').forEach(b=>b.classList.remove('active'));
   if(el) el.classList.add('active');
+}
+
+function localApa(txt){
+  if(!txt) return txt;
+  const en = 'Descriptive statistics are reported as M (SD).';
+  const map = {
+    fr: 'Les statistiques descriptives sont rapportées sous la forme M (ET).',
+    es: 'Las estadísticas descriptivas se reportan como M (DE).'
+  };
+  const lang = getLang();
+  return (String(txt).trim() === en && map[lang]) ? map[lang] : txt;
 }
 
 function getLang(){
