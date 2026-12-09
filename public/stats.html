@@ -1873,6 +1873,18 @@ function setAIMode(mode, el){
   if(el) el.classList.add('active');
 }
 
+function getLang(){
+  const l = (S && (S.lang || S.language))
+    || (typeof currentLang !== 'undefined' ? currentLang : '')
+    || (typeof LANG !== 'undefined' ? LANG : '')
+    || localStorage.getItem('lang')
+    || localStorage.getItem('language')
+    || document.documentElement.lang
+    || 'en';
+  const code = String(l).toLowerCase().slice(0,2);
+  return ['en','fr','es'].includes(code) ? code : 'en';
+}
+
 async function switchAIMode(mode){
   if(!S.results||!S.metaPath) return;
   S.aiMode = mode;
@@ -1888,7 +1900,7 @@ async function switchAIMode(mode){
       headers:{'Content-Type':'application/json'},
       body: JSON.stringify({
         meta_path:S.metaPath, analysis_type:S.test,
-        params:S.params, mode
+        params:S.params, mode, language:getLang()
       })
     });
     const d = await r.json();
