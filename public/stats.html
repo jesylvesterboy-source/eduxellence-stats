@@ -1439,7 +1439,7 @@ async function renderCostPreview(){
 
   if(cost === null || cost === 0){
     box.style.display = 'block';
-    box.innerHTML = `<span style="font-weight:600;color:var(--ok)">✓ Free</span> <span style="color:var(--sl);font-size:.85rem">— this test is part of the free tier.</span>`;
+    box.innerHTML = `<span style="font-weight:600;color:var(--ok)">✓ ${({fr:"Gratuit",es:"Gratis"})[getLang()]||"Free"}</span>' <span style="color:var(--sl);font-size:.85rem">— ${({fr:"ce test fait partie de l'offre gratuite.",es:"esta prueba forma parte del plan gratuito."})[getLang()]||"this test is part of the free tier."}</span>`;
     return;
   }
 
