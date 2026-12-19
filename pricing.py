@@ -78,7 +78,7 @@ SUBSCRIPTION_PLANS = {
         "name": "Student Plan",
         "price_usd": 5,
         "analyses_per_month": 20,
-        "features": ["AI interpretations", "All 8 statistical tests", "Excel/Word/PDF export"],
+        "features": ["AI interpretations", "All 12 statistical tests", "Excel/Word/PDF export"],
     },
     "researcher": {
         "name": "Researcher Plan",

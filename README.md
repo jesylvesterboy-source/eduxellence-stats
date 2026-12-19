@@ -2,14 +2,14 @@
 
 > **Live at:** [eduxellence.org](https://eduxellence.org)
 
-A fully free, browser-based platform for professional data cleaning and statistical analysis. No login. No installation. No Python knowledge required.
+A browser-based platform for professional data cleaning and statistical analysis. Data cleaning and descriptive statistics are free; advanced tests, AI interpretation and Word/PDF exports use credits. No installation. No Python knowledge required.
 
 ---
 
 ## Tools Included
 
 ### 📊 Statistical Analysis (`/stats`)
-Run 8 professional statistical tests with automatic assumption checking, APA-formatted output, publication-ready charts, and plain-English interpretation.
+Run 12 professional statistical tests with automatic assumption checking, APA-formatted output, publication-ready charts, and plain-English interpretation.
 
 | Test | Type | What It Does |
 |------|------|-------------|
@@ -21,6 +21,10 @@ Run 8 professional statistical tests with automatic assumption checking, APA-for
 | Linear Regression | Parametric | Simple or multiple, R², coefficients, residuals |
 | Mann-Whitney U | Non-Parametric | Non-parametric T-Test alternative |
 | Kruskal-Wallis | Non-Parametric | Non-parametric ANOVA alternative |
+| Logistic Regression | Parametric | Predict a yes/no outcome from one or more predictors |
+| Principal Component Analysis (PCA) | Multivariate | Reduce many numeric variables to a few components (Kaiser criterion by default) |
+| Factor Analysis | Multivariate | Find underlying factors in related variables, with KMO and Bartlett checks |
+| ARIMA | Time series | Forecast future periods from a date column |
 
 ### 🧹 Data Cleaner (`/upload`)
 Upload any messy CSV or Excel file. Get a clean version back in seconds.
